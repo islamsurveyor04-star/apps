@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f6b5c">
+<title>إنجليزي مع تصحيح النطق</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6b5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial'%3EE%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#1f2933;--mut:#5b6673;--pri:#0f6b5c;--pri2:#e3f1ee;--bad:#c0392b;--ok:#1e8e4e;--warn:#c77f00}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:19px}
+#top{position:sticky;top:0;z-index:5}
+header{background:var(--pri);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:22px}header small{opacity:.92;font-size:16px;display:block;margin-top:2px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;border-bottom:1px solid #ddd;-webkit-overflow-scrolling:touch}
+nav button{flex:none;border:0;background:var(--pri2);color:var(--pri);padding:10px 18px;border-radius:20px;font:inherit;font-size:19px;min-height:56px;cursor:pointer}
+nav button.on{background:var(--pri);color:#fff}
+main{max-width:760px;margin:auto;padding:12px 12px 48px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;box-shadow:inset 0 2px 0 #fff,0 4px 0 #e4e9f0,0 10px 18px #141e3224}
+h2{margin:4px 0 10px;font-size:26px}h3{margin:8px 0;font-size:22px}
+.en{direction:ltr;text-align:left;font-size:28px;font-weight:700;unicode-bidi:isolate}
+.ar{color:var(--mut);font-size:19px}
+button.b{border:0;border-radius:14px;padding:12px 20px;font:inherit;font-size:21px;min-height:62px;cursor:pointer;background:var(--pri);color:#fff;margin:4px 0;box-shadow:inset 0 2px 0 #ffffff59,inset 0 -4px 8px #0000001f,0 5px 0 #0000002e,0 10px 16px #141e3226}
+button.b:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #ffffff40,0 1px 0 #0003}
+button.b.s{background:#eef0f2;color:var(--ink);box-shadow:inset 0 2px 0 #fff,0 5px 0 #d7dde5,0 10px 16px #141e3221}
+button.b.rec{background:var(--bad);color:#fff}
+button.b[disabled]{opacity:.45}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:10px 0}
+.item:last-child{border-bottom:0}
+.res{margin-top:10px;padding:12px;border-radius:12px;background:#f4f6f8}
+.w{display:inline-block;padding:2px 10px;margin:3px;border-radius:8px;direction:ltr;font-weight:700;font-size:22px}
+.w.g{background:#d9f2e3;color:var(--ok)}.w.y{background:#fdf0cf;color:#8a6100}.w.r{background:#f9dcd8;color:var(--bad)}
+.score{font-size:32px;font-weight:800}
+.tip{background:#fff8e1;border-right:5px solid #f5b800;padding:10px 12px;border-radius:10px;margin:8px 0;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.grid button{padding:10px 0;font-size:28px;min-height:72px;direction:ltr}
+progress{width:100%;height:16px;accent-color:var(--pri)}
+select{font:inherit;font-size:20px;min-height:54px;padding:8px;border-radius:10px}
+.note{font-size:17px;color:var(--mut)}
+.pill{display:inline-block;background:var(--pri2);color:var(--pri);border-radius:20px;padding:4px 12px;font-size:16px;font-weight:700;margin:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+textarea{width:100%;font:inherit;font-size:21px;padding:10px;border-radius:12px;border:2px solid #ccc}
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f6b5c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="الإنجليزي"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
+<div id="top"><header><h1>إنجليزي من الصفر مع تصحيح النطق</h1><small id="sub">…</small></header><nav id="nav"></nav></div>
+<main id="app"></main>
+<script>
+'use strict';
+var LS=function(k,v){try{if(v===undefined){var x=localStorage.getItem(k);return x==null?null:JSON.parse(x)}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+var $=function(s){return document.querySelector(s)};
+var AD='٠١٢٣٤٥٦٧٨٩';
+function ad(x){return String(x).replace(/[0-9]/g,function(d){return AD[+d]})}
+var V='9';
+var rate=LS('rate')||0.85;
+var CH={engine:'c/engine.js?v='+V,content:'c/content.js?v='+V};
+var loaded={};
+function need(k){if(!k)return Promise.resolve();if(loaded[k])return Promise.resolve();
+return new Promise(function(res,rej){var s=document.createElement('script');s.src=CH[k];s.async=true;
+s.onload=function(){loaded[k]=1;res()};s.onerror=function(){s.remove();rej(new Error('chunk'))};document.head.appendChild(s)})}
+var MAN=[['greet','١) التحيات والتعارف'],['basic','٢) جمل أساسية يومية'],['num','٣) الأرقام والوقت'],['family','٤) العيلة والبيت'],['work','٥) الشغل: المساحة والـ GIS'],['shop','٦) ورشة الأثاث والزباين'],['conv','٧) محادثة حقيقية']];
+var TOTAL=70;
+var TABS=[['home','البداية'],['lessons','الدروس'],['sounds','أصوات'],['pairs','أزواج'],['place','تحديد مستواك'],['free','جملة من عندك'],['gram','قواعد'],['teacher','مصحح بشري']];
+var NEED={lessons:['content','engine'],sounds:['content','engine'],pairs:['content','engine'],gram:['content'],place:['engine'],free:['engine'],teacher:['engine']};
+var tab='home';
+function nav(){
+var n=doneCount();
+$('#sub').textContent='تقدمك: '+ad(n)+' من '+ad(TOTAL)+' جملة اتقنتها (٨٠٪ فأكتر)';
+$('#nav').innerHTML=TABS.map(function(x){return '<button class="'+(x[0]==tab?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('');
+}
+var LIDS=['greet','basic','num','family','work','shop','conv'];
+function doneCount(){var p=LS('prog')||{},n=0,k,i;for(k in p){if(!(p[k]>=80))continue;for(i=0;i<LIDS.length;i++){if(k.indexOf(LIDS[i])===0){n++;break}}}return n>TOTAL?TOTAL:n}
+function bump(key,score){var p=LS('prog')||{};p[key]=Math.max(p[key]||0,score);LS('prog',p);nav()}
+function lastPos(){var p=LS('pos');if(!p)return null;var m=null;for(var i=0;i<MAN.length;i++){if(MAN[i][0]===p.l)m=MAN[i]}
+if(!m)return null;return {l:p.l,title:m[1],p:p.p|0,i:p.i|0}}
+function setPos(l,p,i){LS('pos',{l:l,p:p,i:i,ts:Date.now()})}
+function go(k){tab=k;nav();
+$('#app').innerHTML='<div class="card"><div class="note">جاري التحميل…</div></div>';
+return Promise.all((NEED[k]||[]).map(need)).then(function(){render(k);scrollTo(0,0)})
+.catch(function(){$('#app').innerHTML='<div class="card"><div class="tip">التحميل وقف. اتأكد من النت وجرب تاني.</div><button class="b" onclick="go(\''+k+'\')">جرب تاني</button></div>'})}
+function render(k){
+var f={home:viewHome,place:window.viewPlace,free:window.viewFree,teacher:window.viewTeacher,lessons:window.viewLessons,sounds:window.viewSounds,pairs:window.viewPairs,gram:window.viewGram}[k];
+if(!f){f=viewHome}
+try{f()}catch(e){$('#app').innerHTML='<div class="card"><div class="tip">حصلت مشكلة في فتح الصفحة. جرب تحديث الصفحة.</div></div>'}
+}
+function speedSel(){return '<span class="note">سرعة الصوت:</span> <select onchange="rate=+this.value;LS(\'rate\',rate)"><option value="0.6"'+(rate==.6?' selected':'')+'>بطيء جداً</option><option value="0.85"'+(rate==.85?' selected':'')+'>بطيء</option><option value="1"'+(rate==1?' selected':'')+'>عادي</option></select>'}
+function resetAll(){
+if(!confirm('هتمسح كل التقدم (الجمل اللي اتقنتها وتحديد المستوى) وتبدأ من الأول. متأكد؟'))return;
+LS('prog',{});LS('pos',null);LS('place',null);nav();go('home')}
+function resume(){var lp=lastPos();if(!lp)return go('lessons');
+return go('lessons').then(function(){if(window.startPart)window.startPart(lp.l,lp.p,lp.i)})}
+function viewHome(){
+var n=doneCount(),lp=lastPos();
+var h='';
+if(lp){h+='<div class="card"><h3>كمّل من حيث وقفت</h3><div>'+lp.title+' — الجزء '+ad(lp.p+1)+' · جملة '+ad(lp.i-lp.p*5+1)+' من ٥</div>'+
+'<div class="row"><button class="b" onclick="resume()">كمّل</button><button class="b s" onclick="resetAll()">ابدأ من الأول</button></div></div>'}
+else{h+='<div class="card"><h3>أول مرة</h3><div class="note">ابدأ بتحديد المستوى (دقيقتين) وبعدها الدروس.</div><div class="row"><button class="b" onclick="go(\'place\')">تحديد المستوى</button><button class="b s" onclick="go(\'lessons\')">الدروس</button></div></div>'}
+h+='<div class="card"><h2>أهلاً يا إسلام</h2>'+
+'<p>ده برنامج إنجليزي لشخص بيعرف الحروف وشوية كلمات، شغال على الموبايل. كل جملة ليها صوت مرجعي، ومايك بيسمعك ويقولك نطقت كل كلمة صح ولا لا، ونصيحة بالعربي لو غلطتك من الغلطات المعروفة عند الناطقين بالعربي (P/B، V/F، TH، ng، الحروف المتحركة).</p>'+
+'<div class="row"><span class="pill">'+ad(n)+' من '+ad(TOTAL)+' جملة متقنة</span></div><progress value="'+n+'" max="'+TOTAL+'"></progress>'+
+'<div class="note">الجلسة اليومية ١٥ دقيقة: جزء من الدروس (٥ إلى ٧ دقايق) + صوت واحد تمرّن عليه (٥ دقايق).</div></div>';
+h+='<div class="card"><h3>خطوات البرنامج</h3><ol>'+
+'<li><a href="#" onclick="go(\'place\');return false">تحديد مستواك</a> (أول مرة بس، دقيقتين).</li>'+
+'<li><a href="#" onclick="go(\'sounds\');return false">أصوات الحروف</a>: ٥ دقايق.</li>'+
+'<li><a href="#" onclick="go(\'pairs\');return false">أزواج الكلمات الصعبة</a>: ٣ دقايق.</li>'+
+'<li><a href="#" onclick="go(\'lessons\');return false">جزء من درس</a>: ٥ إلى ٧ دقايق. ماتعديش لجملة غير لما تجيب ٨٠٪ أو أكتر.</li></ol>'+
+'<div class="tip">التصحيح بيشتغل بالتعرف على الصوت في متصفح Chrome ويحتاج نت. هو بيقول "الجهاز فهم إيه"، وده مقياس كويس للوضوح، بس مش بديل كامل للمدرس البشري. شوف تبويب "مصحح بشري".</div>'+
+'<div>'+speedSel()+'</div><div class="row" style="margin-top:8px"><button class="b s" onclick="resetAll()">ابدأ من الأول</button></div></div>';
+$('#app').innerHTML=h;
+}
+nav();go(tab);
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
+</body></html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>رتّب الحكاية: غسل الإيدين</title>
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:#fbf7ee;
+    color:#1e2b28;
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:20px;
+    line-height:1.85;
+  }
+  .wrap{max-width:60rem;margin:0 auto;padding:1.4rem 1rem 3rem}
+  h1{font-size:clamp(1.7rem,5.5vw,2.5rem);margin:.1rem 0 .35rem;line-height:1.35}
+  .lead{font-size:clamp(1.05rem,3.6vw,1.3rem);color:#4c5b56;margin:0 0 1.1rem}
+  .label{font-size:1.05rem;color:#4c5b56;margin:1.1rem 0 .55rem}
+
+  /* ===== الأماكن المرقّمة ===== */
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin:0;padding:0;list-style:none}
+  @media (max-width:34rem){ .slots{grid-template-columns:1fr} }
+  .slot{
+    position:relative;min-height:6.5rem;padding:.65rem;
+    border:3px dashed #b9d7c9;border-radius:20px;background:#eef6f1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .slot.filled{border-style:solid;border-color:#2f7d68;background:#ffffff}
+  .slot .ph{color:#5c7a70;font-size:1.05rem}
+  .slot.filled .ph{display:none}
+  .slot .badge{
+    position:absolute;top:-.95rem;inset-inline-start:-.45rem;
+    width:2.2rem;height:2.2rem;border-radius:50%;
+    background:#2f7d68;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.05rem;font-weight:700;line-height:1;
+    box-shadow:0 2px 0 #1d5a4a;
+  }
+
+  /* ===== الكروت ===== */
+  .pool{display:grid;grid-template-columns:1fr;gap:.9rem;margin:0}
+  .card{
+    display:block;width:100%;margin:0;
+    font:inherit;font-size:clamp(1.15rem,4.4vw,1.45rem);line-height:1.75;
+    text-align:start;color:#1e2b28;background:#ffffff;
+    border:3px solid #2f7d68;border-radius:18px;
+    padding:.85rem 1.05rem;min-height:4.6rem;
+    cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 3px 0 rgba(47,125,104,.35);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .card:hover{box-shadow:0 4px 0 rgba(47,125,104,.5)}
+  .card:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(47,125,104,.5)}
+  .card:focus-visible{outline:4px solid #1d4ed8;outline-offset:3px}
+  .card.in-slot{box-shadow:none;background:#f7fdfa}
+
+  /* ===== الكلام اللي بيرد على الطفل ===== */
+  .feedback{
+    margin:1.2rem 0 0;padding:.9rem 1.05rem;min-height:3.6rem;
+    border:3px solid transparent;border-radius:18px;
+    font-size:clamp(1.05rem,4vw,1.3rem);line-height:1.8;
+  }
+  .feedback[data-kind="ok"]{background:#e8f7ee;border-color:#8fd0ad;color:#14532d}
+  .feedback[data-kind="hint"]{background:#fdf1dc;border-color:#e8c489;color:#7a4d0c}
+
+  .retry{
+    margin:1rem 0 0;font:inherit;font-size:1.2rem;font-weight:700;
+    color:#ffffff;background:#2f7d68;border:none;border-radius:999px;
+    padding:.85rem 2rem;min-height:3.5rem;min-width:12rem;
+    cursor:pointer;box-shadow:0 4px 0 #1d5a4a;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .retry:active{transform:translateY(2px);box-shadow:0 2px 0 #1d5a4a}
+  .retry:focus-visible{outline:4px solid #1d4ed8;outline-offset:3px}
+
+  body.solved .slots{animation:pop .5s ease}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.02)}100%{transform:scale(1)}}
+
+  .sr-only{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+  [hidden]{display:none !important}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>رتّب الحكاية</h1>
+  <p class="lead">غسل الإيدين. دوس على الجُمَل بالترتيب اللي بتحصل بيه.</p>
+
+  <p class="label" id="slots-label">الترتيب</p>
+  <div class="slots" id="slots" role="group" aria-labelledby="slots-label">
+    <div class="slot" data-slot="0">
+      <span class="badge" aria-hidden="true">١</span>
+      <span class="ph" aria-hidden="true">الأول</span>
+    </div>
+    <div class="slot" data-slot="1">
+      <span class="badge" aria-hidden="true">٢</span>
+      <span class="ph" aria-hidden="true">التاني</span>
+    </div>
+    <div class="slot" data-slot="2">
+      <span class="badge" aria-hidden="true">٣</span>
+      <span class="ph" aria-hidden="true">التالت</span>
+    </div>
+  </div>
+
+  <p class="label" id="pool-label">الجُمَل</p>
+  <div class="pool" id="pool" role="group" aria-labelledby="pool-label"></div>
+
+  <p class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+  <button type="button" class="retry" id="retry" hidden>جرّب تاني</button>
+
+  <p class="sr-only" id="sr-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STEPS = [
+    'أفتح الحنفية وأبلّل إيديا بالميّة',
+    'أحطّ صابون وأفرك إيديا كويس',
+    'أشطف إيديا وأنشّفها بالمنديل'
+  ];
+  var ORDINALS = ['الأول', 'التاني', 'التالت'];
+
+  var poolEl = document.getElementById('pool');
+  var slotsEl = document.getElementById('slots');
+  var feedbackEl = document.getElementById('feedback');
+  var srEl = document.getElementById('sr-status');
+  var retryEl = document.getElementById('retry');
+  var poolLabelEl = document.getElementById('pool-label');
+  var slots = Array.prototype.slice.call(slotsEl.querySelectorAll('.slot'));
+  var cards = [];
+  var placed = [null, null, null];
+
+  function makeCards() {
+    STEPS.forEach(function (text, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'card';
+      b.setAttribute('data-step', String(i));
+      b.textContent = text;
+      b.addEventListener('click', function () { onCardClick(i); });
+      cards.push(b);
+    });
+  }
+
+  function shuffleOnce(order) {
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = order[i];
+      order[i] = order[j];
+      order[j] = t;
+    }
+    return order;
+  }
+
+  function shuffledOrder() {
+    var order = [0, 1, 2];
+    for (var guard = 0; guard < 40; guard++) {
+      shuffleOnce(order);
+      var isCorrect = order[0] === 0 && order[1] === 1 && order[2] === 2;
+      if (!isCorrect) { return order; }
+    }
+    return [2, 0, 1];
+  }
+
+  function layOutPool() {
+    shuffledOrder().forEach(function (i) { poolEl.appendChild(cards[i]); });
+    syncPoolLabel();
+  }
+
+  function syncPoolLabel() {
+    poolLabelEl.hidden = poolEl.querySelectorAll('.card').length === 0;
+  }
+
+  function clearFeedback() {
+    feedbackEl.textContent = '';
+    feedbackEl.removeAttribute('data-kind');
+    document.body.classList.remove('solved');
+    retryEl.hidden = true;
+  }
+
+  function say(text) {
+    srEl.textContent = '';
+    srEl.textContent = text;
+  }
+
+  function fillSlot(k, i) {
+    placed[k] = i;
+    slots[k].classList.add('filled');
+    slots[k].appendChild(cards[i]);
+    cards[i].classList.add('in-slot');
+    syncPoolLabel();
+  }
+
+  function emptySlot(k) {
+    var i = placed[k];
+    placed[k] = null;
+    slots[k].classList.remove('filled');
+    cards[i].classList.remove('in-slot');
+    poolEl.appendChild(cards[i]);
+    syncPoolLabel();
+  }
+
+  function hintText() {
+    if (placed[0] !== 0) {
+      return 'قربت خالص! أول حاجة بتحصل هي «' + STEPS[0] + '». خلّيها في المكان الأول وجرّب تاني.';
+    }
+    return 'أول حاجة صح! بس لسه فيه جملة مش في مكانها. جرّب تاني.';
+  }
+
+  function check() {
+    var isCorrect = placed[0] === 0 && placed[1] === 1 && placed[2] === 2;
+    if (isCorrect) {
+      feedbackEl.textContent = 'برافو عليك! ده الترتيب الصح بالظبط. غسلت إيديك من الأول للآخر.';
+      feedbackEl.setAttribute('data-kind', 'ok');
+      document.body.classList.add('solved');
+    } else {
+      feedbackEl.textContent = hintText();
+      feedbackEl.setAttribute('data-kind', 'hint');
+    }
+    retryEl.hidden = false;
+  }
+
+  function onCardClick(i) {
+    var at = placed.indexOf(i);
+
+    if (at !== -1) {
+      emptySlot(at);
+      clearFeedback();
+      say('رجّعت الجملة تاني. اختار من الأول.');
+      return;
+    }
+
+    var k = placed.indexOf(null);
+    if (k === -1) { return; }
+
+    fillSlot(k, i);
+    clearFeedback();
+    say('حطّيت الجملة في المكان ' + ORDINALS[k] + '.');
+
+    if (placed.indexOf(null) === -1) { check(); }
+  }
+
+  retryEl.addEventListener('click', function () {
+    for (var k = 0; k < 3; k++) {
+      if (placed[k] !== null) { emptySlot(k); }
+    }
+    layOutPool();
+    clearFeedback();
+    say('يلا نجرّب من الأول.');
+    var first = poolEl.querySelector('.card');
+    if (first) { first.focus(); }
+  });
+
+  makeCards();
+  layOutPool();
+})();
+</script>
+</body>
+</html>

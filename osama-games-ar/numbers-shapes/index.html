@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>الأرقام والأشكال</title>
+<style>
+  :root{
+    --ink:#2f2a4a;
+    --ink-soft:#5b5478;
+    --bg1:#fff6e5;
+    --bg2:#e8f6ff;
+    --card:#ffffff;
+    --good:#1f8a5b;
+    --good-bg:#e3f8ec;
+    --try:#b5701a;
+    --try-bg:#fff2d9;
+    --btn:#ffffff;
+    --btn-border:#c9d7ef;
+    --btn-shadow:#b9cbe8;
+    --accent:#6b5bd6;
+    --accent-shadow:#4c3fb0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 100%);
+    color:var(--ink);
+    font-family:"Segoe UI","Tahoma","Geeza Pro","Noto Sans Arabic","Noto Naskh Arabic","Noto Kufi Arabic","Arabic Typesetting","Traditional Arabic",Arial,sans-serif;
+    -webkit-text-size-adjust:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:18px 14px 28px;
+  }
+  .game{
+    width:100%;
+    max-width:760px;
+    background:var(--card);
+    border-radius:32px;
+    padding:26px 22px 30px;
+    box-shadow:0 14px 40px rgba(60,50,110,.12);
+    text-align:center;
+  }
+  h1{
+    font-size:clamp(26px,6vw,40px);
+    margin:6px 0 6px;
+    line-height:1.35;
+    letter-spacing:0;
+  }
+  .hint{
+    margin:0 0 18px;
+    font-size:clamp(17px,4.2vw,22px);
+    color:var(--ink-soft);
+  }
+  .stage{
+    background:#f7f9ff;
+    border:3px dashed #dbe4f7;
+    border-radius:26px;
+    min-height:250px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:18px 12px;
+    margin-bottom:22px;
+  }
+  .shape{
+    display:block;
+    animation:pop .38s ease-out both;
+  }
+  @keyframes pop{
+    from{transform:scale(.4);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+  }
+  .answers{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:14px;
+    margin-bottom:20px;
+  }
+  .answer{
+    font-family:inherit;
+    font-size:clamp(40px,10vw,60px);
+    line-height:1;
+    font-weight:700;
+    color:var(--ink);
+    background:var(--btn);
+    border:4px solid var(--btn-border);
+    border-radius:22px;
+    box-shadow:0 6px 0 var(--btn-shadow);
+    width:clamp(86px,22vw,112px);
+    height:clamp(86px,22vw,112px);
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, background .2s ease, border-color .2s ease;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    padding:0;
+  }
+  .answer:hover{background:#f2f6ff;}
+  .answer:active{transform:translateY(4px);box-shadow:0 2px 0 var(--btn-shadow);}
+  .answer:focus-visible{outline:4px solid var(--accent);outline-offset:3px;}
+  .answer.right{
+    background:var(--good-bg);
+    border-color:#7fd0a6;
+    box-shadow:0 6px 0 #7fd0a6;
+    color:var(--good);
+  }
+  .answer.gentle-hint{
+    background:#eef3ff;
+    border-color:var(--accent);
+    box-shadow:0 6px 0 #b8aef2;
+  }
+  .answer[disabled]{cursor:default;}
+  .feedback{
+    min-height:64px;
+    margin:0 0 22px;
+    font-size:clamp(19px,4.8vw,26px);
+    line-height:1.5;
+    font-weight:600;
+    border-radius:20px;
+    padding:14px 16px;
+    background:transparent;
+    color:var(--ink-soft);
+    transition:background .2s ease,color .2s ease;
+  }
+  .feedback.good{background:var(--good-bg);color:var(--good);}
+  .feedback.try{background:var(--try-bg);color:var(--try);}
+  .new-round{
+    font-family:inherit;
+    font-size:clamp(20px,4.8vw,26px);
+    font-weight:700;
+    color:#fff;
+    background:var(--accent);
+    border:none;
+    border-radius:22px;
+    box-shadow:0 7px 0 var(--accent-shadow);
+    padding:18px 34px;
+    min-height:68px;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .new-round:hover{background:#7a6be2;}
+  .new-round:active{transform:translateY(4px);box-shadow:0 3px 0 var(--accent-shadow);}
+  .new-round:focus-visible{outline:4px solid #b8aef2;outline-offset:4px;}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  @media (max-width:430px){
+    body{padding:10px 10px 14px;}
+    .game{padding:18px 14px 22px;border-radius:26px;}
+    h1{font-size:clamp(24px,7vw,32px);}
+    .hint{margin-bottom:12px;font-size:16px;}
+    .stage{min-height:190px;padding:12px 8px;margin-bottom:16px;gap:8px;}
+    .answers{gap:10px;margin-bottom:14px;}
+    .feedback{min-height:56px;margin-bottom:14px;padding:10px 12px;font-size:19px;}
+    .new-round{padding:14px 28px;min-height:62px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .shape{animation:none;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<main class="game">
+  <h1>كم عدد الأشكال؟</h1>
+  <p class="hint">اضغط على الرقم الصح</p>
+
+  <section class="stage" id="stage" aria-label="الأشكال"></section>
+
+  <section class="answers" id="answers" aria-label="الأرقام"></section>
+
+  <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+  <button class="new-round" id="newRound" type="button">جولة جديدة</button>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var NUMERALS = ["١", "٢", "٣", "٤", "٥"];
+  var COLORS = ["#f2789f", "#6bb7ea", "#f5b73d", "#8fd18b", "#a98ce6", "#f08a5d"];
+
+  var stage = document.getElementById("stage");
+  var answersBox = document.getElementById("answers");
+  var feedback = document.getElementById("feedback");
+  var newRoundBtn = document.getElementById("newRound");
+
+  var target = 0;
+  var wrongCount = 0;
+  var solved = false;
+  var lastTarget = 0;
+
+  function pick(n, avoid) {
+    var v = n;
+    for (var i = 0; i < 40 && v === avoid; i++) {
+      v = Math.floor(Math.random() * n) + 1;
+    }
+    return v;
+  }
+
+  function shapeSvg(kind, color, size) {
+    var s = size;
+    var half = s / 2;
+    if (kind === "circle") {
+      return '<circle cx="' + half + '" cy="' + half + '" r="' + (half - 2) + '" fill="' + color + '"/>';
+    }
+    if (kind === "square") {
+      var r = s * 0.16;
+      return '<rect x="3" y="3" width="' + (s - 6) + '" height="' + (s - 6) + '" rx="' + r + '" fill="' + color + '"/>';
+    }
+    if (kind === "triangle") {
+      return '<polygon points="' + half + ',4 ' + (s - 3) + ',' + (s - 4) + ' 3,' + (s - 4) + '" fill="' + color + '"/>';
+    }
+    if (kind === "heart") {
+      return '<path d="M' + half + ' ' + (s - 6) +
+        ' C ' + (s * 0.05) + ' ' + (s * 0.55) + ', ' + (s * 0.08) + ' ' + (s * 0.08) + ', ' + half + ' ' + (s * 0.26) +
+        ' C ' + (s * 0.92) + ' ' + (s * 0.08) + ', ' + (s * 0.95) + ' ' + (s * 0.55) + ', ' + half + ' ' + (s - 6) + ' Z" fill="' + color + '"/>';
+    }
+    // star
+    var pts = [];
+    var cx = half, cy = half + 1, outer = half - 2, inner = outer * 0.46;
+    for (var i = 0; i < 10; i++) {
+      var ang = -Math.PI / 2 + i * Math.PI / 5;
+      var rad = (i % 2 === 0) ? outer : inner;
+      pts.push((cx + Math.cos(ang) * rad).toFixed(1) + "," + (cy + Math.sin(ang) * rad).toFixed(1));
+    }
+    return '<polygon points="' + pts.join(" ") + '" fill="' + color + '"/>';
+  }
+
+  function makeShape(kind, color, size, delay) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 " + size + " " + size);
+    svg.setAttribute("width", size);
+    svg.setAttribute("height", size);
+    svg.setAttribute("class", "shape");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.animationDelay = delay + "ms";
+    svg.innerHTML = shapeSvg(kind, color, size);
+    return svg;
+  }
+
+  function countLabel(n) {
+    if (n === 1) return "شكل واحد";
+    if (n === 2) return "شكلين";
+    return NUMERALS[n - 1] + " أشكال";
+  }
+
+  var PRAISE = [
+    "برافو عليك! إجابة صح",
+    "تمام أوي! إجابة صح",
+    "شاطر جداً! إجابة صح",
+    "أيوه كده! إجابة صح"
+  ];
+
+  var TRY_AGAIN = [
+    "قريب أوي! جرّب تاني.",
+    "مش بعيد! جرّب كمان مرة."
+  ];
+
+  function setFeedback(text, cls) {
+    feedback.className = "feedback" + (cls ? " " + cls : "");
+    feedback.textContent = text;
+  }
+
+  function clearButtons() {
+    answersBox.innerHTML = "";
+  }
+
+  function buildAnswers() {
+    for (var i = 1; i <= 5; i++) {
+      (function (n) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "answer";
+        b.dataset.value = String(n);
+        b.setAttribute("aria-label", "الرقم " + NUMERALS[n - 1]);
+        b.textContent = NUMERALS[n - 1];
+        b.addEventListener("click", function () { handleAnswer(n, b); });
+        answersBox.appendChild(b);
+      })(i);
+    }
+  }
+
+  function lockAnswers() {
+    var all = answersBox.querySelectorAll(".answer");
+    for (var i = 0; i < all.length; i++) all[i].disabled = true;
+  }
+
+  function handleAnswer(n, btn) {
+    if (solved) return;
+
+    if (n === target) {
+      solved = true;
+      btn.classList.remove("gentle-hint");
+      btn.classList.add("right");
+      lockAnswers();
+      setFeedback(PRAISE[Math.floor(Math.random() * PRAISE.length)] + "، عدد الأشكال " + countLabel(target) + ".", "good");
+      return;
+    }
+
+    wrongCount++;
+    if (wrongCount === 1) {
+      setFeedback(TRY_AGAIN[Math.floor(Math.random() * TRY_AGAIN.length)], "try");
+      return;
+    }
+
+    // Second miss: gently show the right answer and let the child tap it.
+    setFeedback("مفيش مشكلة خالص. عدد الأشكال " + countLabel(target) + "، يعني الرقم " + NUMERALS[target - 1] + ".", "try");
+    var all = answersBox.querySelectorAll(".answer");
+    for (var i = 0; i < all.length; i++) {
+      if (Number(all[i].dataset.value) === target) {
+        all[i].classList.add("gentle-hint");
+      } else {
+        all[i].disabled = true;
+      }
+    }
+  }
+
+  function newRound() {
+    lastTarget = target;
+    target = pick(5, lastTarget);
+    wrongCount = 0;
+    solved = false;
+
+    stage.innerHTML = "";
+    var kinds = ["star", "circle", "square", "triangle", "heart"];
+    var kind = kinds[Math.floor(Math.random() * kinds.length)];
+    var baseColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+    var size = target <= 2 ? 132 : (target === 3 ? 116 : (target === 4 ? 100 : 92));
+
+    for (var i = 0; i < target; i++) {
+      var color = COLORS[(COLORS.indexOf(baseColor) + i) % COLORS.length];
+      stage.appendChild(makeShape(kind, color, size, i * 90));
+    }
+    stage.setAttribute("data-count", String(target));
+    stage.setAttribute("aria-label", "مجموعة من الأشكال");
+
+    clearButtons();
+    buildAnswers();
+    setFeedback("", "");
+    newRoundBtn.focus({ preventScroll: true });
+  }
+
+  newRoundBtn.addEventListener("click", newRound);
+  newRound();
+})();
+</script>
+</body>
+</html>

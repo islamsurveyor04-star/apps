@@ -1,0 +1,675 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة المهام</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:light only;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#eef2f7;color:#0b1220}
+header{position:sticky;top:0;background:#ffffff;padding:12px 14px;z-index:5;border-bottom:3px solid #16a34a;box-shadow:0 2px 10px #0f172a1f;color:#0b1220}
+h1{margin:0 0 8px;font-size:22px;font-weight:800}
+.add{display:flex;gap:8px;flex-wrap:wrap;background:#ffffff;border:2px solid #cbd5e1;padding:10px;border-radius:14px;box-shadow:0 1px 4px #0f172a14}
+.add input{flex:1 1 100%;padding:14px;border-radius:10px;border:2px solid #94a3b8;font-size:17px;color:#0b1220;background:#fff;min-height:52px}
+.add input::placeholder{color:#64748b}
+.add input.l{flex:1 1 60%}
+.add button{flex:1 1 30%;min-height:52px}
+button{padding:12px;border:0;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+.go{background:#15803d;color:#fff}
+.addb{background:#facc15;color:#1c1917;border:2px solid #a16207}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bar input{flex:1 1 100%;padding:12px;border-radius:10px;border:2px solid #94a3b8;font-size:16px;color:#0b1220;background:#fff;min-height:50px}
+.bar input::placeholder{color:#64748b}
+.bar button{flex:1;background:#fff;color:#0b1220;padding:12px 6px;border:2px solid #94a3b8;min-height:50px;font-size:15px;white-space:nowrap}
+main{padding:10px;max-width:760px;margin:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;margin-bottom:10px;padding:12px;border-radius:14px;border:2px solid #e2e8f0;border-right:7px solid #2563eb;box-shadow:0 1px 4px #0f172a14}
+.row.done{background:#f1f5f9;border-color:#cbd5e1;border-right-color:#15803d}
+.row.done .t{text-decoration:line-through;color:#475569}
+.num{width:62px;padding:10px 4px;text-align:center;font-size:20px;font-weight:800;border-radius:10px;border:2px solid #94a3b8;background:#fff;color:#0b1220;min-height:52px}
+.t{flex:1 1 60%;min-width:0;resize:none;overflow:hidden;font-size:17px;line-height:1.45;background:transparent;border:0;color:#0b1220;font-family:inherit;width:100%;padding:4px 2px}
+.acts{display:flex;flex:1 1 100%;gap:8px;align-items:stretch;flex-wrap:wrap}
+.acts .open,.acts .nolink{flex:1 1 100%}
+.open{background:#15803d;color:#fff;text-decoration:none;padding:14px 12px;border-radius:10px;font-weight:800;text-align:center;font-size:16px;min-height:52px;display:flex;align-items:center;justify-content:center}
+.nolink{background:#f8fafc;color:#334155;padding:14px 12px;border-radius:10px;font-size:16px;font-weight:800;text-align:center;border:2px dashed #94a3b8;min-height:52px}
+.sm{display:flex;gap:8px;flex:1 1 100%}
+.sm button{padding:12px 6px;background:#fff;color:#0b1220;font-size:15px;flex:1;border:2px solid #94a3b8;min-height:52px;white-space:nowrap}
+small{color:#475569;font-size:13px}
+#home{padding:12px 12px 4px;max-width:760px;margin:auto;font-size:17px}
+#home h2{font-size:19px;margin:16px 4px 8px;display:flex;align-items:center;gap:8px}
+#home h2.ok{color:#15803d}#home h2.wait{color:#b45309}#home h2.doing{color:#1d4ed8}
+#home .dot{width:12px;height:12px;border-radius:50%;display:inline-block;background:currentColor;flex:0 0 auto}
+#home .card{background:#fff;border-radius:16px;box-shadow:0 1px 3px #0f172a1f;border:2px solid #e2e8f0;overflow:hidden}
+#home .it{display:block;padding:14px 16px;border-bottom:1px solid #eef2f7;text-decoration:none;color:#0b1220}
+#home .it:last-child{border-bottom:0}
+#home .it b{display:block;font-size:17px;margin-bottom:3px}
+#home .it span{display:block;font-size:14.5px;color:#475569;line-height:1.45}
+#home a.it:after{content:"\2039";float:left;color:#64748b;font-size:22px;line-height:1;margin-top:2px}
+#home .upd{text-align:center;color:#64748b;font-size:13px;margin:14px 0 6px}
+.bigbtn{display:block;width:calc(100% - 24px);max-width:736px;margin:6px auto 14px;padding:18px;border-radius:16px;background:#15803d;color:#fff;font-size:18px;font-weight:800;min-height:60px}
+#boardUI{padding-bottom:20px}
+
+#all{padding:6px 12px 12px;max-width:760px;margin:auto}
+#all h2{font-size:19px;margin:18px 4px 6px;color:#0f172a}
+#all .sum{font-size:13px;color:#475569;margin:0 4px 12px;line-height:1.75;padding:0 4px}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px #0f172a1a;font-size:14px}
+.tbl th{background:#e2e8f0;color:#0f172a;font-size:12.5px;padding:9px 6px;text-align:right}
+.tbl td{padding:9px 6px;border-top:1px solid #eef2f7;vertical-align:top}
+.tbl .tt{font-weight:700;line-height:1.4;font-size:13px}
+.tbl .dt{display:block;color:#94a3b8;font-size:11px;font-weight:400;margin-top:4px}
+.tbl .st{width:78px;text-align:center}.tbl .lk{width:52px;text-align:center}
+.chip{display:inline-block;padding:3px 6px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.c-done{background:#dcfce7;color:#166534;font-size:12px;padding:3px 8px}
+.ck{display:inline-block;width:12px;height:12px;border-radius:50%;background:#16a34a;position:relative;margin-left:5px;vertical-align:-1px}
+.ck:after{content:"";position:absolute;left:3px;top:1px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}.c-work{background:#dbeafe;color:#1e40af}.c-wait{background:#fef3c7;color:#92400e}.c-queue{background:#f1f5f9;color:#475569}
+.lnk{display:inline-block;padding:4px 7px;border-radius:8px;background:#22c55e;color:#04210f;font-size:11.5px;font-weight:800;text-decoration:none}
+.nol{color:#cbd5e1;font-size:13px}
+
+/* ===== TB-EDIT:START (لوحة التعديل) ===== */
+#tbEdit{margin:0 4px 14px}
+#tbTgl{display:block;width:100%;min-height:58px;background:#1d4ed8;color:#fff;font-size:17px;font-weight:800;border-radius:14px;box-shadow:0 2px 8px #1d4ed833}
+#tbTgl.on{background:#b91c1c;box-shadow:0 2px 8px #b91c1c33}
+#tbTgl2{display:block;width:100%;min-height:56px;background:#b91c1c;color:#fff;font-size:17px;font-weight:800;border-radius:14px;margin:12px 0 6px}
+#tbTgl2[hidden]{display:none}
+#tbHint{font-size:13px;color:#334155;background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;padding:10px 12px;margin:10px 0 0;line-height:1.7}
+#tbHint b{color:#0b1220}
+tr.tbctl>td{padding:0 0 8px;border-top:0}
+tr.tbctl .tbrow{display:flex;gap:6px;align-items:stretch;background:#f1f5f9;border:2px solid #cbd5e1;border-radius:12px;padding:6px}
+tr.tbctl button{flex:1;min-height:48px;font-size:14px;font-weight:800;border-radius:10px;border:2px solid #94a3b8;background:#fff;color:#0b1220;padding:8px 4px;white-space:nowrap}
+tr.tbctl .tbpos{flex:0 0 36px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#334155;background:#e2e8f0;border-radius:10px;min-height:48px}
+tr.tbctl .tbdel{background:#fee2e2;color:#991b1b;border-color:#fca5a5;flex:1.05}
+tr.tbctl .tbup,tr.tbctl .tbdown{color:#1e40af;border-color:#93c5fd;background:#eff6ff}
+.tbtrash{border:2px solid #cbd5e1;border-radius:14px;background:#fff;padding:4px 10px;margin:14px 0 4px}
+.tbtrash>summary{font-size:15px;font-weight:800;color:#334155;padding:12px 4px;cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center}
+.tbtrash>summary::-webkit-details-marker{display:none}
+.tbtrash>summary:after{content:"▾";margin-inline-start:auto;font-size:18px;color:#64748b}
+.tbtrash[open]>summary:after{content:"▴"}
+.tbitem{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #eef2f7}
+.tbitem .tbtx{flex:1;font-size:13.5px;line-height:1.5;color:#334155;font-weight:600}
+.tbitem .tbbk{flex:0 0 auto;min-height:46px;padding:8px 14px;background:#dcfce7;color:#166534;border:2px solid #86efac;border-radius:10px;font-size:14px;font-weight:800}
+#tbSnack{position:fixed;left:10px;right:10px;bottom:14px;z-index:60;background:#fff;border:3px solid #16a34a;border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 26px #0f172a3d}
+#tbSnack[hidden]{display:none}
+#tbSnack .tbsn{flex:1;font-size:14px;font-weight:800;color:#0b1220;line-height:1.45}
+#tbSnack button{flex:0 0 auto;min-height:48px;padding:10px 16px;background:#facc15;color:#1c1917;border:2px solid #a16207;border-radius:12px;font-size:15px;font-weight:800}
+/* ===== TB-EDIT:END ===== */
+
+#rep{padding:10px 12px 0;max-width:760px;margin:auto}
+#rep .rep-card{background:#fff;border-radius:16px;box-shadow:0 1px 3px #0f172a1a;padding:14px 16px;border-right:6px solid #16a34a}
+#rep h2{font-size:17px;margin:0 0 6px;color:#0f172a}
+#rep .rep-num{margin:2px 0 8px;font-size:24px;color:#15803d}
+#rep .rep-line{font-size:13px;color:#334155;line-height:2.1;margin:0 0 6px}
+#rep .rep-h{font-size:13px;font-weight:800;color:#0f172a;margin:10px 0 4px}
+#rep .rep-ul{margin:0;padding-right:18px;font-size:13.5px;color:#334155;line-height:1.7}
+#rep .rep-blk{margin:0;font-size:13.5px;color:#92400e;line-height:1.7}
+.locknote{margin:8px 12px 0;padding:9px 12px;border-radius:11px;background:#fff7ed;border:2px solid #fed7aa;color:#7c2d12;font-size:13px;font-weight:800;text-align:center}
+/* ===== TB2: كروت المهام ===== */
+header{position:static}
+.hrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:6px}
+.hrow h1{flex:1 1 120px}
+.dashlink.pulse{flex:1 1 100%;height:34px;min-height:34px;justify-content:center;color:#7c2d12;background:#fff7ed;border-color:#fed7aa}
+.dashlink{flex:0 0 auto;height:32px;min-height:32px;padding:0 8px;font-size:11px;font-weight:800;color:#1d4ed8;text-decoration:none;background:#eff6ff;border:2px solid #bfdbfe;border-radius:9px;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1;font-family:inherit}
+.hrow h1{flex:1 1 auto;min-width:0;font-size:16px;overflow-wrap:anywhere}
+#all{padding:0 10px 24px;max-width:760px;margin:auto}
+#tbBar{position:sticky;top:0;z-index:30;background:#eef2f7;padding:8px 0 6px;box-shadow:0 8px 12px -10px #0f172a40}
+#tbNums{font-size:12.5px;line-height:1.8;color:#334155;font-weight:700;padding:2px 4px 6px}
+#tbNums b{color:#0b1220;font-size:13.5px}
+#tbQ{width:100%;min-height:46px;border-radius:12px;border:2px solid #94a3b8;background:#fff;padding:10px 12px;font-size:16px;font-family:inherit;color:#0b1220;display:block}
+#tbQ::placeholder{color:#64748b}
+#tbF{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#tbF::-webkit-scrollbar{display:none}
+#tbF button{flex:0 0 auto;min-height:40px;padding:8px 13px;border-radius:999px;border:2px solid #cbd5e1;background:#fff;color:#334155;font-size:13.5px;font-weight:800;white-space:nowrap;font-family:inherit}
+#tbF button.on{background:#15803d;border-color:#15803d;color:#fff}
+#tbHint{font-size:11.5px;color:#64748b;margin:6px 2px 0;line-height:1.6}
+#tbHint b{color:#334155}
+#pinsec{padding:0 10px 4px;max-width:760px;margin:auto}
+#pinsec h2{font-size:16px;margin:14px 2px 8px;color:#0f172a;display:flex;align-items:center;gap:8px}
+#tbList{padding-top:6px}
+#tbList h2{font-size:16px;margin:16px 2px 8px;color:#0f172a;display:flex;align-items:center;gap:8px}
+#tbList h2 span{font-size:12px;color:#64748b;font-weight:700}
+.dsec{border:2px solid #cbd5e1;border-radius:14px;background:#fff;padding:2px 10px;margin:14px 0 4px}
+.dsec>summary{font-size:15px;font-weight:800;color:#334155;padding:12px 2px;cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;gap:8px}
+.dsec>summary::-webkit-details-marker{display:none}
+.dsec>summary:after{content:"▾";margin-inline-start:auto;font-size:18px;color:#64748b}
+.dsec[open]>summary:after{content:"▴"}
+.dsec>summary span{font-size:12px;color:#64748b;font-weight:700}
+.cd{background:#fff;border-radius:16px;border:2px solid #e2e8f0;border-right:7px solid #2563eb;padding:10px 12px;margin-bottom:10px;box-shadow:0 1px 4px #0f172a14}
+.cd.st-waiting{border-right-color:#d97706}
+.cd.st-active{border-right-color:#2563eb}
+.cd.st-queued{border-right-color:#94a3b8}
+.cd.st-done{border-right-color:#16a34a;background:#f8fafc}
+.cd.pz{background:#f8fafc;border-right-color:#fbbf24}
+.cd.pz .cdt{color:#94a3b8}
+.cd.pz .cdl,.cd.pz .cdl b{color:#a8b3c2}
+.cd.pz .cdlink{opacity:.65}
+.cdh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grab{width:46px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#f1f5f9;border:2px solid #e2e8f0;color:#64748b;font-size:20px;line-height:1;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.grab:active{cursor:grabbing}
+.cd.dragging{box-shadow:0 12px 26px #0f172a33;border-color:#2563eb;background:#fff;opacity:.92}
+.cd.tb-drop{box-shadow:0 -5px 0 0 #2563eb,0 1px 4px #0f172a14}
+.cdt{font-size:16px;line-height:1.55;font-weight:800;margin:7px 0 5px;color:#0b1220}
+.cdowner{font-size:12.5px;line-height:1.55;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:5px 8px;margin:4px 0 7px;font-weight:800}
+.cdt .edtag{font-size:10.5px;font-weight:800;color:#1d4ed8;background:#dbeafe;border-radius:6px;padding:1px 5px;vertical-align:2px}
+.cdl{font-size:12.5px;line-height:1.65;color:#64748b;margin:0 0 9px}
+.cdl b{color:#475569;font-weight:800}
+.cda{display:flex;gap:5px}
+.cda button{flex:1 1 0;min-width:0;min-height:52px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;color:#0b1220;font-size:16px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 1px;font-family:inherit;line-height:1.1}
+.cda button i{font-style:normal;font-size:10.5px;color:#64748b;font-weight:700}
+.cda .a-up,.cda .a-dn{background:#eff6ff;border-color:#93c5fd;color:#1e40af}
+.cda .a-ed{background:#f5f3ff;border-color:#c4b5fd;color:#5b21b6}
+.cda .a-pz{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+.cda .a-de{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.cdlink{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:7px;border-radius:12px;background:#dcfce7;color:#166534;font-size:14px;font-weight:800;text-decoration:none;border:2px solid #86efac}
+.cded textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.5;padding:9px;border-radius:10px;border:2px solid #2563eb;background:#fff;color:#0b1220;min-height:76px;resize:vertical}
+.cded .row{display:flex;gap:6px;margin-top:6px}
+.cded .row button{flex:1;min-height:48px;border-radius:10px;font-size:14.5px;font-weight:800;border:2px solid #cbd5e1;background:#fff;color:#0b1220;font-family:inherit}
+.cded .row .sv{background:#15803d;border-color:#15803d;color:#fff}
+.chip.c-pause{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+#tbList .empty{text-align:center;color:#64748b;font-size:14px;padding:26px 10px}
+#tbTrash{border:2px solid #cbd5e1;border-radius:14px;background:#fff;padding:4px 10px;margin:16px 0 4px}
+#tbTrash[hidden]{display:none}
+#tbTrashT{display:flex;width:100%;align-items:center;min-height:50px;padding:10px 2px;background:none;border:0;font-family:inherit;font-size:15px;font-weight:800;color:#334155;text-align:right;gap:6px}
+.tbitem{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #eef2f7}
+.tbitem .tbtx{flex:1;font-size:13.5px;line-height:1.5;color:#334155;font-weight:600}
+.tbitem .tbbk{flex:0 0 auto;min-height:48px;padding:8px 14px;background:#dcfce7;color:#166534;border:2px solid #86efac;border-radius:10px;font-size:14px;font-weight:800;font-family:inherit}
+#tbSnack{position:fixed;left:10px;right:10px;bottom:14px;z-index:60;background:#fff;border:3px solid #16a34a;border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 26px #0f172a3d}
+#tbSnack[hidden]{display:none}
+#tbSnack .tbsn{flex:1;font-size:14px;font-weight:800;color:#0b1220;line-height:1.45}
+#tbSnack button{flex:0 0 auto;min-height:48px;padding:10px 16px;background:#facc15;color:#1c1917;border:2px solid #a16207;border-radius:12px;font-size:15px;font-weight:800;font-family:inherit}
+.cdall{display:block;width:100%;min-height:48px;margin-top:7px;border-radius:12px;border:2px solid #6d28d9;background:#6d28d9;color:#fff;font-size:14.5px;font-weight:800;font-family:inherit}
+.cdall:active{background:#5b21b6}
+#tbToast{position:fixed;left:10px;right:10px;bottom:14px;z-index:70;background:#fff;border:3px solid #16a34a;border-radius:16px;padding:13px 14px;font-size:14px;font-weight:800;color:#0b1220;box-shadow:0 8px 26px #0f172a3d;text-align:center}
+#tbToast[hidden]{display:none}
+#tbToast.err{border-color:#b91c1c;color:#991b1b}
+.subs{margin:6px 0 8px;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;padding:0 10px}
+.subs>summary{list-style:none;min-height:44px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#334155;cursor:pointer;padding:8px 0}
+.subs>summary::-webkit-details-marker{display:none}
+.subs>summary:after{content:"▾";margin-inline-start:auto;color:#64748b;font-size:16px}
+.subs[open]>summary:after{content:"▴"}
+.subs ul{margin:0 0 8px;padding:0;list-style:none}
+.subs li{display:flex;gap:7px;align-items:flex-start;padding:7px 0;border-top:1px solid #e2e8f0;font-size:13px;line-height:1.5;color:#334155}
+.subs .schip{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px}
+.subs .hchip{flex:0 0 auto;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;white-space:nowrap}
+.subs .hp-y{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+.subs .hp-n{background:#f1f5f9;color:#94a3b8;border:1px solid #e2e8f0}
+.subs .stt{flex:1}
+.subs .sdt{flex:0 0 auto;font-size:11px;color:#94a3b8;font-weight:700}
+.edtag.split{color:#5b21b6;background:#ede9fe}
+.subs .slt{display:block;font-style:normal;font-size:11.5px;color:#94a3b8;font-weight:600;margin-top:2px}
+
+/* ==== تدقيق ٣٦٠px — أهداف لمس ٤٤px ونص أوضح (١٥ ديسمبر ٢٠٢٦) ==== */
+.dashlink{height:44px!important;min-height:44px!important;font-size:13px!important;padding:0 12px!important;line-height:1.1!important}
+.dashlink.pulse{height:46px!important;min-height:46px!important;font-size:13.5px!important}
+#tbF{flex-wrap:wrap!important;overflow:visible!important;max-width:100%!important}
+
+</style><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="لوحة المهام"><link rel="apple-touch-icon" href="./apple-board.png"></head><body>
+<header><div class="hrow"><h1>لوحة إسلام</h1><a class="dashlink" href="./dash-compare.html">مقارنة</a><a class="dashlink" href="./dashboard.html">الداشبورد</a><a class="dashlink pulse" href="./pulse.html" target="_blank" rel="noopener">نبض الأوامر</a></div><small id="cnt" style="display:none"></small>
+
+</header>
+<section id="rep"><div class="rep-card"><h2>آخر تحديث · الثلاثاء ٢٢ ديسمبر ٢٠٢٦، ٦:٠٧ ص</h2><p class="rep-num"><b><span id="repTotal">176</span> بند مفتوح</b></p><p class="rep-line"><span class="chip c-done"><span class="ck"></span>خلص</span> <b id="repDone">0</b> &nbsp;·&nbsp; <span class="chip c-work">شغال</span> <b id="repWork">176</b> &nbsp;·&nbsp; <span class="chip c-queue">في الطابور</span> <b id="repQueue">0</b></p><p class="rep-line" id="helperTot" hidden></p><p class="rep-h">المصدر: قائمة المهام المفتوحة.</p></div></section>
+<section id="pinsec" hidden>
+<h2 class="doing"><span class="dot"></span>أولوية قصوى</h2>
+<div id="pinWrap"></div>
+</section>
+
+<section id="all">
+<div id="tbBar">
+<div id="tbNums"></div>
+<input id="tbQ" type="search" placeholder="🔍 ابحث في الطلبات" autocomplete="off" autocorrect="off" spellcheck="false">
+<div id="tbF">
+<button type="button" data-f="all" class="on">الكل</button>
+<button type="button" data-f="waiting">مستني قرارك</button>
+<button type="button" data-f="active">شغال</button>
+<button type="button" data-f="queued">الطابور</button>
+<button type="button" data-f="paused">موقوف</button>
+<button type="button" data-f="done">خلص</button>
+</div>
+<p id="tbHint">اسحب من <b>⠿</b> للترتيب · <b>▲▼</b> فوق وتحت · <b>✏️</b> تعديل العنوان · <b>⏸</b> إيقاف مؤقت · <b>🗑</b> حذف</p>
+</div>
+<div id="tbList"></div>
+<div id="tbTrash" hidden>
+<button type="button" id="tbTrashT">🗑 المحذوفة (<b id="tbTn">0</b>) — اضغط ترجّع اللي تحبه</button>
+<div id="tbTl"></div>
+</div>
+<div id="tbToast" hidden></div>
+<div id="tbSnack" hidden><span class="tbsn" id="tbSnackT"></span><button id="tbUndo" type="button">↩️ تراجع</button></div>
+</section>
+
+<script>window.TB_ITEMS=[{"id":"taea2120f","t":"Friends timeline comments from personal account","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":true,"s":[]},{"id":"t570127a2","t":"Daily summary of unanswered comments and messages with suggested replies","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tf3539806","t":"Customer communications","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t27733941","t":"Follow up with interested customers","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tc11619bc","t":"Customer communications","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td6815243","t":"محاكي التفاوض بصوت: اعتراضات وردود وتقييم","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tee4cf423","t":"Customer communications","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t833a2cf3","t":"خطة إمساك مشروع إنشائي كامل: خطوات + قانوني + تسعير + عملاء","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t7e41bc21","t":"Project content review","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1a5283d6","t":"جمع إيميلات المكاتب والمقاولين (بديل آمن للواتساب)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tc0f84324","t":"Facebook groups: page posts (workshop ad) in Minya groups; earlier doctor post done","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t0c0937e6","t":"Instagram work for the workshop","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t63161061","t":"TikTok for the workshop","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t9e8d59a8","t":"YouTube channel work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t2de1110c","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t4686a2f4","t":"Execute the plan shown in the new reel (free tools only)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1a874bc9","t":"Join Facebook groups found by searching every Minya markaz and village name, add to posting list","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tbd351b10","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t13386ba9","t":"كتالوج صفحة Keshk Furniture: صور بلا أشخاص مجمعة لكل أوضة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tdf603f6c","t":"إطلاق خدمة تصميم الأوض (عرض + أسعار + نشر)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t1d7b12a1","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t7789c718","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td8688ab2","t":"تغيير غلاف الفيديو جوه البوست من غير حذف","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t8ce80da4","t":"Learning app audio settings","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tded7c1d8","t":"نشر صور الصفحة: مسار بديل غير أتمتة المتصفح","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"td4501abb","t":"تنفيذ مشروع GIS: صفحة الخدمة + إعلان خمسات + عرض للمكاتب","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td05917e1","t":"فقرة من حلقة درايف على الصفحة بغلاف شيق","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tbdd91e69","t":"Social media video work","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t8fb7cc03","t":"فيديوهات إعلان للورشة بأدوات مجانية + طابور أتمتة زي بوست ضياء","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t900c7e6d","t":"خط المساحة والهندسة: صفحة جديدة + أول محتوى + ربط صفحة الخدمة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tc6c93697","t":"Income project planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tb87ef1b5","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t116252ea","t":"بوست مأمورية جهاز مدينة الفشن الجديدة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tad724bdb","t":"٨ مقالات أثاث → بوستات صفحة جاهزة","st":"active","l":"","u":"","o":"none","p":null,"d":"","pin":false,"s":[]},{"id":"t6965368e","t":"Social media video work","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"ta6e4f33b","t":"دليل نشر صفحة اولاد عبدالرازق (ملف واحد لكل البيانات)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t69c27655","t":"الريلين: تعليق بصوت  + نشر بكلمته","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t116fa44e","t":"بوستات برنامج المساحة على صفحة مكتب","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tcd8e296f","t":"تحليل بوست فيسبوك 1JMBkJc98s وإزاي نستفاد منه","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t94e73bef","t":"Income planning","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t816eecc6","t":"صفحة المكتب: تحديث اللينكات القديمة للينك الصفحة الجديد","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tf2a0f8d5","t":"Social media video work","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tf22e3184","t":"ريل تقسيم الحمام v2: تعديل الباقي + صورة النهاية الجديدة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t1f21d03d","t":"ريل «نصائح تشطيبات ٢٠٢٧» بصوت الوكيل وختم المكتب","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t3a36a000","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t0bec41c4","t":"بنك ٣٠ بوست لصفحة المكتب جاهز للتسليم","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td3ad2dc1","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t85487e70","t":"Social media video work","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t8243d08e","t":"توثيق مستقل وخمسات + منصات فريلانس بديلة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tae7e7122","t":"Personal financial planning","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tfa730f6a","t":"Bedroom cost estimator program for the workshop","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t9f595711","t":"Income planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"te75e02c5","t":"Income planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td4b9e4cf","t":"Income planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1c642eb1","t":"Income planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t529920d9","t":"Skill-development planning","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t9871c287","t":"Income planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1fb68889","t":"Income planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"te8efc9ec","t":"Income planning","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"td846422c","t":"لوحة المهام تتثبت كتطبيق مستقل (PWA) وفيها الداش بورد والنبض","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t3ca04198","t":"مشروع مستقل: توزيع إنارة منزل سكني + توثيق حساب مستقل","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t8f4bb0ec","t":"Project follow-up","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tdfa9d6ab","t":"رأي الوكلاء (Gemini/ChatGPT/Claude/Muse) في نماذج معرض مستقل","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t56af35b4","t":"Workshop management system (phase 1: orders, workers, payments)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t8f21aaf1","t":"GIS management system for his company: content proposal","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t32ad1a74","t":"Morning report: 15 new AI tools registered, decisions pending","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"ta3fc7b28","t":"Field-added sewer lines and manholes digitized for ArcGIS Pro","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tb88c37c2","t":"Civil 3D-like web app for","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tfddf1c66","t":"Arabic easy GIS web app (ArcGIS Pro tasks, step by step)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tdd0f2be1","t":"برنامج متابعة مهام GIS بأدوار: مدير د/ ايهاب + ٦ موظفين","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t45131c34","t":"محاكي CNC راوتر للورشة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t2a5acfea","t":"نظام موحّد: مصفوفة + ورشة، أفضل من نظام Kareem Junior","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t6be798d0","t":"برنامج حساب كميات الردم من نقط التوتال (DXF)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"teeb00081","t":"Account maintenance","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t60deec5e","t":"قسم المساحة في المكتبة: محاكي لكل جهاز مساحي","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tf3501cda","t":"خدمة كميات الحفر والردم للمقاولين في المنيا: برنامج + عرض + سعر","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t71a3b638","t":"Project content review","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t0227ed19","t":"طبقة الفريق والمهام ولوحة اليوم جوّه برنامج الورشة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t71798162","t":"منشور أسعار بالوحدة + ورقة ضمان/مدة/دفعات للورشة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t32fb2f71","t":"سحب التصميمات المجانية من بلانر٥دي للورشة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t0791424b","t":"منصة الهندسة للماث: أول درس نموذج (شرح + تمارين بتتصحح)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"te1b96fb7","t":"بحث مستمر يومي عن شغل مساحة وحصر كميات","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t9d5568a5","t":"قايمة مقاولين ومكاتب هندسية بأرقام تواصل (مصر + الخليج) لحصر ومساحة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t021400bb","t":"Educational app project","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tc501bc28","t":"Math-from-zero learning app","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"ta4b1ddfe","t":"Children's story project","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t6d78b662","t":"Children's story project","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t4dae2831","t":"Savings feed: verified delivery-app codes + Minya supermarket offers","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t8c4318ff","t":"Simplified math explainer app, 3rd primary term 1 (Egypt)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tec16f967","t":"Daily learning schedule","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tdb25bfe5","t":"Task-board app: everything we work on, ordered, with direct links","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tfe20196b","t":"Learning app audio settings","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tce1d8fea","t":"كل مكونات المكتبة تتثبت كتطبيق (PWA) + لينك بصائر","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tf9ed583c","t":"جدول أسعار «تبدأ من» لكل فئة (سفرة/ليفينج/مطبخ/أطفال/أوضة نوم)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t4f8c1873","t":"Update story illustrations","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t3d91d895","t":"Learning app audio settings","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"te3401c78","t":"Update story illustrations","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t312d1aa5","t":"قاعدة بيانات تخطيطات المباني اللي برنامج التصميم يتعلم منها","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t659de6bc","t":"مسار التنجيد والخياطة الصناعية: تعليم كامل من الماكينة للركنة والأنتريه","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t5763ea33","t":"Daily 10 AM continue-confirmation of running tasks","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t07740781","t":"Campaign on all his platforms from Drive media, varied spacing","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t17c14e4d","t":"Health reminder","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t4e0a36da","t":"Bedroom layout 2D and 3D designs for 3.5x3.5 m room","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tf2060e49","t":"Daily morning news voice summary (~5 min, Egypt + world)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tdf29692b","t":"Orders book kept and reviewed daily","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t8328ebc3","t":"The Matrix: manage his 7 life aspects day by day","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tf22fb729","t":"أطلس المصادر: لوحة تحكم لكل المجالات والمنصات","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tee3a7cd9","t":"برنامج داخلي لمتابعة مهام إدارة نظم المعلومات الجغرافية: التصور الكامل","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t8ee01260","t":"تنشيط حساباته بكل الطرق الآمنة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tfc2e8c6b","t":"Four trainer presentations for water-company career path (one subject per track)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tc4a5c30b","t":"إعلان ممول لكل المنصات بأعلى مشاهدات (مجاني الأدوات)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tf0bcd5cd","t":"لوحة المنصات: كل الحسابات والمشاهدات والمتابعين في لوحة واحدة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tb86ae54c","t":"توأم الأوتوكاد: برنامج ويب يعمل مهام أوتوكاد وسيفيل ثري دي","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1678cc3c","t":"تحديث كل المكتبة: نسخ سريعة + تصميم حديث","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td5cb9031","t":"برنامج تسعير العروض + محاكي التفاوض","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"ta6ba3f67","t":"بحث: مجالات الذكاء الاصطناعي مش بيعملها + محاكيات بصوتي","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t2ed15829","t":"كتاب بكل اللي  طلبه ولسه ما اكتملش + لينكات","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t3f28d929","t":"مكتبة كتب مقروءة بالصوت زي بصائر","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t9a11c3fc","t":"لوحة المصفوفة: السبع مجالات يوم بيوم","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tc7c3e2b2","t":"خريطة تفاعلية لنقط الرفع المساحي (DXF)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td79e067c","t":"نقل المكتبة على استضافة أقدر أعدل فيها (Surge)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t4afb10be","t":"برنامج مساعد التخدير والعناية المركزة لطبيبة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t23a9a9e3","t":"الموسوعة العالمية: كتب العالم في المكتبة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tc6ca872b","t":"جرد فولدرات المتجر وتكميل الناقص (المطابخ وغيره)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"ta3bd00c3","t":"كل كتاب: ٣ أزرار (قراءة كاملة زي بصائر + ملخص صوتي + ملخص مكتوب)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t56aba494","t":"برنامج ريموت للتلفزيون والريسيفر","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t448f16b6","t":"المكتبة منشورة بنسخة ddx النهائية وإصلاحات الصوت","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"te992e988","t":"أداة الكليبنج: فيديو طويل → كليب ٣٠-٦٠ ثانية بكابشن عربي","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tdb572ab8","t":"كتالوج أوض: صبحي ثم كشك ثم وهدان","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t23f4810b","t":"اعتراض رسمي لجوجل على إلغاء تجربة Jio (٥ تيرا + جيميني)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tae943c31","t":"فرص شغل حر مدفوعة: تحقق وعرض على","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t26171fd3","t":"شروحات التشطيبات: بنود ومقايسة ومراحل وأسعار","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1ea3b18b","t":"قايمة أدوات مدفوعة بمقابل واضح","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t00e4f910","t":"مراجعة مقاس ٢ وقايمة الناقص","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t8b273fed","t":"قايمة الحسابات الكاملة (٥١) وتسجيل الدخول عليهم كلهم","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tb6ce5825","t":"حل لتنزيل فيديوهات يوتيوب على الكمبيوتر","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t2ff22fba","t":"Children's story project","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t29a12094","t":"عرض يومي: ٣ حاجات جديدة للمكتبة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1de6a7d7","t":"توأم الأوتوكاد بنفس شكل الأوتوكاد: شريط أدوات وأيقونات وأوامر","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tdf6ef0bf","t":"بلانر أوض بمواصفات مصنع: تخطيط ألواح وحساب شغل","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t72448ece","t":"أوامر أوتوكاد بالعربي: تكتب الأمر بالعربي والرسم يتعمل جوه الأوتوكاد","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t5afdb3de","t":"بلانر أوض:  يختار ترتيب الإصلاحات بعد تقرير الست أدوات","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t87c1e566","t":"تشغيل دائم: توزيع الطابور على المساعدين وأدوات AI","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t8cca0ac8","t":"تصميمين للداشبورد: Muse وClaude","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1bdc0739","t":"Account maintenance","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"ta9a1bb53","t":"Account maintenance","st":"active","l":"","u":"","o":"none","p":null,"d":"","pin":false,"s":[]},{"id":"tea814529","t":"بديل ميوز شغال في مصر","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tf7816948","t":"أمر ٨:٠٧ — إثبات الأصول + عينة DXF وعينة حصر + تصحيح الماث + الرد على ميوز","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t9f247756","t":"توثيق حسوب: فحص الحالة + إعادة التقديم لو ما اتعملش، وبدء حساب Upwork","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"te9283c14","t":"سعر إيجار توتال استيشن/GPS من إعلان جروب المساحين","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tc31d463c","t":"مقارنة أسعار: حفاظات هالو بيبي + زيت ١ لتر + حلاوة كيلو","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t490a82fd","t":"أمرا الشيت ١٦ و١٧: صور المتجر + لوحات مشروع الأرض","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tc27dd23e","t":"رسم هندسي لقطعة ٩٫١٠ × ١٥٫١٠ (من صورة الورقة)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"ta38f30e4","t":"تشغيل أدوات الذكاء الاصطناعي الخاملة على شغل حقيقي","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t8270f46d","t":"برنامج القص: صورة تصميم → قائمة قص بالمقاسات","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"te60a62d5","t":"Residential layout planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t25de2ec6","t":"مراجعة برنامج التصميم المعماري عند الأربعة (ميوز/كلود/ChatGPT/جيميني) وإصلاح المؤكد","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t139ef39c","t":"تذكير المغرب: حساب surge + الإيميلات والحسابات والباسوردات","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t6ff88668","t":"Residential layout planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t20b11bba","t":"Residential project planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t8ecb552a","t":"بحث تريند: أعلى مشاهدات في محتوى حلول وتصميمات","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t2a2b5b9e","t":"Residential project planning","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t581254d0","t":"مسار تعلّم إنشائي من الرفع المساحي للتشطيبات + أول درس","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tf45665c0","t":"برنامج تصميم واحد كامل يجمع كل البرامج الحقيقية ونسخنا","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t972a81bc","t":"تسليم أصول الخدامين: ١٥ توزيع أوض + ١٠ منافسين في المنيا","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t31246e2f","t":"كتاب الشغل: كل المجالات في كتاب واحد","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tb2a4fc86","t":"كورس مكثف: ٧ ساعات نوم والباقي شغل ودرس","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tcc13020d","t":"استبدال صوت  بصوت الوكيل في فيديو + ضبط حركة الشفايف","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"ta086d023","t":"متابعة حالة  النفسية بعد كلام ٧:٣٠م","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t023aaa94","t":"متابعة  يوم بيوم (سجل اليوم + خطة)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t20e53345","t":"بروفايل المكتب على منصة SURVO","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t2c336e13","t":"تحليل لينك فيسبوك 1ARPdsvEuk وإزاي نستفيد منه","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t08cda76a","t":"Project content review","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t5eb7cdef","t":"فيد التوفير اليومي (كودات وعروض متحققة)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t20771e9a","t":"Daily reminder","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t3be84346","t":"مراجع وأفكار أدوات AI اللي  بعتها (روابط + خلاصة)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]}];</script>
+<script>
+(function(){
+"use strict";
+var KEY="tb-edits-v1", QK="tb-push-q";
+var NTOPIC="islamtb-7b851fe28b60004644cbb50156ce4cd2";
+var GATE="https://board-cmd-gate.islamsurveyor04.workers.dev";                 /* بوابة Cloudflare — المفتاح مش في الصفحة، بيتسجل من لينك التسليم */
+var NURL=GATE?GATE+"/cmd":"";
+var GKEY="tb_gate";
+function gateTok(){try{return localStorage.getItem(GKEY)||""}catch(e){return ""}}
+function gateHdr(h){h=h||{};var t=gateTok();if(t)h.Authorization="Bearer "+t;return h;}
+function gateBar(){
+  var ex=document.getElementById("tbGateBar");
+  if(gateTok()){if(ex)ex.parentNode.removeChild(ex);return;}
+  if(ex)return;
+  var d=document.createElement("div");d.id="tbGateBar";
+  d.style.cssText="margin:10px 12px 0;padding:12px;border-radius:14px;background:#fff7ed;border:2px solid #fed7aa;color:#7c2d12;font-weight:800;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;line-height:1.5";
+  var sp=document.createElement("span");sp.textContent="الزراير محتاجة تفعيل الجهاز مرة واحدة";
+  var b=document.createElement("button");b.type="button";b.textContent="فعّل الجهاز";
+  b.style.cssText="min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#1d4ed8;color:#fff;font-family:inherit;font-weight:800;font-size:14px";
+  b.onclick=function(){pairDevice();};
+  d.appendChild(sp);d.appendChild(b);
+  document.body.insertBefore(d,document.body.firstChild);
+}
+function pairDevice(){
+  var pin=window.prompt("اكتب كود التفعيل (٦ أرقام) اللي وصلك في الشات");
+  if(!pin)return;
+  pin=String(pin).replace(/[^0-9]/g,"");
+  if(pin.length<6){toast("الكود لازم ٦ أرقام",1);return;}
+  fetch(GATE+"/pair",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin:pin})})
+    .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+    .then(function(x){
+      if(x.s===200&&x.j&&x.j.token){
+        try{localStorage.setItem(GKEY,x.j.token);}catch(e){}
+        toast("الجهاز اتفعّل — الزراير شغالة دلوقتي");gateBar();
+      }else if(x.s===403){toast("الكود غلط أو اتستخدم — اطلب كود جديد",1);}
+      else{toast("مقدرتش أفعّل الجهاز ("+x.s+")",1);}
+    })
+    .catch(function(){toast("مفيش اتصال — جرّب تاني",1);});
+}
+var LOCKED="الزرار بيبعت الأمر للبوابة بمفتاح الجهاز — ولو الإرسال فشل بيتنسخ";
+var DATA=(window.TB_ITEMS||[]).slice();
+var SEC=[["waiting","مستني قرارك"],["active","شغال"],["queued","الطابور"],["done","خلص"]];
+var STL={waiting:"مستني قرارك",active:"شغال",queued:"في الطابور",done:"خلص"};
+var CHIP={waiting:"c-wait",active:"c-work",queued:"c-queue",done:"c-done"};
+var list=document.getElementById("tbList"),bar=document.getElementById("tbNums"),
+    qel=document.getElementById("tbQ"),fbox=document.getElementById("tbF"),
+    trash=document.getElementById("tbTrash"),tl=document.getElementById("tbTl"),tn=document.getElementById("tbTn"),
+    snack=document.getElementById("tbSnack"),snackT=document.getElementById("tbSnackT");
+if(!list)return;
+
+/* ---------- state ---------- */
+function load(){var o={};try{o=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){o={}}
+  return {r:(o.r&&typeof o.r==="object"&&!Array.isArray(o.r))?o.r:{},
+          h:Array.isArray(o.h)?o.h.slice():[],
+          p:Array.isArray(o.p)?o.p.slice():[],
+          t:(o.t&&typeof o.t==="object"&&!Array.isArray(o.t))?o.t:{}};}
+var E=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:2,r:E.r,h:E.h,p:E.p,t:E.t}))}catch(e){}schedulePush();}
+
+/* ---------- items ---------- */
+var byId={},items=DATA.map(function(x){var it={id:x.id,t:x.t,st:x.st,l:x.l,u:x.u||"",o:x.o||"none",s:x.s||[],pin:x.pin||0,def:0};byId[it.id]=it;return it;});
+var dn=0;
+SEC.forEach(function(s){items.filter(function(it){return it.st===s[0]}).forEach(function(it){it.def=++dn})});
+/* one-time: the previous page built ids from title + the "آخر حاجة" line;
+   move any saved overrides onto the new title-only id */
+function fnv(str){var b=new TextEncoder().encode(str),h=0x811c9dc5;for(var i=0;i<b.length;i++){h^=b[i];h=Math.imul(h,0x01000193)>>>0;}return ("0000000"+h.toString(16)).slice(-8);}
+(function migrate(){
+  var map={},changed=false;
+  items.forEach(function(it){
+    var legacy="t"+fnv(it.t+'<span class="dt lt"><b>آخر حاجة:</b> '+it.l+'</span>');
+    if(legacy!==it.id)map[legacy]=it.id;
+  });
+  function mv(id){var n=map[id];if(n){changed=true;return n;}return id;}
+  E.h=E.h.map(mv);E.p=E.p.map(mv);
+  var r2={},t2={},k;
+  for(k in E.r)r2[mv(k)]=E.r[k];
+  for(k in E.t)t2[mv(k)]=E.t[k];
+  E.r=r2;E.t=t2;
+  if(changed){try{localStorage.setItem(KEY,JSON.stringify({v:2,r:E.r,h:E.h,p:E.p,t:E.t}))}catch(e){}}
+})();
+function title(it){var e=E.t[it.id];return (e&&e.replace(/\s+/g," ").trim())||it.t;}
+function isEdited(it){var e=E.t[it.id];return !!(e&&e.trim()&&e.trim()!==it.t);}
+function rank(it){var v=E.r[it.id];return (typeof v==="number"&&isFinite(v))?v:it.def;}
+function isHid(id){return E.h.indexOf(id)>-1;}
+function isPz(id){return E.p.indexOf(id)>-1;}
+function visible(){return items.filter(function(it){return !isHid(it.id)});}
+function sortSec(k){return visible().filter(function(it){return !it.pin}).filter(function(it){return it.st===k}).sort(function(a,b){return (rank(a)-rank(b))||(a.def-b.def)});}
+function displayOrder(){var o=[];SEC.forEach(function(s){o=o.concat(sortSec(s[0]))});return o;}
+
+/* ---------- helpers ---------- */
+var ARD="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return ARD[+d]});}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function singleOwner(o){return !!o&&o!=="none";}
+function ownerLabel(o){o=String(o||"");if(o==="me")return "أنا (Instinct)";if(o==="user")return "المستخدم";if(o==="islam")return "إسلام";if(o==="010"||o==="011")return o;if(o.indexOf("agent:")===0)return o.slice(6);if(o.indexOf("tool:")===0)return o.slice(5);return "غير محدد";}
+var filter="all",query="";
+function match(it){
+  if(query){var s=(title(it)+" "+it.l).toLowerCase();if(s.indexOf(query)<0)return false;}
+  if(filter==="all")return true;
+  if(filter==="paused")return isPz(it.id);
+  return it.st===filter;
+}
+function counts(){var c={total:0,done:0,active:0,waiting:0,queued:0,paused:0};
+  visible().forEach(function(it){c.total++;if(isPz(it.id))c.paused++;else c[it.st]++;});
+  return c;}
+
+/* ---------- render ---------- */
+function cardHTML(it){
+  var pz=isPz(it.id),ed=isEdited(it);
+  var h='<article class="cd st-'+it.st+(pz?" pz":"")+'" data-id="'+it.id+'">';
+  h+='<div class="cdh"><span class="chip '+(pz?"c-pause":CHIP[it.st])+'">'+(pz?"موقوف مؤقتًا":STL[it.st])+'</span>';
+  h+='<span class="grab" aria-label="اسحب للترتيب">⠿</span></div>';
+  var parts=it.s||[];
+  h+='<h3 class="cdt">'+esc(title(it))+(ed?' <span class="edtag">معدّل</span>':'')+(parts.length?' <span class="edtag split">مقسم</span>':'')+'</h3>';
+  if(singleOwner(it.o))h+='<p class="cdowner">المسؤول: '+esc(ownerLabel(it.o))+'</p>';
+  if(it.l)h+='<p class="cdl"><b>آخر حاجة:</b> '+esc(it.l)+'</p>';
+  if(parts.length){
+    var dn=0,hy=0,hyq=0,hyd=0,hya=0;parts.forEach(function(x){if(x.st==="done")dn++;
+      if(x.hp===true){hy++;if(x.st==="queued")hyq++;else if(x.st==="done")hyd++;else hya++;}});
+    var hbrk=hy?' · مساعد: '+ar(hy)+' ينفع ('+ar(hyq)+' طابور · '+ar(hyd)+' خلص'+(hya?' · '+ar(hya)+' شغال':'')+')':'';
+    h+='<details class="subs"><summary>الأجزاء: '+ar(dn)+' من '+ar(parts.length)+' خلصوا'+hbrk+'</summary><ul>';
+    parts.forEach(function(x){
+      var hb=x.hp===true?'<span class="hchip hp-y">مساعد: ينفع</span>':(x.hp===false?'<span class="hchip hp-n">مساعد: مينفعش</span>':'');
+      h+='<li>'+hb+'<span class="schip '+CHIP[x.st]+'">'+STL[x.st]+'</span><span class="stt">'+esc(x.t)+(x.l?'<em class="slt">'+esc(x.l)+'</em>':'')+'</span>'+(x.dl?'<span class="sdt">'+esc(x.dl)+'</span>':'')+'</li>';
+    });
+    h+='</ul></details>';
+  }
+  h+='<div class="cda">'+
+     '<button type="button" data-a="up">▲<i>فوق</i></button>'+
+     '<button type="button" data-a="dn">▼<i>تحت</i></button>'+
+     '<button type="button" data-a="ed">✏️<i>تعديل</i></button>'+
+     '<button type="button" data-a="pz" title="'+LOCKED+'">⏸<i>أمر إيقاف</i></button>'+
+     '<button type="button" data-a="de">🗑<i>حذف</i></button></div>';
+  if(!singleOwner(it.o))h+='<button class="cdall" type="button" data-a="all" title="'+LOCKED+'">⚡ كلّف الكل بالمهمة</button>';
+  if(it.u)h+='<a class="cdlink" href="'+esc(it.u)+'" target="_blank" rel="noopener">↗ افتح البرنامج</a>';
+  return h+'</article>';
+}
+function renderPinned(){
+  var wrap=document.getElementById("pinWrap"), sec=document.getElementById("pinsec");
+  if(!wrap||!sec)return;
+  var pins=DATA.filter(function(it){return it.pin&&!isHid(it.id);});
+  wrap.innerHTML=pins.map(cardHTML).join("");
+  sec.hidden=!pins.length;
+}
+function render(){
+  var c=counts();
+  renderPinned();
+  bar.innerHTML='<b>'+c.total+'</b> طلب · <b>'+c.done+'</b> خلص · <b>'+c.active+'</b> شغال · <b>'+c.waiting+'</b> مستني · <b>'+c.queued+'</b> طابور'+(c.paused?' · <b>'+c.paused+'</b> موقوف':'');
+  (function(){function rp(i,v){var e=document.getElementById(i);if(e)e.textContent=v;}
+    rp("repTotal",c.total);rp("repDone",c.done);rp("repWork",c.active);rp("repQueue",c.queued);
+    var ht=0,hq=0,hd=0,ha=0;
+    DATA.forEach(function(it){(it.s||[]).forEach(function(x){if(x.hp!==true)return;
+      ht++;if(x.st==="queued")hq++;else if(x.st==="done")hd++;else ha++;});});
+    var el=document.getElementById("helperTot");
+    if(el)el.innerHTML='<span class="chip c-work">مساعد</span> <b>'+ar(ht)+'</b> جزء ينفع · <b>'+ar(hq)+'</b> طابور · <b>'+ar(hd)+'</b> خلص'+(ha?' · <b>'+ar(ha)+'</b> شغال':'')+' <span class="hintsum">(المجموع '+ar(ht)+')</span>';})();
+  var html="",shown=0;
+  SEC.forEach(function(s){
+    var k=s[0],arr=sortSec(k).filter(match);
+    if(!arr.length)return;
+    shown+=arr.length;
+    if(k==="done"){
+      var open=(filter==="done"||query)?' open':'';
+      html+='<details class="dsec"'+open+'><summary>خلص <span>('+arr.length+')</span></summary><div class="sec" data-k="done">'+arr.map(cardHTML).join("")+'</div></details>';
+    }else{
+      html+='<h2>'+s[1]+' <span>('+arr.length+')</span></h2><div class="sec" data-k="'+k+'">'+arr.map(cardHTML).join("")+'</div>';
+    }
+  });
+  if(!shown)html='<p class="empty">مفيش نتايج للبحث أو الفلتر ده.</p>';
+  list.innerHTML=html;
+  refreshTrash();
+}
+function refreshTrash(){
+  var hs=items.filter(function(it){return isHid(it.id)});
+  tn.textContent=hs.length;
+  trash.hidden=hs.length===0;
+  tl.innerHTML="";
+  hs.forEach(function(it){
+    var d=document.createElement("div");d.className="tbitem";
+    var s=document.createElement("span");s.className="tbtx";s.textContent=title(it);
+    var b=document.createElement("button");b.type="button";b.className="tbbk";b.textContent="↩️ رجّع";
+    b.onclick=function(){unhide(it.id)};
+    d.appendChild(s);d.appendChild(b);tl.appendChild(d);
+  });
+}
+
+/* ---------- actions ---------- */
+var snT=null,snId=null;
+function snackbar(msg,id){
+  if(!snack)return;
+  snackT.textContent=msg;snack.hidden=false;snId=id||null;
+  clearTimeout(snT);snT=setTimeout(function(){snack.hidden=true;snId=null;},10000);
+}
+function move(id,dir){
+  var it=byId[id];if(!it)return;
+  var arr=sortSec(it.st),i=arr.indexOf(it),j=i+dir;
+  if(i<0||j<0||j>=arr.length)return;
+  var a=arr[i],b=arr[j],ra=rank(a),rb=rank(b);
+  if(ra===rb){arr.forEach(function(x,k){E.r[x.id]=k+1});ra=rank(a);rb=rank(b);}
+  E.r[a.id]=rb;E.r[b.id]=ra;
+  save();render();
+  var el=list.querySelector('[data-id="'+id+'"]');
+  if(el){try{el.scrollIntoView({block:"nearest"})}catch(e){}}
+}
+function togglePause(id){
+  var i=E.p.indexOf(id);
+  if(i>-1)E.p.splice(i,1);else E.p.push(id);
+  save();render();
+}
+function hide(id){
+  if(isHid(id))return;
+  var it=byId[id];if(!it)return;
+  E.h.push(id);save();render();
+  snackbar("اتخبّى من اللوحة — الطلب لسه عندي",id);
+}
+function unhide(id){
+  var i=E.h.indexOf(id);
+  if(i>-1){E.h.splice(i,1);save();render();}
+  if(snack){snack.hidden=true;}clearTimeout(snT);snId=null;
+}
+function startEdit(id){
+  var cardEl=list.querySelector('[data-id="'+id+'"]');if(!cardEl)return;
+  var it=byId[id],h=cardEl.querySelector(".cdt");if(!it||!h)return;
+  var wrap=document.createElement("div");wrap.className="cded";
+  wrap.innerHTML='<textarea rows="2" maxlength="240"></textarea><div class="row"><button type="button" data-a="sv" class="sv">حفظ</button><button type="button" data-a="cn">إلغاء</button></div>';
+  var ta=wrap.querySelector("textarea");
+  ta.value=title(it);
+  h.replaceWith(wrap);
+  wrap.setAttribute("data-ed",id);
+  try{ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);}catch(e){}
+}
+function saveEdit(wrap){
+  var id=wrap.getAttribute("data-ed"),ta=wrap.querySelector("textarea"),it=byId[id];
+  if(!it)return;
+  var v=(ta.value||"").replace(/\s+/g," ").trim();
+  if(!v||v===it.t){delete E.t[id];}else{E.t[id]=v;}
+  save();render();
+}
+function cancelEdit(){render();}
+
+/* ---------- delegation ---------- */
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("button[data-a]"):null;
+  if(!b)return;
+  var a=b.getAttribute("data-a"),cardEl=b.closest(".cd"),id=cardEl?cardEl.getAttribute("data-id"):null;
+  if(a==="sv"){var w=b.closest(".cded");if(w)saveEdit(w);return;}
+  if(a==="cn"){cancelEdit();return;}
+  if(!id)return;
+  if(a==="all"){allOn(id,b);return;}
+  if(a==="up")move(id,-1);
+  else if(a==="dn")move(id,1);
+  else if(a==="ed")startEdit(id);
+  else if(a==="pz"){var it2=byId[id];if(it2)sendCmd("pause",title(it2),b);}
+  else if(a==="de")hide(id);
+});
+if(snack){
+  document.getElementById("tbUndo").addEventListener("click",function(){
+    if(snId)unhide(snId);else snack.hidden=true;
+  });
+}
+fbox.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("button[data-f]"):null;if(!b)return;
+  filter=b.getAttribute("data-f");
+  [].forEach.call(fbox.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)});
+  render();
+});
+var qT=null;
+qel.addEventListener("input",function(){
+  clearTimeout(qT);
+  qT=setTimeout(function(){query=(qel.value||"").trim().toLowerCase();render();},140);
+});
+
+/* ---------- drag to reorder (handle only, so scrolling stays normal) ---------- */
+var drag=null;
+list.addEventListener("pointerdown",function(e){
+  var g=e.target.closest?e.target.closest(".grab"):null;
+  if(!g)return;
+  var cardEl=g.closest(".cd");if(!cardEl)return;
+  e.preventDefault();
+  var sec=cardEl.parentNode;
+  drag={card:cardEl,sec:sec,cards:[].slice.call(sec.querySelectorAll(".cd")),target:null,marked:null,moved:false};
+  cardEl.classList.add("dragging");
+  try{g.setPointerCapture(e.pointerId);}catch(_){}
+});
+list.addEventListener("pointermove",function(e){
+  if(!drag)return;
+  var y=e.clientY,others=drag.cards.filter(function(el){return el!==drag.card}),tgt=null;
+  for(var i=0;i<others.length;i++){var r=others[i].getBoundingClientRect();if(y<r.top+r.height/2){tgt=others[i];break;}}
+  drag.moved=true;drag.target=tgt;
+  if(drag.marked&&drag.marked!==tgt)drag.marked.classList.remove("tb-drop");
+  if(tgt){tgt.classList.add("tb-drop");drag.marked=tgt;}
+  else if(drag.marked){drag.marked.classList.remove("tb-drop");drag.marked=null;}
+},{passive:true});
+function endDrag(){
+  if(!drag)return;
+  var d=drag;drag=null;
+  d.card.classList.remove("dragging");
+  if(d.marked)d.marked.classList.remove("tb-drop");
+  if(d.moved)commitDrag(d);
+}
+list.addEventListener("pointerup",endDrag);
+list.addEventListener("pointercancel",endDrag);
+list.addEventListener("lostpointercapture",endDrag);
+function commitDrag(d){
+  var others=d.cards.filter(function(el){return el!==d.card});
+  var at=d.target?others.indexOf(d.target):others.length;
+  if(at<0)at=others.length;
+  var prev=at>0?byId[others[at-1].getAttribute("data-id")]:null;
+  var next=at<others.length?byId[others[at].getAttribute("data-id")]:null;
+  var it=byId[d.card.getAttribute("data-id")];
+  if(!it)return;
+  var rp=prev?rank(prev):null,rn=next?rank(next):null,nr;
+  if(rp!==null&&rn!==null)nr=(rp+rn)/2;
+  else if(rp!==null)nr=rp+1;
+  else if(rn!==null)nr=rn-1;
+  else nr=it.def;
+  if((rp!==null&&nr<=rp)||(rn!==null&&nr>=rn)){
+    var arr=sortSec(it.st);arr.forEach(function(x,k){E.r[x.id]=k+1;});
+    rp=prev?rank(prev):null;rn=next?rank(next):null;
+    if(rp!==null&&rn!==null)nr=(rp+rn)/2;
+    else if(rp!==null)nr=rp+1;
+    else if(rn!==null)nr=rn-1;
+    else nr=it.def;
+  }
+  E.r[it.id]=nr;
+  save();render();
+}
+
+/* ---------- "everyone on this task" ---------- */
+var toastEl=document.getElementById("tbToast"),toastT=null;
+function toast(msg,err){
+  if(!toastEl)return;
+  toastEl.textContent=msg;toastEl.hidden=false;toastEl.className=err?"err":"";
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.hidden=true;},5000);
+}
+function copyText(txt,btn,msg){
+  function done(){ toast(msg||"اتنسخ — الصقه في الشات"); if(btn){var o=btn.getAttribute("data-lbl")||btn.textContent;btn.textContent="اتنسخ ✓";setTimeout(function(){btn.textContent=o;},2000);} }
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){toast("مقدرتش أنسخ — علّم وانسخ بإيدك",1);}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fallback);}
+  else fallback();
+}
+function cmdId(){try{if(crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
+  return "c"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}
+function humanCmd(action,item){
+  if(action==="all_on")return (item==="*"?"شغّل الكل على الطابور":"الكل عليها: "+item);
+  if(action==="pause")return "وقف: "+item;
+  if(action==="reassign")return "وزّع: "+item;
+  if(action==="activate")return "نشّط: "+item;
+  return action+": "+item;
+}
+function sendCmd(action,item,btn){
+  var id=cmdId(), ts=Date.now(), p={};
+  p[action]=item||"*";                 /* نفس الشكل القديم عشان المستهلك يفهمه */
+  p.v=1; p.action=action; p.item=item||"*"; p.ts=ts; p.id=id;
+  var body=JSON.stringify(p);
+  function ok(){toast("اتبعت ✓ — وصل الأمر");if(btn){btn.setAttribute("data-lbl",btn.textContent);btn.textContent="اتبعت ✓";setTimeout(function(){btn.textContent=btn.getAttribute("data-lbl")||btn.textContent;},2000);}}
+  function fallback(msg){copyText(humanCmd(action,item),btn,msg);if(!msg)toast("الإرسال فشل — اتنسخ، الصقه في الشات",1);}
+  if(!NURL){fallback();return;}
+  if(!gateTok()){fallback("الجهاز مش متفعل — دوس «فعّل الجهاز» فوق. الأمر اتنسخ");return;}
+  fetch(NURL,{method:"POST",headers:gateHdr({"Content-Type":"application/json"}),body:body,keepalive:true})
+    .then(function(r){if(r.status===401)throw new Error("401");if(!r.ok)throw new Error("gate "+r.status);ok();})
+    .catch(function(e){fallback(String((e&&e.message)||"")==="401"?"المفتاح مرفوض (401) — الأمر اتنسخ ومحدش نفّذه":"الإرسال فشل — اتنسخ، الصقه في الشات");});
+}
+function allOn(id,btn){var it=byId[id];if(!it)return;sendCmd("all_on",title(it),btn);}
+
+/* ---------- إرسال مقفول (مفيش مسار موثّق) ---------- */
+var sendT=null,retryT=null,sending=false;
+function qload(){try{return JSON.parse(localStorage.getItem(QK)||"{}")||{}}catch(e){return {}}}
+function qsave(o){try{localStorage.setItem(QK,JSON.stringify(o))}catch(e){}}
+function blen(s){try{return new TextEncoder().encode(s).length}catch(e){return s.length*2}}
+function sig(){return JSON.stringify([E.h.slice().sort(),E.p.slice().sort(),visible().map(function(it){return it.id}),Object.keys(E.t).sort().map(function(k){return k+":"+E.t[k]})])}
+function orderSig(){return visible().map(function(it){return it.id}).join(",")}
+function buildPayloads(){
+  var ord=displayOrder(),now=Date.now();
+  var hidT=items.filter(function(it){return isHid(it.id)}).map(title);
+  var pzT=items.filter(function(it){return isPz(it.id)&&!isHid(it.id)}).map(title);
+  var edT=items.filter(isEdited).map(function(it){return [it.t,title(it)]});
+  var mv=[],pos=0;
+  ord.forEach(function(it){pos++;if(typeof E.r[it.id]==="number")mv.push([title(it),pos]);});
+  if(mv.length>40)mv=mv.slice(0,40);
+  var base={v:2,ts:now,n:ord.length,hidden:hidT,paused:pzT,edited:edT,moved:mv};
+  var head=[],budget=3400,i,k,t;
+  for(i=0;i<ord.length;i++){
+    t={};for(k in base)t[k]=base[k];
+    t.order=head.concat([title(ord[i])]);
+    if(blen(JSON.stringify(t))>budget)break;
+    head.push(title(ord[i]));
+  }
+  var small={};for(k in base)small[k]=base[k];
+  small.order=head;small.order_count=ord.length;small.order_trunc=head.length<ord.length;
+  var full={};for(k in base)full[k]=base[k];
+  full.order=ord.map(title);
+  return {small:JSON.stringify(small),full:JSON.stringify(full)};
+}
+function post(body,headers){
+  return Promise.reject(new Error("writes disabled"));
+}
+function armRetry(ms){clearTimeout(retryT);retryT=setTimeout(function(){doSend()},ms||20000)}
+function pending(){var q=qload();return !!(q.sig&&q.sig!==q.sent)}
+function doSend(){
+  if(!NURL)return;                       /* الأوامر مقفولة — مفيش إرسال */
+  var q=qload();
+  if(!q.sig||q.sig===q.sent||sending)return;
+  if(navigator.onLine===false){armRetry(8000);return;}
+  var s=q.sig,os=orderSig(),p=buildPayloads(),chain;
+  sending=true;
+  var SMALL={"Content-Type":"text/plain;charset=UTF-8","Title":"board-edits"};
+  var FULL={"Content-Type":"application/json;charset=UTF-8","Title":"board-edits-full","Filename":"board-edits.json"};
+  if(q.fullSig!==os)chain=post(p.full,FULL).then(function(){return post(p.small,SMALL)});
+  else chain=post(p.small,SMALL);
+  chain.then(function(){
+    sending=false;clearTimeout(retryT);retryT=null;
+    var q2=qload();q2.sent=s;q2.sig=s;
+    if(q2.fullSig!==os)q2.fullSig=os;
+    qsave(q2);
+  }).catch(function(e){
+    sending=false;
+    try{console.warn("tb-push failed: "+((e&&e.message)||e))}catch(_){}
+    armRetry(8000);
+  });
+}
+function schedulePush(){
+  var q=qload();q.sig=sig();qsave(q);
+  clearTimeout(sendT);sendT=setTimeout(doSend,2500);
+}
+window.addEventListener("online",function(){if(pending())doSend()});
+window.addEventListener("pagehide",function(){if(pending()){clearTimeout(sendT);doSend()}});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&pending()){clearTimeout(sendT);doSend()}});
+window.addEventListener("storage",function(e){if(e.key!==KEY)return;E=load();render();});
+if(pending())setTimeout(doSend,1500);
+
+render();
+gateBar();
+})();
+
+</script>
+<script src="./pwa.js" defer></script>
+</body></html>

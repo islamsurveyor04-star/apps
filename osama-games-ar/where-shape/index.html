@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فين الشكل؟</title>
+<style>
+  :root{
+    --ink:#11161c; --muted:#4c5763; --line:#c9d2dc; --bg:#ffffff;
+    --ok:#1b6b3a; --okbg:#eaf6ee; --focus:#0b4f9c; --soft:#f7f9fb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:19px; line-height:1.7;
+    padding:18px 16px 40px; max-width:640px; margin:0 auto;
+  }
+  h1{font-size:23px; margin:0 0 6px}
+  .lead{color:var(--muted); font-size:16.5px; margin:0 0 14px}
+  .bar{font-size:16px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:12px}
+  .bar b{color:var(--ink)}
+  .qline{font-size:19px; font-weight:700; margin:0 0 10px}
+
+  .gridwrap{border:2px solid var(--line); border-radius:14px; padding:10px; margin:0 0 8px}
+  .grid{display:grid; grid-template-columns:44px repeat(3,1fr); gap:6px; direction:rtl}
+  .corner{display:grid; place-items:center; font-size:12px; font-weight:700; color:var(--ink);
+    line-height:1.15; text-align:center; border:2px solid #123; border-radius:999px;
+    background:#eef2f7; padding:2px 2px}
+  .colhead,.rowhead{display:grid; place-items:center; font-size:17px; font-weight:700; color:var(--muted)}
+  .cell{
+    min-height:74px; border:2px solid var(--line); border-radius:10px; background:#fff;
+    display:grid; place-items:center;
+  }
+  .cell.filled{background:var(--soft)}
+  .cell.asked{border-style:dashed; border-color:#3d4753}
+  .sh{display:block}
+  .sh.circle{width:28px; height:28px; border-radius:50%; background:#123}
+  .sh.square{width:26px; height:26px; background:#123}
+  .sh.triangle{width:0; height:0; border-left:15px solid transparent; border-right:15px solid transparent; border-bottom:27px solid #123; background:none}
+  .dirs{margin:8px 0 0; font-size:15px; color:var(--muted); text-align:center}
+
+  .opts{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 4px}
+  .optcell{display:grid; gap:2px}
+  .pick{
+    min-height:84px; padding:8px 6px; font:inherit; font-size:18px; font-weight:700;
+    color:#fff; background:#123; border:2px solid #123; border-radius:12px; cursor:pointer;
+    display:grid; justify-items:center; gap:4px;
+  }
+  .pick:hover{background:#1d2b3a}
+  .pick:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .pick[aria-disabled="true"]{cursor:default; opacity:.7}
+  .pick.ok{background:var(--ok); border-color:var(--ok); opacity:1}
+  .pick.tried{background:#8c96a1; border-color:#8c96a1}
+  .pick .sh.circle,.pick .sh.square{background:#fff}
+  .pick .sh.triangle{border-bottom-color:#fff}
+  .pick.ok .sh.circle,.pick.ok .sh.square{background:#fff}
+  .state{margin:0; font-size:15px; font-weight:700; text-align:center; min-height:22px}
+  .state.ok{color:var(--ok)}
+  .state.tried{color:var(--muted)}
+
+  .fb{margin:14px 0 0; padding:12px 14px; border-radius:12px; font-size:17px; border:1px solid transparent}
+  .fb:empty{display:none}
+  .fb.hint{background:#f2f5f9; border-color:var(--line)}
+  .fb.good{background:var(--okbg); border-color:var(--ok)}
+  .fb.reveal{background:var(--soft); border-color:var(--line)}
+  .fb .why{display:block; margin-top:6px; color:var(--muted); font-size:16.5px}
+
+  .actions{margin:16px 0 0; display:grid; gap:10px}
+  .btn{min-height:60px; padding:12px 18px; font:inherit; font-size:20px; font-weight:700; border-radius:12px; border:2px solid #123; background:#123; color:#fff; cursor:pointer}
+  .btn:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .btn[hidden]{display:none}
+  .foot{margin:24px 0 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:14.5px}
+</style>
+</head>
+<body>
+
+<h1>فين الشكل؟</h1>
+<p class="lead">في الشبكة تلات أشكال: دائرة، ومثلث، ومربع. كل واحد في مكان مختلف. اقرأ السؤال، وشوف الشكل اللي في الصف أو العمود المطلوب.</p>
+
+<div class="bar" id="roundlbl">الجولة <b>١</b> من <b>٣</b></div>
+
+<p class="qline" id="qline">—</p>
+
+<div class="gridwrap">
+  <div class="grid" id="grid"></div>
+  <p class="dirs">الصفوف من فوق لتحت، والعمود الأول على اليمين.</p>
+</div>
+
+<div class="opts" id="opts"></div>
+
+<div class="fb" id="fb" role="status" aria-live="polite"></div>
+
+<div class="actions">
+  <button class="btn" id="next" type="button" hidden>الجولة اللي بعدها</button>
+  <button class="btn" id="again" type="button" hidden>العب تاني</button>
+</div>
+
+<p class="foot">الصفحة دي شغالة لوحدها على جهازك: مفيش صور، ولا صوت، ولا وقت، ولا إنترنت، ومفيش حاجة بتتسجل.</p>
+
+<script>
+(function(){
+  "use strict";
+
+  var ARABIC = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARABIC[+d]; }); }
+  function shuffled(a){
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
+
+  var ROWNAME = ["الأول", "التاني", "التالت"];
+  var SHAPES = {
+    circle:   { cls: "circle",   name: "دائرة" },
+    triangle: { cls: "triangle", name: "مثلث" },
+    square:   { cls: "square",   name: "مربع" }
+  };
+
+  // one shape per row and per column, so a row or a column always has exactly one shape
+  var SET = [
+    { place: { circle:[0,0], triangle:[1,2], square:[2,1] }, ask: { kind:"row", index:1 }, answer:"triangle" },
+    { place: { triangle:[0,1], square:[1,0], circle:[2,2] }, ask: { kind:"col", index:0 }, answer:"square" },
+    { place: { square:[0,2], circle:[1,1], triangle:[2,0] }, ask: { kind:"col", index:1 }, answer:"circle" }
+  ];
+
+  var el = {
+    roundlbl: document.getElementById("roundlbl"),
+    qline: document.getElementById("qline"),
+    grid: document.getElementById("grid"),
+    opts: document.getElementById("opts"),
+    fb: document.getElementById("fb"),
+    next: document.getElementById("next"),
+    again: document.getElementById("again")
+  };
+
+  var rounds = [], idx = 0, wrongHere = 0, answered = false;
+
+  function setFeedback(kind, main, why){
+    el.fb.className = "fb " + kind;
+    el.fb.textContent = main;
+    if (why){
+      var s = document.createElement("span");
+      s.className = "why";
+      s.textContent = why;
+      el.fb.appendChild(s);
+    }
+  }
+  function clearFeedback(){ el.fb.className = "fb"; el.fb.textContent = ""; }
+
+  function shapeNode(key){
+    var sh = document.createElement("span");
+    sh.className = "sh " + SHAPES[key].cls;
+    sh.setAttribute("aria-hidden", "true");
+    return sh;
+  }
+
+  function buildGrid(r){
+    el.grid.textContent = "";
+
+    var corner = document.createElement("div");
+    corner.className = "corner";
+    corner.textContent = "البداية";
+    el.grid.appendChild(corner);
+
+    for (var c = 0; c < 3; c++){
+      var ch = document.createElement("div");
+      ch.className = "colhead";
+      ch.textContent = ar(c + 1);
+      el.grid.appendChild(ch);
+    }
+
+    var at = {};
+    Object.keys(r.place).forEach(function(key){
+      at[r.place[key][0] + "," + r.place[key][1]] = key;
+    });
+
+    for (var row = 0; row < 3; row++){
+      var rh = document.createElement("div");
+      rh.className = "rowhead";
+      rh.textContent = ar(row + 1);
+      el.grid.appendChild(rh);
+
+      for (var col = 0; col < 3; col++){
+        var cell = document.createElement("div");
+        cell.className = "cell";
+        cell.setAttribute("data-row", String(row));
+        cell.setAttribute("data-col", String(col));
+        var key = at[row + "," + col];
+        if (key){
+          cell.classList.add("filled");
+          cell.appendChild(shapeNode(key));
+          cell.setAttribute("role", "group");
+          cell.setAttribute("aria-label", "الصف " + ROWNAME[row] + "، العمود " + ROWNAME[col] + ": " + SHAPES[key].name);
+        } else {
+          cell.setAttribute("role", "group");
+          cell.setAttribute("aria-label", "الصف " + ROWNAME[row] + "، العمود " + ROWNAME[col] + ": فاضي");
+        }
+        el.grid.appendChild(cell);
+      }
+    }
+  }
+
+  function askText(r){
+    if (r.ask.kind === "row") return "إيه الشكل اللي في الصف " + ROWNAME[r.ask.index] + "؟";
+    return "إيه الشكل اللي في العمود " + ROWNAME[r.ask.index] + "؟";
+  }
+
+  function whereText(r){
+    var pos = r.place[r.answer];
+    return { row: pos[0], col: pos[1] };
+  }
+
+  function newRounds(){ return shuffled(SET.slice()); }
+
+  function render(){
+    var r = rounds[idx];
+    answered = false; wrongHere = 0;
+    clearFeedback();
+    el.next.hidden = true; el.again.hidden = true;
+    el.next.textContent = (idx === rounds.length - 1) ? "خلصنا" : "الجولة اللي بعدها";
+    el.roundlbl.innerHTML = "الجولة <b>" + ar(idx + 1) + "</b> من <b>" + ar(rounds.length) + "</b>";
+    el.qline.textContent = askText(r);
+    buildGrid(r);
+
+    el.opts.textContent = "";
+    ["circle","triangle","square"].forEach(function(key){
+      var cell = document.createElement("div");
+      cell.className = "optcell";
+
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pick";
+      b.setAttribute("data-shape", key);
+      b.setAttribute("aria-label", SHAPES[key].name);
+      b.appendChild(shapeNode(key));
+      var lbl = document.createElement("span");
+      lbl.textContent = SHAPES[key].name;
+      b.appendChild(lbl);
+      b.addEventListener("click", function(){ pick(b, r); });
+
+      var st = document.createElement("p");
+      st.className = "state";
+      st.setAttribute("data-shape", key);
+
+      cell.appendChild(b);
+      cell.appendChild(st);
+      el.opts.appendChild(cell);
+    });
+
+    var firstBtn = el.opts.querySelector(".pick");
+    if (firstBtn) firstBtn.focus();
+  }
+
+  function lockAll(){
+    Array.prototype.forEach.call(el.opts.querySelectorAll(".pick"), function(b){
+      b.setAttribute("aria-disabled", "true");
+    });
+  }
+  function stateFor(key){ return el.opts.querySelector('.state[data-shape="' + key + '"]'); }
+  function markOk(key){
+    var b = el.opts.querySelector('.pick[data-shape="' + key + '"]');
+    if (b) b.classList.add("ok");
+    var s = stateFor(key);
+    if (s){ s.textContent = "✓ صح"; s.className = "state ok"; }
+  }
+
+  function highlight(r){
+    Array.prototype.forEach.call(el.grid.querySelectorAll(".cell"), function(c){
+      var row = +c.getAttribute("data-row"), col = +c.getAttribute("data-col");
+      if ((r.ask.kind === "row" && row === r.ask.index) || (r.ask.kind === "col" && col === r.ask.index)){
+        c.classList.add("asked");
+      }
+    });
+  }
+
+  function explain(r){
+    var pos = whereText(r);
+    var line = SHAPES[r.answer].name + " في الصف " + ROWNAME[pos.row] + " والعمود " + ROWNAME[pos.col] + ".";
+    var asked = r.ask.kind === "row"
+      ? "الصف " + ROWNAME[r.ask.index] + " فيه شكل واحد بس."
+      : "العمود " + ROWNAME[r.ask.index] + " فيه شكل واحد بس.";
+    return { main: "صح ✓ " + line, why: asked };
+  }
+
+  function pick(btn, r){
+    if (answered || btn.getAttribute("aria-disabled") === "true") return;
+    var key = btn.getAttribute("data-shape");
+
+    if (key === r.answer){
+      answered = true;
+      markOk(key);
+      lockAll();
+      highlight(r);
+      var t = explain(r);
+      setFeedback("good", t.main, t.why);
+      el.next.hidden = false;
+      el.next.focus();
+      return;
+    }
+
+    wrongHere++;
+    btn.classList.add("tried");
+    btn.setAttribute("aria-disabled", "true");
+    stateFor(key).textContent = "جرّب تاني";
+    stateFor(key).className = "state tried";
+
+    if (wrongHere === 1){
+      var hint;
+      if (r.ask.kind === "row"){
+        hint = r.ask.index === 0
+          ? "مش ده. الصف الأول هو اللي فوق خالص. اتتبعه من اليمين للشمال، وشوف الشكل اللي فيه."
+          : "مش ده. الصفوف من فوق لتحت، فالصف " + ROWNAME[r.ask.index] + " هو الصف " + ar(r.ask.index + 1) + " من فوق. اتتبعه من اليمين للشمال، وشوف الشكل اللي فيه.";
+      } else {
+        hint = r.ask.index === 0
+          ? "مش ده. العمود الأول هو اللي على اليمين خالص. شوف الشكل اللي فيه."
+          : "مش ده. العمود الأول على اليمين، فعدّ من اليمين: العمود " + ROWNAME[r.ask.index] + " هو رقم " + ar(r.ask.index + 1) + ". شوف الشكل اللي فيه.";
+      }
+      setFeedback("hint", hint);
+      var firstLeft = el.opts.querySelector('.pick:not([aria-disabled="true"])');
+      if (firstLeft) firstLeft.focus();
+      return;
+    }
+
+    answered = true;
+    markOk(r.answer);
+    lockAll();
+    highlight(r);
+    var t2 = explain(r);
+    setFeedback("reveal", t2.main.replace("صح ✓ ", ""), t2.why);
+    el.next.hidden = false;
+    el.next.focus();
+  }
+
+  el.next.addEventListener("click", function(){
+    if (idx < rounds.length - 1){
+      idx++;
+      render();
+      return;
+    }
+    el.grid.textContent = "";
+    el.opts.textContent = "";
+    el.qline.textContent = "ثلاث جولات: مرة بالسؤال عن صف، ومرتين بالسؤال عن عمود.";
+    el.roundlbl.textContent = "التلات جولات خلصوا";
+    setFeedback("good", "برافو، خلصت التلات جولات.", "لو حبيت تلعب تاني، ترتيب الجولات وترتيب الأزرار بيتغيّروا كل مرة.");
+    el.next.hidden = true;
+    el.again.hidden = false;
+    el.again.focus();
+  });
+
+  el.again.addEventListener("click", function(){
+    rounds = newRounds();
+    idx = 0;
+    render();
+  });
+
+  rounds = newRounds();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار ختامي تفاعلي: مشروع <bdi dir="ltr">GIS</bdi> وهمي</title>
+<style>
+  :root{--bg:#f4f6f8;--ink:#1c2530;--mut:#5b6b7c;--line:#d8e0e8;--card:#fff;--ok:#1f7a4d;--okbg:#e8f6ee;--bad:#a4262c;--badbg:#fdecec;--acc:#0f5c8c;--accbg:#eaf3f9;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85;font-size:16px}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+  h1{font-size:1.35rem;line-height:1.6;margin:6px 0 4px}
+  .badge{display:inline-block;background:var(--accbg);color:var(--acc);border:1px solid #cfe2ef;border-radius:999px;padding:2px 12px;font-size:.82rem;margin-bottom:10px}
+  .note{background:#fff8e6;border:1px solid #f0dfae;border-radius:10px;padding:10px 12px;font-size:.93rem;margin:10px 0}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+  .box h2{font-size:1.05rem;margin:0 0 8px}
+  ul{margin:6px 0;padding-inline-start:22px}
+  li{margin:4px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+  .card h2{font-size:1.03rem;margin:0 0 8px;display:flex;gap:8px;align-items:flex-start}
+  .num{flex:0 0 auto;background:var(--acc);color:#fff;border-radius:8px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;margin-top:4px}
+  .sit{color:var(--mut);font-size:.95rem;margin:0 0 8px}
+  .qtext{font-weight:600;margin:0 0 10px}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:right;background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}
+  .opt .k{flex:0 0 auto;font-weight:700;color:var(--acc)}
+  .opt .t{flex:1 1 auto}
+  .opt:hover{border-color:#b9cddd}
+  .opt.sel{border-color:var(--acc);background:var(--accbg);box-shadow:inset 0 0 0 1px var(--acc)}
+  .opt.ok{border-color:var(--ok);background:var(--okbg)}
+  .opt.bad{border-color:var(--bad);background:var(--badbg)}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:.95rem}
+  .fb.good{background:var(--okbg);border:1px solid #bfe3ce}
+  .fb.wrong{background:var(--badbg);border:1px solid #f2c9cb}
+  .fb .verdict{font-weight:700;margin-bottom:6px}
+  .fb .why{margin:0}
+  .bar{position:sticky;bottom:0;background:rgba(244,246,248,.96);border-top:1px solid var(--line);padding:10px 0;margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{font:inherit;border-radius:10px;padding:10px 18px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--acc)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .count{color:var(--mut);font-size:.92rem}
+  .hint{color:var(--bad);font-size:.92rem;min-height:1.4em}
+  .score{font-size:1.1rem;font-weight:700}
+  .mock{border:1px dashed #9db6c8;background:#f3f9fd;border-radius:10px;padding:12px;margin:14px 0}
+  .mock h3{margin:0 0 6px;font-size:1rem}
+  .stop{background:var(--okbg);border:1px solid #bfe3ce;border-radius:10px;padding:12px;margin:14px 0}
+  .stop h3{margin:0 0 6px;font-size:1rem;color:var(--ok)}
+  .tiny{font-size:.85rem;color:var(--mut)}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>اختبار ختامي تفاعلي: مشروع <bdi dir="ltr">GIS</bdi> وهمي</h1>
+  <span class="badge">محاكي تعليمي، مش أداة <bdi dir="ltr">GIS</bdi></span>
+  <div class="note">كل الأسماء والأرقام والملفات هنا وهمية، ومفيش أي مكان حقيقي ولا أي بيانات أشخاص، ومفيش أي تحليل <bdi dir="ltr">GIS</bdi> اتنفذ فعليًا. الاختبار ده تدريب على القرارات قبل الشغل.</div>
+
+  <div class="box">
+    <h2>عن المشروع</h2>
+    <p>فريق وهمي عنده حصر نقاط صيانة داخل قطاع مخطط وهمي اسمه (قطاع و-٧). القطاع متقسم 8 أقسام (مضلعات)، والمطلوب في الآخر خريطة تقول كل قسم فيه كام نقطة صيانة، والنقاط اللي واقعة على الحدود بين الأقسام تبان لوحدها.</p>
+    <ul>
+      <li>ملف نقاط الصيانة، نص بسيط: 121 سطر، أول سطر أسماء الأعمدة، وبعده 120 سطر نقاط. الأعمدة: رقم النقطة، الإحداثي الأول، الإحداثي الثاني، كود الموقع. من الـ 120 نقطة، 8 صفوف خانة الكود فيهم فاضية.</li>
+      <li>طبقة أقسام القطاع: 8 مضلعات، ومعرّفة بنظام إحداثيات وهمي اسمه (نظام و-٧) ووحدته متر.</li>
+      <li>جدول أكواد المواقع: 11 سطر، فيهم 10 أكواد مختلفة، وكود واحد (ك-٤) مكرر مرتين بنفس الاسم. عدد النقاط اللي شايلة الكود (ك-٤) هو 9 نقاط.</li>
+    </ul>
+    <p class="tiny">الخطوات من 3 لـ 5 معروضة على أساس إن تعريف نظام إحداثيات النقاط وصل مكتوب من مصدره. التحديث الوهمي اللي فتحها هيظهرلك في آخر الاختبار.</p>
+  </div>
+
+  <div class="box">
+    <h2>إزاي تمشي</h2>
+    <p>خمس خطوات متتابعة، وكل خطوة فيها سؤال قرار وتلات اختيارات. جاوب الخمسة كلهم، وبعدها اضغط "صحّح" عشان تشوف النتيجة وسبب كل إجابة. مفيش حلول بتظهر قبل ما تجاوب الكل.</p>
+  </div>
+    <section class="card" id="q1">
+      <h2><span class="num">1</span> استيراد النقاط</h2>
+      <p class="sit">بتستورد ملف النقاط النصي لأول مرة، وأول سطر فيه أسماء الأعمدة مش نقطة، و8 صفوف خانة الكود فيهم فاضية.</p>
+      <p class="qtext">إيه إعدادات الاستيراد الصح؟</p>
+      <div class="opts">
+        <button type="button" class="opt" data-q="1" data-a="أ"><span class="k">أ</span><span class="t">أستورد كل السطور على إنها نقاط، والسطر الأول هيتحول لنقطة بإحداثيات نصية، وأشيله بعدين لو باين.</span></button>
+        <button type="button" class="opt" data-q="1" data-a="ب"><span class="k">ب</span><span class="t">أستورد والسطر الأول بيتقرا كأسماء أعمدة، فالعدد يفضل 120 نقطة، وأسيب خانة الكود الفاضية فاضية زي ما هي.</span></button>
+        <button type="button" class="opt" data-q="1" data-a="ج"><span class="k">ج</span><span class="t">أستورد وأعبّي خانة الكود الفاضية بكلمة "مفقود" في نفس العمود، عشان كل الصفوف تبقى كاملة.</span></button>
+      </div>
+      <div class="fb" hidden></div>
+    </section>
+    <section class="card" id="q2">
+      <h2><span class="num">2</span> مراجعة المرجع</h2>
+      <p class="sit">ملف النقاط مش معاه أي تعريف مكتوب لنظام إحداثياته. طبقة الأقسام معرّفة بـ(نظام و-٧) ووحدته متر.</p>
+      <p class="qtext">إيه القرار الصح قبل أي خطوة تانية؟</p>
+      <div class="opts">
+        <button type="button" class="opt" data-q="2" data-a="أ"><span class="k">أ</span><span class="t">أكمل وأفترض إن النقاط بنفس نظام الأقسام، لأن الأرقام شكلها متقارب.</span></button>
+        <button type="button" class="opt" data-q="2" data-a="ب"><span class="k">ب</span><span class="t">أوقف الشغل، وأطلب تعريف مكتوب لنظام إحداثيات النقاط من مصدرها، وأكمل بعد ما يوصل.</span></button>
+        <button type="button" class="opt" data-q="2" data-a="ج"><span class="k">ج</span><span class="t">أحوّل النقاط لأي نظام إحداثيات متاح عندي وأكمل على طول.</span></button>
+      </div>
+      <div class="fb" hidden></div>
+    </section>
+    <section class="card" id="q3">
+      <h2><span class="num">3</span> الربط وعدد السجلات</h2>
+      <p class="sit">عايز تضيف اسم الموقع لكل نقطة، فالربط بين النقاط وجدول الأكواد هيتم على عمود الكود.</p>
+      <p class="qtext">إيه عدد الصفوف اللي تتوقعها في نتيجة الربط، وإيه اللي تعمله قبل الربط؟</p>
+      <div class="opts">
+        <button type="button" class="opt" data-q="3" data-a="أ"><span class="k">أ</span><span class="t">120 صف، لأن عدد النقاط ثابت ومش هيتغير.</span></button>
+        <button type="button" class="opt" data-q="3" data-a="ب"><span class="k">ب</span><span class="t">129 صف لو ربطت بربطة بتحتفظ بكل النقاط الـ120، على أساس إن كل كود غير فاضي ليه مطابقة، وإن التكرار الموثق في (ك-٤) هو التكرار الوحيد. والعدد الزيادة ده إشارة: لازم تتأكد إن السطرين المكررين فعلًا نفس الموقع مش موقعين مختلفين بنفس الكود، وتنضف على نسخة، وبعدها النتيجة 120 صف: 112 متطابق و8 من غير كود.</span></button>
+        <button type="button" class="opt" data-q="3" data-a="ج"><span class="k">ج</span><span class="t">112 صف، لأن النقاط اللي من غير كود تتشال من النتيجة.</span></button>
+      </div>
+      <div class="fb" hidden></div>
+    </section>
+    <section class="card" id="q4">
+      <h2><span class="num">4</span> اختيار أداة التحليل</h2>
+      <p class="sit">المخرج المطلوب واضح: لكل قسم من الأقسام الثمانية عدد النقاط اللي جواه، ونقطة واحدة (رقم ٢٧) واقعة على الحدود بين قسمين، والمطلوب تبان لوحدها مش تتقسم بينهم بالسكات.</p>
+      <p class="qtext">إيه الأداة المناسبة للمخرج ده؟</p>
+      <div class="opts">
+        <button type="button" class="opt" data-q="4" data-a="أ"><span class="k">أ</span><span class="t"><bdi dir="ltr">Clip</bdi>، لأنه بيقص اللي جوه الحدود وخلاص.</span></button>
+        <button type="button" class="opt" data-q="4" data-a="ب"><span class="k">ب</span><span class="t"><bdi dir="ltr">Intersect</bdi>، لأنه بيطلع الأجزاء المشتركة وبيحمل خصائص الطبقتين مع بعض.</span></button>
+        <button type="button" class="opt" data-q="4" data-a="ج"><span class="k">ج</span><span class="t"><bdi dir="ltr">Spatial Join</bdi> بإعدادات مكتوبة، مع مراجعة النقطة ٢٧ اللي على الحدود قبل ما تتعد مرتين أو تتحسب في قسم واحد بالغلط.</span></button>
+      </div>
+      <div class="fb" hidden></div>
+    </section>
+    <section class="card" id="q5">
+      <h2><span class="num">5</span> المفتاح والتسليم</h2>
+      <p class="sit">خلصت الأرقام، وجه وقت تسليم الشغل لحد تاني.</p>
+      <p class="qtext">إيه اللي يتسلم بالظبط؟</p>
+      <div class="opts">
+        <button type="button" class="opt" data-q="5" data-a="أ"><span class="k">أ</span><span class="t">نسخة واحدة بس، هي اللي عدلت فيها، وفيها الكود الفاضي متعبّى بصفر عشان الخريطة تبقى كاملة.</span></button>
+        <button type="button" class="opt" data-q="5" data-a="ب"><span class="k">ب</span><span class="t">الأصل زي ما هو من غير أي تغيير، ونسخة شغل فيها التعديلات، ومعاهم قائمة مكتوبة بكل تعديل اتعمل، ومفتاح بيقول إن اللي معروض عدد نقاط مش نسبة، وفيه فئة منفصلة للكود المفقود، والقسم اللي فيه صفر معروض صفر مش فاضي.</span></button>
+        <button type="button" class="opt" data-q="5" data-a="ج"><span class="k">ج</span><span class="t">صورة من الشاشة للخريطة، والملفات مش مهمة.</span></button>
+      </div>
+      <div class="fb" hidden></div>
+    </section>
+  <div class="bar">
+    <button type="button" class="btn" id="check">صحّح</button>
+    <button type="button" class="btn ghost" id="reset">محاولة جديدة</button>
+    <span class="count" id="count">جاوبت 0 من 5</span>
+    <span class="hint" id="hint"></span>
+  </div>
+
+  <div id="result" hidden>
+    <div class="box">
+      <div class="score" id="score"></div>
+      <p class="tiny" id="scoreline"></p>
+    </div>
+
+    <div class="stop">
+      <h3>الوقفة في الخطوة 2 هي القرار الصح</h3>
+      <p>الشغل وقف لحد ما تعريف نظام الإحداثيات يوصل مكتوب. ممنوع تكمل على نظام مفترض، وممنوع تحوّل على أساس تخمين، لأن أي رقم بعد كده هيطلع مبني على افتراض مش موثق.</p>
+    </div>
+
+    <div class="mock">
+      <h3>تحديث وهمي من المصدر (اللي فتح الخطوات 3 لـ 5)</h3>
+      <p>مصدر البيانات بعت ملاحظة مكتوبة: النقاط متسجلة بـ(نظام و-٧)، ووحدتها متر، ونفس المنطقة اللي عليها طبقة الأقسام. الملاحظة دي هي اللي بتفتح باقي الخطوات، ولو ماوصلتش الاختبار بيقف عند الخطوة 2.</p>
+    </div>
+
+    <div class="box">
+      <h2>فحوص سريعة قبل التسليم</h2>
+      <ul>
+        <li>عدد النقاط 120، ومجموع المتطابق واللي من غير كود بيساوي 120.</li>
+        <li>نظام الإحداثيات مكتوب في مكان ظاهر، وجاي من مصدر مكتوب مش من تخمين.</li>
+        <li>عدد الصفوف بعد الربط اتطابق مع المتوقع، وأي فرق اتفسر.</li>
+        <li>النقطة اللي على الحدود مذكورة بالاسم ومعروف اتحسبت فين، ومجموع النقاط الداخلية 119 زائد النقطة الحدودية 1 يساوي 120، وده صحيح بشرط مفيش حالات تانية بره الأقسام أو على الحدود.</li>
+        <li>المفتاح فيه نوع الرقم ووحدته، وفيه فئة للكود المفقود، وفيه صفر حقيقي لما يكون صفر.</li>
+        <li>الأصل موجود زي ما هو، والتعديلات مكتوبة في قائمة.</li>
+      </ul>
+      <p class="tiny">الاختبار ده تدريب على القرارات قبل الشغل، ومفيش فيه أي تحليل اتنفذ ولا أي بيانات حقيقية.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ANSWER = {1:'ب',2:'ب',3:'ب',4:'ج',5:'ب'};
+  var WHY = {
+    1:'لو استوردت السطر الأول كنقطة، بيبقى عندك 121 صف وفيهم نقطة مش موجودة أصلًا، وأي عدد بعد كده هيطلع غلط. وتعبئة الكود الفاضي بكلمة داخل نفس العمود بتخلي القيمة المفقودة تبان كأنها قيمة. الصح إن الفاضي يفضل فاضي في البيانات، والتسمية الواضحة تتحط في نسخة الشغل أو في المفتاح، مش في عمود البيانات الأصلي.',
+    2:'نظام الإحداثيات مش حاجة تتخمن من شكل الأرقام. لو افترضت نظام غلط، النقاط هتقع في مكان مختلف، وأي مسافة أو تقاطع أو عد هيطلع مبني على افتراض. التحويل من غير تعريف مكتوب مش حل، لأنه بينقل الغلط لنظام تاني وبيخليه يبان صح. الوقفة هنا جزء من الشغل، مش تأخير فيه.',
+    3:'التكرار في جدول الأكواد بيضاعف الصفوف اللي شايلة الكود المكرر، بشرط إن الربطة بتحتفظ بكل النقاط، وإن كل كود غير فاضي ليه مطابقة، وإن مفيش تكرار تاني غير الموثق. عندك 112 نقطة بكود، و9 منهم شايلين (ك-٤)، فالصفوف تطلع 112 زائد 9 زائد 8 من غير كود، يعني 129 بدل 120. والعدد الزيادة ده مش نتيجة، ده إشارة. وقبل التنضيف لازم تتأكد إن السطرين المكررين فعلًا نفس الموقع بنفس الاسم، مش موقعين مختلفين اتحادفوا بنفس الكود، لأن التنضيف في الحالة التانية بيضيّع بيانات. وبعد التنضيف: 112 صف متطابق و8 صفوف من غير كود، والإجمالي 120.',
+    4:'المخرج المطلوب هو عدد نقاط لكل قسم، يعني لازم كل نقطة تتحسب مرة واحدة، ومعاها اسم القسم اللي هي جواه. Clip بيقص الهندسة وبيحتفظ بخصائص طبقة النقاط المدخلة، مش خصائص حدود القص، فمش هو اللي بيضيف اسم القسم. Intersect بيطلع الأجزاء المشتركة وبيحمل خصائص الطبقتين، وينفع تحمل بيه صفات المضلع للنقاط اللي جواه، لكنه بيستبعد النقاط اللي بره نطاق المضلعات، وطريقة تعامله مع النقطة اللي على الحدود بتتوقف على نوع الهندسة والإعدادات. Spatial Join هو اللي بيحتفظ بكل النقاط المستهدفة، بشرط اختيار الاحتفاظ بكل النقاط المستهدفة في الإعدادات، ويضيف صفات المضلع المطابق، فده اللي يناسب المطلوب: 119 نقطة جوه الأقسام بتتحسب مرة واحدة، والنقطة ٢٧ اللي على الحدود بتتعرض لوحدها. والإعدادات لازم تتكتب، وعدد المطابقات لازم يتراجع، لأن النقطة الحدودية ممكن تتطابق مع قسمين أو مع ولا قسم.',
+    5:'اللي بياخد الشغل محتاج يعرف إيه اللي اتغير فين بالظبط، فالأصل ونسخة الشغل والقائمة بيخلوا المراجعة ممكنة. والمفتاح لازم يقول إن الرقم عدد نقاط مش نسبة، عشان محدش يقارن قسم صغير بقسم كبير كأنهم متساويين. والكود المفقود لازم يبان كفئة منفصلة، مش صفر، لأن الصفر معناه إن النقطة اتحسبت وطلعت صفر، والمفقود معناه إن إحنا مش عارفين. والقسم اللي فيه صفر فعلًا بيتكتب صفر، وميتسابش فاضي.'
+  };
+  var TOTAL = 5;
+  var picked = {};
+  var done = false;
+  var countEl = document.getElementById('count');
+  var hintEl = document.getElementById('hint');
+  var checkBtn = document.getElementById('check');
+  var resetBtn = document.getElementById('reset');
+  var resultEl = document.getElementById('result');
+
+  function updateCount(){
+    var n = Object.keys(picked).length;
+    countEl.textContent = 'جاوبت ' + n + ' من ' + TOTAL;
+    return n;
+  }
+
+  document.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (done) return;
+      var q = btn.getAttribute('data-q');
+      document.querySelectorAll('.opt[data-q="' + q + '"]').forEach(function(b){ b.classList.remove('sel'); });
+      btn.classList.add('sel');
+      picked[q] = btn.getAttribute('data-a');
+      hintEl.textContent = '';
+      updateCount();
+    });
+  });
+
+  checkBtn.addEventListener('click', function(){
+    if (done) return;
+    var n = updateCount();
+    if (n < TOTAL){
+      hintEl.textContent = 'لسه فاضل ' + (TOTAL - n) + ' سؤال. جاوب الخمسة الأول وبعدها اضغط صحّح.';
+      return;
+    }
+    done = true;
+    var score = 0;
+    [1,2,3,4,5].forEach(function(q){
+      var card = document.getElementById('q' + q);
+      var correct = ANSWER[q];
+      var mine = picked[String(q)];
+      var ok = (mine === correct);
+      if (ok) score++;
+      card.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        var a = b.getAttribute('data-a');
+        if (a === correct) b.classList.add('ok');
+        if (a === mine && !ok) b.classList.add('bad');
+        b.classList.remove('sel');
+      });
+      var fb = card.querySelector('.fb');
+      fb.hidden = false;
+      fb.className = 'fb ' + (ok ? 'good' : 'wrong');
+      fb.innerHTML = '<div class="verdict">' + (ok ? 'صح' : 'غلط، والإجابة الصح ' + correct) + '</div>' +
+                     '<p class="why">' + WHY[q] + '</p>';
+    });
+    document.getElementById('score').textContent = 'نتيجتك: ' + score + ' من ' + TOTAL;
+    document.getElementById('scoreline').textContent = score === TOTAL ? 'كل القرارات صح.' : 'راجع الأسباب تحت كل سؤال، وبعدها جرّب محاولة جديدة.';
+    resultEl.hidden = false;
+    hintEl.textContent = '';
+    checkBtn.disabled = true;
+    resultEl.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  resetBtn.addEventListener('click', function(){
+    picked = {};
+    done = false;
+    document.querySelectorAll('.opt').forEach(function(b){
+      b.disabled = false;
+      b.classList.remove('sel','ok','bad');
+    });
+    document.querySelectorAll('.fb').forEach(function(f){ f.hidden = true; f.className = 'fb'; f.innerHTML = ''; });
+    resultEl.hidden = true;
+    document.getElementById('score').textContent = '';
+    document.getElementById('scoreline').textContent = '';
+    hintEl.textContent = '';
+    checkBtn.disabled = false;
+    updateCount();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  updateCount();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1762 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقاس ٢</title>
+<meta name="theme-color" content="#14333d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+
+
+:root{color-scheme:light;--bg:#e9eef0;--paper:#fff;--ink:#14333d;--line:#b8c8cd;--piece:#f0c97a;--bad:#c2344d;--ok:#1d7a5f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px 'Readex Pro',system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:12px}
+h1{margin:0 0 8px;font-size:22px}h2{font-size:18px;margin:18px 0 6px}
+svg{width:100%;max-height:75vh;background:var(--paper);touch-action:none;direction:ltr;display:block}
+.bar{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;align-items:end}
+label{display:flex;flex-direction:column;font-size:13px;gap:4px}
+button,input,select{font:500 17px 'Readex Pro',system-ui;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;min-height:48px}
+input,label select{width:100%}
+.main{background:var(--ink);color:var(--bg);flex:1}
+ul{padding:0;list-style:none}li{padding:5px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:6px;text-align:right}
+canvas{width:100%;height:55vh;display:block;touch-action:none;background:var(--paper)}
+#shot{display:none}body:not(.d2) svg,body.d2 canvas{display:none}
+@media print{:root,:root[data-theme]{--bg:#fff;--paper:#fff;--ink:#000;--line:#999;--piece:#eee}.np,body canvas{display:none!important}body svg{display:block!important}#shot[src]{display:block;width:100%}}
+
+#tbl button{padding:2px 8px;min-height:26px;line-height:1;font-size:16px;margin:1px;border-radius:6px}
+#tbl td[data-ctl]{width:44px;text-align:center}
+#tbl td[data-ctl] button{display:block;width:100%;margin:2px 0}
+#pdf{background:#14333d;color:#fff;border-color:#14333d;font-weight:700}
+#png{background:#f0c97a;color:#14333d;border-color:#c9a24b;font-weight:700}
+.bar button{flex:1 1 auto}
+#inst{background:#1d7a5f;color:#fff;border-color:#1d7a5f;font-weight:700}
+button[disabled]{opacity:.6}
+
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;padding:0;border:0;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:8px;background:#d5e0e3;border:1px solid #b8c8cd}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-11px;border-radius:50%;background:#14333d;border:3px solid #fff;box-shadow:0 1px 4px #0003}
+input[type=range]::-moz-range-track{height:14px;border-radius:8px;background:#d5e0e3}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#14333d;border:3px solid #fff}
+#wardBox label{font-size:15px;font-weight:600;margin-bottom:4px}
+@media(max-width:520px){#tbl{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+</style>
+</head>
+<body>
+<div id="app">
+<main>
+<h1 id="ttl">مقاس: عميل 1</h1>
+<div class="bar np"><button id="inst" hidden>تثبيت التطبيق</button><select id="who" aria-label="العميل"><option value="0" selected="">عميل 1</option></select><button id="add">عميل جديد</button><button id="undo">↶ تراجع</button><button id="rm">امسح العميل</button><span id="saved" style="opacity:0;transition:opacity .3s;font-size:14px;color:#1d7a5f;align-self:center">✓ اتحفظ</span></div>
+<div class="grid np">
+<label>اسم العميل<input data-d="client"></label>
+<label>ارتفاع السقف (سم)<input data-d="ht" type="number"></label>
+<label>طول الأوضة (سم)<input data-d="W" type="number"></label>
+<label>عرض الأوضة (سم)<input data-d="H" type="number"></label>
+</div>
+<details id="longForms" class="np"><summary style="cursor:pointer;font-size:16px;font-weight:700;padding:12px;background:#fff;border:1px solid #d7dee0;border-radius:10px">الأبواب والشبابيك وإضافة سريعة ونوع الأوضة — دوس تفتح</summary><div id="opsHead"><h2>الأبواب والشبابيك والعمدان</h2><div class="bar"><button data-op="door">ضيف باب</button><button data-op="win">ضيف شباك</button><button data-op="col">ضيف عمود</button></div><small>دوس الزرار وبعدين دوس على المكان في المسقط. واسحب أي باب أو شباك أو عمود عشان تحرّكه.</small></div><div id="ops"><div class="grid"><label>باب، على حيطة<select data-o="0" data-of="wall"><option value="0">فوق</option><option value="1">يمين</option><option value="2" selected="">تحت</option><option value="3">يسار</option></select></label><label>بعده من اليسار<input data-o="0" data-of="at" value="20" type="number"></label><label>عرضه<input data-o="0" data-of="w" value="90" type="number"></label><label>بيفتح<select data-o="0" data-of="out"><option value="0">لجوّه</option><option value="1">لبرّه</option></select></label><button data-p="0,0">أول الحيطة</button><button data-p="0,.5">في النص</button><button data-p="0,1">آخرها</button><button data-x="0">شيل</button></div></div>
+<div class="np" id="quick">
+<h2>إضافة سريعة (من غير سحب على المسقط)</h2>
+<div class="grid">
+<label>النوع<select id="qk"><option value="door">باب</option><option value="win">شباك</option><option value="col">عمود</option></select></label>
+<label id="qrowWall">الحيطة<select id="qw"><option value="0">فوق</option><option value="1">يمين</option><option value="2" selected>تحت</option><option value="3">يسار</option></select></label>
+<label id="qlabA">البعد من أول الحيطة (سم)<input id="qa" type="number" value="20"></label>
+<label id="qlabB">العرض (سم)<input id="qb" type="number" value="90"></label>
+<label id="qrowColY">من فوق (سم)<input id="qc" type="number" value="20"></label>
+<label id="qrowColD">العمق (سم)<input id="qd" type="number" value="30"></label>
+<label id="qrowSill">ارتفاع العتبة (سم)<input id="qs" type="number" value="90"></label>
+<label id="qrowWh">ارتفاع الشباك (سم)<input id="qh" type="number" value="130"></label>
+<label id="qrowHinge">المفصلات ناحية<select id="qhg"><option value="0">أول الحيطة</option><option value="1" selected>آخر الحيطة</option></select></label>
+<label id="qrowAng">زاوية فتح الباب<select id="qang"><option value="0" selected>٩٠°</option><option value="1">٤٥°</option></select></label>
+</div>
+<div class="bar"><button class="main" id="qadd">+ ضيف العنصر</button></div>
+<small>العناصر المضافة تحت: كل واحد ليه حقوله (تعدّل الرقم ويتحدّث على المسقط فورًا) وزر «شيل».</small>
+</div>
+<div id="roomTypeWrap"><h2>نوع الأوضة (بيبدّل القطع)</h2><div class="bar"><button data-room="m">نوم رئيسي</button><button data-room="k">أطفال</button><button data-room="g">ضيوف</button></div></div>
+</details><div class="bar np"><button data-v="room">الغرفة المفروشة ٣د</button><button data-v="3d">مجسم الأوضة ٣د</button><button data-v="top">من فوق</button><button data-v="door">من الباب</button><button data-v="2d">مسقط 2D</button></div>
+<div class="bar np"><button id="pdf">تصدير PDF للعميل</button><button id="png">صورة PNG</button><button id="dxf">تصدير DXF</button></div>
+<div id="toast" style="position:fixed;right:12px;left:12px;bottom:16px;background:#14333d;color:#fff;padding:12px 14px;border-radius:12px;font-size:15px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99"></div>
+<div class="np" id="roomBar" style="display:none">
+<label style="display:flex;flex-direction:row;align-items:center;justify-content:center;background:#1d7a5f;color:#fff;border:1.5px solid #1d7a5f;border-radius:10px;padding:14px;font-weight:700;font-size:17px;min-height:52px;cursor:pointer;margin-bottom:8px">تحميل مجسمات الأوضة (GLB / GLTF / ZIP)<input type="file" id="roomImport" accept=".glb,.gltf,.zip,model/gltf-binary,model/gltf+json,application/zip" style="display:none"></label>
+<label style="display:flex;flex-direction:row;align-items:center;justify-content:center;background:#14333d;color:#fff;border:1.5px solid #14333d;border-radius:10px;padding:14px;font-weight:700;font-size:17px;min-height:52px;cursor:pointer;margin:0 0 8px">صورة → مجسم (تجربة مجانية)<input type="file" id="imgTo3d" accept="image/*" style="display:none"></label>
+<div id="img3dNote" style="display:none;background:#fff;border:1px solid #d7dee0;border-radius:12px;padding:10px;margin:0 0 8px;font-size:15px;line-height:1.55"></div><div id="i23manual" style="background:#fff;border:1px solid #d7dee0;border-radius:12px;padding:10px;margin:0 0 8px">
+<a id="i23open" href="https://huggingface.co/spaces/tencent/Hunyuan3D-2.1" target="_blank" rel="noopener" style="display:block;text-align:center;background:#14333d;color:#fff;border-radius:10px;padding:13px;font-weight:700;font-size:17px;text-decoration:none">افتح الأداة المجانية</a>
+<ol style="margin:8px 0;padding:0 20px 0 0;font-size:16px;line-height:1.75">
+<li>ارفع صورة القطعة</li>
+<li>استنى المجسم يظهر</li>
+<li>دوس Download GLB</li>
+</ol>
+<label style="display:flex;align-items:center;justify-content:center;background:#1d7a5f;color:#fff;border:1.5px solid #1d7a5f;border-radius:10px;padding:13px;font-weight:700;font-size:17px;min-height:50px;cursor:pointer">ارفع الملف اللي نزّلته<input type="file" id="i23file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" style="display:none"></label>
+</div>
+
+<h2>الغرفة ٣د — حمّل ملف مجسم</h2>
+<label style="display:flex;flex-direction:row;align-items:center;justify-content:center;background:#14333d;color:#fff;border:1.5px solid #14333d;border-radius:10px;padding:14px;font-weight:700;font-size:17px;min-height:52px;cursor:pointer">حمّل ملف ٣د (GLB)<input type="file" id="glbf" accept=".glb,.gltf,model/gltf-binary" style="display:none"></label>
+<div class="grid" id="gSize" style="display:none">
+<label>عرض المجسم (سم)<input id="gW" type="number" value="0"></label>
+<label>لفّة المجسم (°)<input id="gR" type="number" value="0"></label>
+</div>
+<div class="bar"><button id="gFitAll">شوف الأوضة كلها</button><button id="gRoom">الغرفة الجاهزة</button><button id="gFit">ظبط على الغرفة</button><button id="gRot">لف ٩٠°</button><button id="gDel">شيل المجسم</button></div>
+<small id="gInfo">لسه مفيش مجسم. حمّل ملف .glb من جهازك.</small>
+</div>
+<canvas id="c" width="536" height="371"></canvas>
+<small id="cHint" style="display:none">اسحب بإيدك لفّ الأوضة · بإصبعين زوّم · دوس على أي قطعة تختارها وتسحبها</small>
+<img id="shot" alt="منظر 3D" src="">
+<ul id="msgs" aria-live="polite"><li>ضيف أول قطعة من «ضيف قطعة».</li></ul>
+<svg id="s" viewBox="-40 -40 480 480"><rect x="0" y="0" width="400" height="400" fill="none" stroke="var(--ink)" stroke-width="8"></rect><text x="200" y="-14" text-anchor="middle" font-size="14.285714285714286" fill="var(--ink)">400 سم</text><text x="-16" y="200" text-anchor="middle" font-size="14.285714285714286" fill="var(--ink)" transform="rotate(-90 -16 200)">400 سم</text><g data-wo="0"><rect x="20" y="365" width="90" height="35" fill="transparent"></rect><rect x="20" y="310" width="90" height="90" fill="none" stroke="var(--ink)" stroke-dasharray="6 6" opacity=".5"></rect><rect x="20" y="392" width="90" height="8" fill="var(--paper)"></rect><text x="65" y="387.26190476190476" text-anchor="middle" font-size="14.285714285714286" fill="var(--ink)">باب 90</text></g></svg>
+<div class="bar np"><button class="main" id="auto">اقترح توزيعات</button></div>
+<div class="np" id="cards" style="display:none"></div>
+<div class="bar" id="ideas"></div>
+<div class="np">
+<div id="edit"></div>
+<div id="wardBox" style="display:none;border:2px solid #14333d;border-radius:12px;padding:10px;margin:10px 0;background:#fff">
+<h2 style="margin-top:0">الدولاب — المقاسات</h2>
+<label>العرض <b id="wWv">120</b> سم<input type="range" id="wW" min="35" max="300" step="5"></label>
+<label>العمق <b id="wDv">60</b> سم<input type="range" id="wD" min="26" max="90" step="1"></label>
+<label>الارتفاع <b id="wHv">240</b> سم<input type="range" id="wH" min="85" max="280" step="5"></label>
+<label style="flex-direction:row;align-items:center;gap:10px;margin:8px 0;font-size:15px;font-weight:600">
+<input type="checkbox" id="shapeSw" style="width:26px;height:26px;min-height:26px;padding:0">حافظ على الشكل (المقاس يبقى تقريبي)
+</label>
+<div id="wardMeas" style="font-weight:700;margin-top:6px">—</div>
+</div>
+<h2>ضيف قطعة</h2><div class="bar" id="kinds"><button data-k="bed">سرير</button><button data-k="ward">دولاب</button><button data-k="dres">تسريحة</button><button data-k="night">كومودينو</button><button data-k="desk">مكتب</button><button data-k="sofa">كنبة</button><button data-k="table">ترابيزة</button><button data-k="chair">كرسي</button><button data-k="other">قطعة مخصوصة</button><button data-k="bench">بانكيت</button><button data-k="hang">شماعة</button></div>
+</div>
+<h2>مقاسات الأثاث (سم)</h2><table id="tbl"><tbody><tr><th>القطعة</th><th>ع×عمق×ارتفاع</th><th>يسار</th><th>يمين</th><th>فوق</th><th>تحت</th></tr></tbody></table>
+</main>
+
+
+
+
+</div>
+</body></html>
+<script src="three.min.js"></script>
+<script>if(!window.THREE)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
+<script src="GLTFLoader.js"></script>
+<script src="wardrobe-parametric.js"></script>
+<script src="RoomEnvironment.js"></script>
+<script>
+
+const K={bed:['سرير',160,200,60,0],ward:['دولاب',120,60,240,60],dres:['تسريحة',100,50,80,50],night:['كومودينو',45,40,50,0],desk:['مكتب',120,60,75,50],sofa:['كنبة',200,90,85,40],table:['ترابيزة',160,90,75,0],chair:['كرسي',45,45,90,0],other:['قطعة مخصوصة',100,50,100,0],bench:['بانكيت',80,40,45,0],hang:['شماعة',40,40,180,0]};
+const ORDER=['bed','ward','sofa','desk','dres','table','other','night','bench','hang','chair'];
+const $=id=>document.getElementById(id),s=$('s');
+const blank=()=>({client:'',W:400,H:400,ht:280,ops:[{t:'door',wall:2,at:20,w:90}],items:[]});
+let db;try{db=JSON.parse(localStorage.getItem('maqas2'))}catch(e){}
+if(!db||!db.list||!db.list.length)db={list:[blank()],cur:0};
+let D=db.list[db.cur],sel=-1,note='',drag=null;
+const save=()=>{let ok=true;try{db.list[db.cur]=D;localStorage.setItem('maqas2',JSON.stringify(db))}catch(e){ok=false;note='المتصفح مانع الحفظ'}try{if(ok&&typeof flashSaved==='function')flashSaved()}catch(e){}};
+let undoStack=[];
+function snap(){try{undoStack.push(JSON.stringify({items:D.items,ops:D.ops,cols:D.cols,W:D.W,H:D.H,ht:D.ht}));if(undoStack.length>25)undoStack.shift()}catch(e){}}
+function undo(){const raw=undoStack.pop();if(!raw){note='مفيش خطوة ترجعها';return done()}
+  const o=JSON.parse(raw);D.items=o.items;D.ops=o.ops;D.cols=o.cols;D.W=o.W;D.H=o.H;D.ht=o.ht;sel=-1;note='رجعت خطوة لورا';toast('↶ رجعت خطوة لورا');done()}
+let toastT=null;
+function toast(msg){const el=$('toast');if(!el)return;el.textContent=msg;el.style.opacity='1';clearTimeout(toastT);toastT=setTimeout(()=>{el.style.opacity='0'},2600)}
+function flashSaved(){const el=$('saved');if(!el)return;el.textContent='✓ اتحفظ';el.style.opacity='1';clearTimeout(savedT);savedT=setTimeout(()=>{el.style.opacity='0'},1800)}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const box=p=>({x:p.x,y:p.y,w:p.r%2?p.d:p.w,h:p.r%2?p.w:p.d});
+const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+const gap=(a,b)=>Math.hypot(Math.max(0,a.x-b.x-b.w,b.x-a.x-a.w),Math.max(0,a.y-b.y-b.h,b.y-a.y-a.h));
+const zone=(o,p)=>o.wall%2?{x:o.wall==1?D.W-p:0,y:o.at,w:p,h:o.w}:{x:o.at,y:o.wall==2?D.H-p:0,w:o.w,h:p};
+const inside=b=>b.x>=0&&b.y>=0&&b.x+b.w<=D.W&&b.y+b.h<=D.H;
+const front=(p,f)=>{const b=box(p);return [{x:b.x,y:b.y+b.h,w:b.w,h:f},{x:b.x-f,y:b.y,w:f,h:b.h},{x:b.x,y:b.y-f,w:b.w,h:f},{x:b.x+b.w,y:b.y,w:f,h:b.h}][p.r]};
+const clamp=p=>{const b=box(p);p.x=Math.max(0,Math.min(p.x,D.W-b.w));p.y=Math.max(0,Math.min(p.y,D.H-b.h))};
+function rules(list){
+ const E=[];
+ list.forEach((p,i)=>{const b=box(p),add=m=>E.push({i,m}),f=p.sl?40:K[p.k][4];
+  if(!inside(b))add(p.n+' أكبر من المكان أو خارج الأوضة');
+  if(p.h>D.ht)add(p.n+' أعلى من السقف');
+  list.slice(i+1).forEach(q=>{if(!p.hz&&!q.hz&&hit(b,box(q)))add(p.n+' راكب على '+q.n)});
+  cols().forEach(c=>{if(hit(b,cb(c)))add(p.n+' داخل في العمود')});
+  if(!p.hz)D.ops.forEach(o=>{if(o.t=='door'){if(hit(b,zone(o,o.out?10:o.w)))add(p.n+' في فتحة الباب')}else if(p.h>o.sill&&hit(b,zone(o,40)))add(p.n+' بيغطي الشباك')});
+  if(f&&!p.hz){const z=front(p,f);if(!inside(z)||cols().some(c=>hit(z,cb(c)))||list.some(q=>q!=p&&q.k!='chair'&&hit(z,box(q))))add('مفيش '+f+' سم فاضية قدام '+p.n)}
+  if(p.k=='bed'){if([b.y,D.W-b.x-b.w,D.H-b.y-b.h,b.x][p.r]>6)add('ضهر السرير مش على حيطة');
+   else if(D.ops.some(o=>o.t=='win'&&o.wall==p.r&&hit(b,zone(o,10))))add('راس السرير تحت الشباك')}
+  if(p.k=='night'){const beds=list.filter(q=>q.k=='bed');if(beds.length&&!beds.some(q=>gap(b,box(q))<=10))add(p.n+' بعيد عن السرير')}
+ });
+ return E;
+}
+function reach(list,r=30){
+ const E=[],S=5,nx=Math.floor(D.W/S)+1,ny=Math.floor(D.H/S)+1,obs=list.filter(p=>p.k!='chair'&&!p.hz).map(box).concat(cols().map(cb));
+ const need=list.map((p,i)=>i).filter(i=>['bed','ward','dres','desk','sofa'].includes(list[i].k));
+ D.ops.filter(o=>o.t=='door').forEach(o=>{
+  const z=zone(o,70),lim=(v,m)=>Math.round(Math.max(r,Math.min(v,m-r))/S),seen=new Uint8Array(nx*ny),found=new Set;
+  const q=[[lim(z.x+z.w/2,D.W),lim(z.y+z.h/2,D.H)]];
+  while(q.length){const [i,j]=q.pop();if(i<0||j<0||i>=nx||j>=ny||seen[j*nx+i])continue;seen[j*nx+i]=1;
+   const c={x:i*S,y:j*S,w:0,h:0};
+   if(c.x<r||c.y<r||c.x>D.W-r||c.y>D.H-r||obs.some(b=>gap(c,b)<r))continue;
+   need.forEach(n=>{if(gap(c,box(list[n]))<=r+10)found.add(n)});
+   q.push([i+1,j],[i-1,j],[i,j+1],[i,j-1])}
+  need.forEach(n=>{if(!found.has(n))E.push({i:n,m:'مفيش ممر ٦٠ سم من الباب لـ'+list[n].n})});
+ });
+ return E;
+}
+function cands(p,done){
+ const out=[],at=(r,x,y)=>out.push({...p,r,x,y}),mix=()=>out.sort(()=>Math.random()-.5);
+ if(p.k=='night'){done.filter(q=>q.k=='bed').forEach(q=>{const b=box(q),r=q.r,n=box({...p,r});
+   if(r%2){const x=r==1?D.W-n.w-3:3;at(r,x,b.y-n.h);at(r,x,b.y+b.h)}else{const y=r==0?3:D.H-n.h-3;at(r,b.x-n.w,y);at(r,b.x+b.w,y)}});
+  if(out.length)return mix()}
+ if(p.k=='chair'){done.filter(q=>['desk','dres','table'].includes(q.k)).forEach(t=>{for(const r of t.k=='table'?[0,1,2,3]:[t.r]){const z=front({...t,r},50),f=(r+2)%4,n=box({...p,r:f});for(const k of [.2,.5,.8])at(f,r%2?z.x+(z.w-n.w)/2:z.x+(z.w-n.w)*k,r%2?z.y+(z.h-n.h)*k:z.y+(z.h-n.h)/2)}});
+  if(out.length)return mix()}
+ if(p.k=='bench'){done.filter(q=>q.k=='bed').forEach(q=>{const f=front(q,p.d+2),n=box({...p,r:q.r});at(q.r,q.r==1?f.x:q.r==3?f.x+2:f.x+(f.w-n.w)/2,q.r==0?f.y+2:q.r==2?f.y:f.y+(f.h-n.h)/2)});if(out.length)return mix()}
+ for(let r=0;r<4;r++){const n=box({...p,r});
+  if(p.k=='table'||p.k=='chair'){for(let x=0;x<=D.W-n.w;x+=20)for(let y=0;y<=D.H-n.h;y+=20)at(r,x,y);continue}
+  const len=r%2?D.H-n.h:D.W-n.w,gx=Math.max(0,Math.min(3,D.W-n.w)),gy=Math.max(0,Math.min(3,D.H-n.h));
+  for(let t=0;len>=0;t+=10){const u=Math.min(t,len);at(r,r%2?(r==1?D.W-n.w-gx:gx):u,r%2?u:(r==0?gy:D.H-n.h-gy));if(u==len)break}}
+ return mix();
+}
+function solve(list=D.items,ms=5000){
+ const order=list.map((p,id)=>({...p,id})).sort((a,b)=>ORDER.indexOf(a.k)-ORDER.indexOf(b.k)),end=Date.now()+ms;let n=0;
+ const go=(k,done)=>{if(k==order.length)return reach(done).length?null:done;let tries=0;
+  for(const c of cands(order[k],done)){if(Date.now()>end||++n>4000)return null;
+   const next=[...done,c];if(rules(next).length)continue;
+   const r=go(k+1,next);if(r)return r;if(++tries>4)break}
+  return null};
+ while(Date.now()<end){n=0;const r=go(0,[]);if(r)return r.sort((a,b)=>a.id-b.id).map(({id,...p})=>p)}
+}
+const cols=()=>D.cols||(D.cols=[]),cb=c=>({x:c.x,y:c.y,w:c.w,h:c.d});
+const aisle=l=>[90,80,70,60].find(w=>!reach(l,w/2).length)||0;
+let ideas=[];
+function ladder(){
+ const base=(D.full||D.items).map(p=>({...p})),no=(...k)=>l=>l.filter(p=>!k.includes(p.k)),on=(k,f)=>l=>l.map(p=>p.k==k?{...p,...f(p)}:p);
+ const cut=no('chair','bench'),small=on('ward',p=>({w:Math.min(p.w,Math.max(90,p.w-30))})),night=on('night',p=>({w:Math.min(p.w,40),d:Math.min(p.d,35)})),slide=on('ward',()=>({sl:true,d:65}));
+ const one=l=>{let n=0;return l.filter(p=>p.k!='night'||!n++)},single=on('bed',p=>({w:Math.min(p.w,90)}));
+ const chain=(...f)=>f.reduce((l,g)=>g(l),base);
+ /* ممنوع تصغير أو حذف قطع: بنجرّب المقاسات زي ما هي بس */
+ return [['كل القطع',base]];
+}
+function suggest(){
+ const steps=ladder(),target=D,seen=new Set;let k=0;ideas=[];
+ const step=()=>{if(D!=target)return;
+  if(k==steps.length){note='الأوضة صغيرة على القطع دي — مفيش توزيع بالمقاسات دي من غير ما نصغّر أو نشيل قطعة. صغّر قطعة أو كبّر الأوضة.';ideas=[];return done()}
+  const [label,list]=steps[k++],key=JSON.stringify(list);if(seen.has(key))return step();seen.add(key);
+  note='بجرّب: '+label;plan();
+  setTimeout(()=>{if(D!=target)return;const found=new Map;for(let t=0;t<6&&found.size<3;t++){const r=solve(list,found.size?700:1500);if(!r)break;found.set(sig(r),idea(target,label,list,r))}
+   if(!found.size)return step();
+   target.full=steps[0][1];ideas=[...found.values()].sort((a,b)=>b.a-a.a);show(0)},30)};
+ step();
+}
+let pos=0,busy=false;
+const sig=l=>l.map(p=>[p.k,p.r,Math.round(p.x/50),Math.round(p.y/50)].join()).sort().join(';');
+const idea=(d,label,list,r)=>({d,label,list,items:r,a:aisle(r),free:((d.W*d.H-r.reduce((m,p)=>m+p.w*p.d,0))/1e4).toFixed(1)});
+function show(i){pos=i;D.items=ideas[i].items.map(p=>({...p}));sel=-1;note='';done()}
+function nav(dir){const x=ideas[pos];if(!x||x.d!=D||busy)return;
+ if(dir<0)return show(Math.max(0,pos-1));
+ if(pos<ideas.length-1)return show(pos+1);
+ busy=true;note='بدوّر على توزيع جديد…';plan();
+ setTimeout(()=>{busy=false;if(D!=x.d||ideas[pos]!=x)return;
+  const seen=new Set(ideas.map(i=>sig(i.items))),end=Date.now()+4000;let r;
+  while(Date.now()<end&&(r=solve(x.list,1500))&&seen.has(sig(r)));
+  if(r&&!seen.has(sig(r))){ideas.push(idea(D,x.label,x.list,r));show(ideas.length-1)}
+  else{note='ملقتش توزيع مختلف عن اللي فاتوا. دوس «التالي» يحاول تاني.';plan()}},30)}
+function planSVG(items,selIdx){
+ const {W,H}=D;
+ const E=rules(items).concat(drag&&items===D.items?[]:reach(items));
+ const fs=Math.max(W,H)/28;
+ const R=(b,a)=>`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" ${a}/>`;
+ const T=(x,y,t,a='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" fill="var(--ink)" ${a}>${t}</text>`;
+ s.setAttribute('viewBox',`-40 -40 ${W+80} ${H+80}`);
+ return R({x:0,y:0,w:W,h:H},'fill="none" stroke="var(--ink)" stroke-width="8"')+T(W/2,-14,W+' سم')+T(-16,H/2,H+' سم',`transform="rotate(-90 -16 ${H/2})"`)
+ +cols().map((c,i)=>`<g data-co="${i}">`+R({x:c.x-10,y:c.y-10,w:c.w+20,h:c.d+20},'fill="transparent"')+R(cb(c),'fill="var(--ink)"')+'</g>').join('')
+ +D.ops.map((o,i)=>{const z=zone(o,35),door=o.t=='door';return `<g data-wo="${i}">`+R(z,'fill="transparent"')+(door?R(zone(o,o.w),'fill="none" stroke="var(--ink)" stroke-dasharray="6 6" opacity=".5"')+R(zone(o,8),'fill="var(--paper)"'):R(zone(o,9),'fill="#4aa8d8"'))+T(z.x+z.w/2,z.y+z.h/2+fs/3,(door?'باب ':'شباك ')+o.w)+'</g>'}).join('')
+ +items.map((p,i)=>{const b=box(p),x=b.x+b.w/2,y=b.y+b.h/2;return `<g data-i="${i}">`+R(b,`fill="var(--piece)" fill-opacity=".85" stroke="${E.some(e=>e.i==i)?'var(--bad)':'var(--ink)'}" stroke-width="${i==selIdx?5:2}"`)+R(front({...p,x:p.x,y:p.y},5),'fill="var(--ink)" opacity=".35"')+T(x,y,esc(p.n))+T(x,y+fs*1.1,p.w+'×'+p.d)+'</g>'}).join('')+(placing?T(W/2,H/2,'دوس على المكان','font-weight="700"'):'');
+}
+function plan(){
+ const {W,H,items}=D,E=rules(items).concat(drag?[]:reach(items));
+ s.innerHTML=planSVG(items,sel);
+ const M=[...new Set(E.map(e=>e.m))];
+ const ai=drag?null:aisle(items);
+$('msgs').innerHTML=(note?`<li>${note}</li>`:'')+(!items.length?'<li>ضيف أول قطعة من «ضيف قطعة».</li>':M.length?M.map(m=>`<li style="color:var(--bad)">${esc(m)}</li>`).join(''):(ai!==null&&ai<90?`<li style="color:#b06a00">مفيش تعارض، بس أوسع ممر ${ai} سم — أقل من ٩٠، محتاج تعديل بإيدك</li>`:`<li style="color:var(--ok)">التوزيع عدّى كل الفحوصات${ai===null?'':'، أوسع ممر للقطع الأساسية '+ai+' سم'}</li>`));
+ if(drag&&ren&&room){syncGroups(new Set(E.map(e=>e.i)));return}
+ build(new Set(E.map(e=>e.i)));
+}
+function syncGroups(bad){
+  root.children.forEach(g=>{
+    const i=g.userData?g.userData.i:null;if(i==null)return;
+    const p=D.items[i];if(!p)return;
+    const b=box(p);
+    g.position.set(b.x+b.w/2-D.W/2,p.hz||0,b.y+b.h/2-D.H/2);
+    g.rotation.y=-p.r*Math.PI/2;
+    g.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive)
+      o.material.emissive.setHex(bad&&bad.has(i)?0x330c12:(i==sel?0x174a55:0x000000))});
+  });
+  draw3();
+}
+function render(){
+ const name=(d,i)=>esc(d.client||'عميل '+(i+1));
+ $('ttl').innerHTML='مقاس: '+name(D,db.cur);
+ $('who').innerHTML=db.list.map((d,i)=>`<option value="${i}" ${i==db.cur?'selected':''}>${name(d,i)}</option>`).join('');
+ document.querySelectorAll('[data-d]').forEach(e=>e.value=D[e.dataset.d]);
+ const p=D.items[sel];
+ const F=(l,a,v)=>`<label>${l}<input ${a} value="${esc(v)}" ${a.includes('"n"')?'':'type="number"'}></label>`;
+ const rg=p&&RANGE[p.k];
+ $('edit').innerHTML=p?`<h2>القطعة المختارة</h2><div class="grid">${F('الاسم','data-f="n"',p.n)}${rg?`<label style="grid-column:1/-1;font-size:14px;color:#1d7a5f">المقاسات بالسلايدرز تحت ↓ — بتتغيّر على طول</label>`:F('العرض','data-f="w"',p.w)+F('العمق','data-f="d"',p.d)+F('الارتفاع','data-f="h"',p.h)}<label>لون الخشب<input type="color" data-f="c" value="${esc(p.c||'#a9784f')}" style="height:42px"></label></div><div class="bar"><button data-a="dup">+ نسخة تانية</button><button data-a="rot">لفّها</button><button data-a="del">شيلها</button>${p.k=='ward'?`<button data-a="slide">${p.sl?'خليه مفصلات':'خليه جرار'}</button>`:''}</div>`:'';
+ $('ops').innerHTML=D.ops.map((o,i)=>{const a=f=>`data-o="${i}" data-of="${f}"`;return `<div class="grid"><label>${o.t=='door'?'باب':'شباك'}، على حيطة<select ${a('wall')}>${['فوق','يمين','تحت','يسار'].map((w,j)=>`<option value="${j}" ${j==o.wall?'selected':''}>${w}</option>`).join('')}</select></label>${F(o.wall%2?'بعده من فوق':'بعده من اليسار',a('at'),o.at)}${F('عرضه',a('w'),o.w)}${o.t=='win'?F('ارتفاع العتبة',a('sill'),o.sill)+F('ارتفاع الشباك',a('wh'),o.wh||130):`<label>بيفتح<select ${a('out')}><option value="0">لجوّه</option><option value="1" ${o.out?'selected':''}>لبرّه</option></select></label>`}<button data-p="${i},0">أول الحيطة</button><button data-p="${i},.5">في النص</button><button data-p="${i},1">آخرها</button><button data-x="${i}">شيل</button></div>`}).join('')+cols().map((c,i)=>`<div class="grid">${F('عمود: من اليسار',`data-c="${i}" data-cf="x"`,c.x)}${F('من فوق',`data-c="${i}" data-cf="y"`,c.y)}${F('عرضه',`data-c="${i}" data-cf="w"`,c.w)}${F('عمقه',`data-c="${i}" data-cf="d"`,c.d)}<button data-xc="${i}">شيل العمود</button></div>`).join('');
+ $('tbl').innerHTML='<tr><th>القطعة</th><th>ع×عمق×ارتفاع</th><th>يسار</th><th>يمين</th><th>فوق</th><th>تحت</th></tr>'+D.items.map(p=>{const b=box(p);return `<tr><td>${esc(p.n)}${p.sl?' جرار':''}</td><td>${p.w}×${p.d}×${p.h}</td>${[b.x,D.W-b.x-b.w,b.y,D.H-b.y-b.h].map(v=>`<td>${Math.round(v)}</td>`).join('')}</tr>`}).join('');
+ const x=ideas[pos];$('ideas').innerHTML=x&&x.d==D?`<button class="np" data-nav="-1">السابق</button><button class="main np" data-nav="1">التالي</button><span style="width:100%">اقتراح ${pos+1} من ${ideas.length}: ${x.label}، أوسع ممر ${x.a} سم، فاضي ${x.free} م²</span>`:'';
+ plan();
+}
+const done=()=>{save();render()};
+function fit(){D.ops.forEach(o=>{const len=o.wall%2?D.H:D.W;o.w=Math.min(o.w,len);o.at=Math.max(0,Math.min(o.at,len-o.w))});D.items.forEach(clamp)}
+const main=document.querySelector('main');
+$('kinds').innerHTML=Object.entries(K).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');
+main.oninput=e=>{const t=e.target,d=t.dataset;if(d.d=='client'){D.client=t.value;const el=$('ttl');if(el)el.innerHTML='مقاس: '+esc(D.client||'عميل '+(db.cur+1));save()}};
+main.onchange=e=>{const t=e.target,d=t.dataset,v=+t.value,num=(min,max,old)=>v>=min&&v<=max?Math.round(v):old;note='';ideas=[];if(d.f)delete D.full;
+ if(t.id=='who'){db.cur=v;D=db.list[v];sel=-1}
+ else if(d.d){D[d.d]=d.d=='client'?t.value:num(150,d.d=='ht'?600:2000,D[d.d]);fit()}
+ else if(d.f){const p=D.items[sel];p[d.f]=d.f=='n'||d.f=='c'?t.value:num(5,1500,p[d.f]);clamp(p)}
+ else if(d.c){const c=cols()[d.c];c[d.cf]=num(d.cf=='x'||d.cf=='y'?0:5,2000,c[d.cf])}
+ else if(d.o){const o=D.ops[d.o];o[d.of]=d.of=='wall'||d.of=='out'?v:num(d.of=='w'?30:0,2000,o[d.of]);fit()}
+ done()};
+main.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.v){placing=null;return setView(d.v)}if(d.nav)return nav(+d.nav);
+ if(d.op){placing=d.op;ideas=[];note='دوس في المسقط على المكان اللي عايزه';setView('2d');s.scrollIntoView({block:'center'});return}placing=null;
+ if(b.id!='auto'){ideas=[];if(d.k||d.a||d.room)delete D.full}note='';
+ if(d.k){snap();const [n,w,dp,h]=K[d.k],p={k:d.k,n,w,d:dp,h,r:0,x:0,y:0},i=D.items.length;
+  if(w>D.W-5&&w>D.H-5||dp>D.H-5&&dp>D.W-5||w>D.W-5||dp>D.H-5){note='مرفوض: '+n+' '+w+'×'+dp+' سم أكبر من الأوضة '+D.W+'×'+D.H+' سم';plan();return}
+  let c=cands(p,D.items).find(c=>!rules([...D.items,c]).some(e=>e.i==i));
+  if(!c){
+    for(let y=0;y<=D.H-p.d&&!c;y+=10)for(let x=0;x<=D.W-p.w&&!c;x+=10){
+      const t={...p,x,y};
+      if(!rules([...D.items,t]).some(e=>e.i==i))c={x,y};
+    }
+  }
+  if(!c){note='مفيش مكان فاضي لـ'+n+' في الأوضة دي — صغّر القطعة أو كبّر الأوضة';plan();return}
+  D.items.push({...p,...c});sel=D.items.length-1}
+ else if(d.xc)cols().splice(d.xc,1);
+ else if(d.p){const [i,k]=d.p.split(',').map(Number),o=D.ops[i];o.at=Math.round(((o.wall%2?D.H:D.W)-o.w)*k)}
+ else if(d.a=='slide'){const p=D.items[sel];p.sl=!p.sl;p.d=p.sl?65:60}
+ else if(d.room){
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent=b.textContent+' — متأكد؟';note='ده هيستبدل كل القطع الحالية — دوس تاني للتأكيد';setTimeout(()=>{delete b.dataset.sure;b.textContent=b.textContent.replace(' — متأكد؟','')},5000);render();return}
+  delete b.dataset.sure;b.textContent=b.textContent.replace(' — متأكد؟','');snap();
+  {const mk=(k,o)=>{const [n,w,dp,h]=K[k];return{k,n,w,d:dp,h,r:0,x:0,y:0,...o}},bed=w=>mk('bed',{w}),set={m:[bed(160),mk('ward'),mk('dres'),mk('chair'),mk('night'),mk('night'),mk('bench'),mk('hang')],k:[bed(90),bed(90),mk('ward'),mk('desk'),mk('chair'),mk('night')],g:[bed(90),mk('ward'),mk('night'),mk('hang')]};D.items=set[d.room];sel=-1;render();return suggest()}}
+ else if(d.x)D.ops.splice(d.x,1);
+ else if(d.a=='dup'){snap();
+  const p=D.items[sel];if(!p)return;
+  const q={...p};delete q.__m;delete q.__dist;
+  const base=rules(D.items).length;
+  const spot=cands(q,D.items).find(c=>{const t={...q,...c};return rules([...D.items,t]).length<=base});
+  if(!spot){note='مفيش مكان فاضي لنسخة تانية من '+p.n+' — وسّع الأوضة أو صغّر القطعة الأول';toast('مفيش مكان فاضي لنسخة تانية');return}
+  q.x=spot.x;q.y=spot.y;if(spot.r!=null)q.r=spot.r;
+  clamp(q);D.items.push(q);sel=D.items.length-1;
+  note='اتضافت نسخة تانية من '+p.n+' — اسحبها أو ظبّط مقاسها براحتك';toast('✓ اتضافت نسخة تانية من '+p.n)}
+ else if(d.a=='del'){snap();D.items.splice(sel,1);sel=-1}
+ else if(d.a=='rot'){snap();const p=D.items[sel];p.r=(p.r+1)%4;clamp(p)}
+ else if(b.id=='add'){db.list.push(blank());db.cur=db.list.length-1;D=db.list[db.cur];sel=-1}
+ else if(b.id=='undo'){undo();return}
+ else if(b.id=='rm'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكد؟ دوس تاني';note='دوس تاني عشان تمسح العميل';setTimeout(()=>{delete b.dataset.sure;b.textContent='امسح العميل'},5000);render();return}
+  delete b.dataset.sure;b.textContent='امسح العميل';db.list.splice(db.cur,1);if(!db.list.length)db.list=[blank()];db.cur=0;D=db.list[0];sel=-1}
+ else if(b.id=='auto'){suggestCards();return}
+ else return;
+ done()};
+const pt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());
+let placing=null;
+const snap5=(v,m)=>{v=Math.round(v/5)*5;return v<10?0:v>m-10?m:v};
+function place(o,q){const d=[q.y,D.W-q.x,D.H-q.y,q.x];o.wall=d.indexOf(Math.min(...d));const len=o.wall%2?D.H:D.W;o.w=Math.min(o.w,len);o.at=snap5((o.wall%2?q.y:q.x)-o.w/2,len-o.w);note=`من أول الحيطة ${o.at} سم، وفاضل بعده ${len-o.w-o.at} سم`}
+function moveCol(c,x,y){c.x=snap5(x,D.W-c.w);c.y=snap5(y,D.H-c.d)}
+s.onpointerdown=e=>{const q=pt(e);
+ if(placing){if(placing=='col'){const c={x:0,y:0,w:30,d:30};moveCol(c,q.x-15,q.y-15);cols().push(c);note='العمود اتحط. اسحبه لو عايز تغيّر مكانه.'}
+  else{const o=placing=='door'?{t:'door',w:90}:{t:'win',w:120,sill:90};place(o,q);D.ops.push(o)}
+  placing=null;return done()}
+ const g=e.target.closest('g');if(!g)return;const d=g.dataset;try{s.setPointerCapture(e.pointerId)}catch(err){}note='';snap();
+ if(d.i!=null){sel=+d.i;const p=D.items[sel];drag={dx:q.x-p.x,dy:q.y-p.y}}
+ else{ideas=[];const c=cols()[d.co];drag=d.wo!=null?{wo:d.wo}:{co:d.co,dx:q.x-c.x,dy:q.y-c.y}}
+ done()};
+function moveTo(q){const p=D.items[sel],b=box(p),snap=(v,m)=>{v=Math.round(v/5)*5;return v<10?3:v>m-10?m-3:v};
+ p.x=snap(q.x-drag.dx,D.W-b.w);p.y=snap(q.y-drag.dy,D.H-b.h);clamp(p);plan()}
+s.onpointermove=e=>{if(!drag)return;const q=pt(e);
+ if(drag.wo!=null){place(D.ops[drag.wo],q);plan()}else if(drag.co!=null){moveCol(cols()[drag.co],q.x-drag.dx,q.y-drag.dy);plan()}else moveTo(q)};
+s.onpointerup=s.onpointercancel=()=>{if(drag){drag=null;done()}};
+let ren,scene,cam,root,walls=[],th=.5,ph=.85,far=1.7,eye=false;
+const cv=$('c');
+try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(50,1,5,20000);root=new THREE.Group();
+ const sun=new THREE.DirectionalLight(0xffffff,.4);sun.position.set(3,8,5);
+ scene.add(root,sun,new THREE.HemisphereLight(0xffffff,0x8a7a6a,.85))}catch(e){ren=null;document.body.classList.add('d2')}
+function B(g,w,h,d,x,y,z,col,o=1){const geo=new THREE.BoxGeometry(w,h,d),m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:col,transparent:o<1,opacity:o}));m.position.set(x,y,z);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x3a2c22,transparent:true,opacity:.35})));g.add(m)}
+function model(p){const g=new THREE.Group(),{w,d,h,k}=p,c=p.c||'#a9784f',lt='#efe9df',fab='#5f8291',gold='#c9a24b';
+ const legs=t=>{for(const x of[-1,1])for(const z of[-1,1])B(g,5,t,5,x*(w/2-4),t/2,z*(d/2-4),c)};
+ if(k=='bed'){B(g,w,h*.45,d,0,h*.23,0,c);B(g,w-6,h*.3,d-8,0,h*.6,0,lt);B(g,w-4,8,d*.62,0,h*.77,d*.17,fab);for(const x of[-1,1])B(g,w*.36,12,32,x*w*.23,h*.83,-d/2+28,'#ffffff');B(g,w,h*1.8,6,0,h*.9,-d/2+3,c)}
+ else if(k=='ward'){B(g,w,h,d,0,h/2,0,c);const n=Math.max(2,Math.round(w/50)),ww=w/n;for(let j=0;j<n;j++){const x=-w/2+ww*(j+.5);B(g,ww-2,h-10,2,x,h/2,d/2+1,c);B(g,2,24,3,x+(j%2?-1:1)*(ww/2-6),h*.45,d/2+3,gold)}}
+ else if(k=='dres'||k=='night'){B(g,w,h,d,0,h/2,0,c);const rows=k=='dres'?3:2,cols=k=='dres'?2:1,hh=(h-6)/rows,ww=w/cols;for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const x=-w/2+ww*(j+.5),y=3+hh*(i+.5);B(g,ww-4,hh-3,2,x,y,d/2+1,c);B(g,Math.min(16,ww/3),2,3,x,y,d/2+3,gold)}
+  if(k=='dres'){B(g,w*.55,74,4,0,h+39,-d/2+3,c);B(g,w*.55-8,66,1,0,h+39,-d/2+6,'#bfe0ea')}}
+ else if(k=='table'||k=='desk'){B(g,w,5,d,0,h-2.5,0,c);legs(h-5)}
+ else if(k=='chair'){B(g,w,6,d,0,h*.5,0,fab);legs(h*.5);B(g,w,h*.5,5,0,h*.75,-d/2+2.5,c)}
+ else if(k=='sofa'){B(g,w,h*.45,d,0,h*.23,0,fab);B(g,w,h*.6,d*.25,0,h*.7,-d*.375,fab);for(const x of[-1,1])B(g,16,h*.2,d*.75,x*(w/2-8),h*.55,d*.125,fab)}
+ else B(g,w,h,d,0,h/2,0,c);
+ return g}
+function build(bad){if(!ren)return;root.traverse(o=>{if(o.geometry){o.geometry.dispose();o.material.dispose()}});root.clear();
+ const {W,H,ht}=D;B(root,W,4,H,0,-2,0,'#d9ccb6');
+ walls=[0,1,2,3].map(k=>{const g=new THREE.Group(),len=k%2?H:W,off=(k==0||k==3?-1:1)*((k%2?W:H)/2+6),col=k%2?'#e4ddd2':'#efe9e0';
+  const seg=(u,v,y0,y1,t=12,o=1,c=col)=>{if(v<=u||y1<=y0)return;const mid=(u+v)/2-len/2;B(g,k%2?t:v-u,y1-y0,k%2?v-u:t,k%2?off:mid,(y0+y1)/2,k%2?mid:off,c,o)};
+  let u=0;D.ops.filter(o=>o.wall==k).sort((a,b)=>a.at-b.at).forEach(o=>{const a=o.at,v=a+o.w,door=o.t=='door',y0=door?0:o.sill,y1=Math.min(ht,door?210:o.sill+(o.wh||130));
+   seg(u,a,0,ht);seg(a,v,0,y0);seg(a,v,y1,ht);u=Math.max(u,v);
+   if(!door)return seg(a,v,y0,y1,3,.4,'#7cc4e8');
+   const z=zone(o,o.w);B(root,k%2?o.w:4,y1,k%2?4:o.w,z.x+(k%2?o.w/2:2)-W/2,y1/2,z.y+(k%2?2:o.w/2)-H/2,'#8a5a38')});
+  seg(u,len,0,ht);root.add(g);return g});
+ cols().forEach(c=>B(root,c.w,ht,c.d,c.x+c.w/2-W/2,ht/2,c.y+c.d/2-H/2,'#b9b2a6'));
+ D.items.forEach((p,i)=>{const g=model(p),b=box(p);g.position.set(b.x+b.w/2-W/2,0,b.y+b.h/2-H/2);g.rotation.y=-p.r*Math.PI/2;g.userData.i=i;
+  if(i==sel||bad.has(i))g.traverse(o=>{if(o.isMesh)o.material.emissive.set(bad.has(i)?0x6a0f1c:0x174a55)});root.add(g)});
+ drag?draw3():shot();
+}
+function draw3(){if(!ren||!cv.clientWidth)return;const {W,H,ht}=D,w=cv.clientWidth,h=cv.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=eye?75:50;
+ if(eye){const o=D.ops.find(o=>o.t=='door'),z=o?zone(o,40):{x:W/2,y:H-40,w:0,h:40};cam.position.set(z.x+z.w/2-W/2,160,z.y+z.h/2-H/2);cam.lookAt(0,80,0)}
+ else{const R=far*Math.max(W,H);cam.position.set(R*Math.sin(ph)*Math.sin(th),R*Math.cos(ph)+ht*.25,R*Math.sin(ph)*Math.cos(th));cam.lookAt(0,ht*.25,0)}
+ const c=cam.position;[c.z>-H/2,c.x<W/2,c.z<H/2,c.x>-W/2].forEach((v,k)=>walls[k]&&(walls[k].visible=v));
+  walls.forEach((w,k)=>{if(!w)return;const away=[[0,-1],[1,0],[0,1],[-1,0]][k];if(away[0]*c.x+away[1]*c.z>0)w.visible=false;});
+ cam.updateProjectionMatrix();ren.render(scene,cam)}
+function shot(){if(ren&&cv.clientWidth){draw3();$('shot').src=cv.toDataURL()}}
+function setView(v){document.body.classList.toggle('d2',v=='2d'||!ren);eye=v=='door';if(v=='top'){th=0;ph=.05}if(v=='3d'){th=.5;ph=.85;far=1.7}plan()}
+if(ren){const P=new Map,ray=new THREE.Raycaster;let hy=0;
+ const aim=e=>{const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam)};
+ const onPlane=()=>{const v=new THREE.Vector3;return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-hy),v)&&{x:v.x+D.W/2,y:v.z+D.H/2}};
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size>1){if(drag){drag=null;done()}return}
+  aim(e);const h=ray.intersectObjects(root.children.filter(g=>g.userData.i!=null),true)[0];if(!h)return;
+  let o=h.object;while(o.userData.i==null)o=o.parent;sel=o.userData.i;hy=h.point.y;const q=onPlane(),p=D.items[sel];if(!q)return;drag={dx:q.x-p.x,dy:q.y-p.y};note='';plan()};
+ cv.onpointermove=e=>{const a=P.get(e.pointerId);if(!a)return;const b={x:e.clientX,y:e.clientY};P.set(e.pointerId,b);
+  if(P.size>1){const o=[...P].find(([id])=>id!=e.pointerId)[1];far=Math.max(.6,Math.min(3.5,far*Math.hypot(a.x-o.x,a.y-o.y)/(Math.hypot(b.x-o.x,b.y-o.y)||1)));eye=false;draw3()}
+  else if(drag){aim(e);const q=onPlane();if(q)moveTo(q)}
+  else{eye=false;th-=(b.x-a.x)*.008;ph=Math.max(.05,Math.min(1.45,ph-(b.y-a.y)*.008));draw3()}};
+ cv.onpointerup=cv.onpointercancel=e=>{P.delete(e.pointerId);if(drag){drag=null;done()}else shot()};
+ onresize=draw3}
+/* ===== اتجاه فتح الباب والقوس على المسقط ===== */
+function swingD(o){
+  const w=o.w,hg=o.hinge?1:0;let hx,hy,ax,ay,nx=0,ny=0;
+  if(o.wall===0){hy=0;hx=hg?o.at+w:o.at;ax=hg?-1:1;ay=0;ny=1}
+  else if(o.wall===2){hy=D.H;hx=hg?o.at+w:o.at;ax=hg?-1:1;ay=0;ny=-1}
+  else if(o.wall===1){hx=D.W;hy=hg?o.at+w:o.at;ax=0;ay=hg?-1:1;nx=-1}
+  else{hx=0;hy=hg?o.at+w:o.at;ax=0;ay=hg?-1:1;nx=1}
+  const sg=o.out?-1:1;nx*=sg;ny*=sg;
+  const a=(o.a45?45:90)*Math.PI/180;
+  const pt=t=>[(hx+w*(ax*Math.cos(t)+nx*Math.sin(t))),(hy+w*(ay*Math.cos(t)+ny*Math.sin(t)))];
+  const t0=pt(0),tip=pt(a);
+  let d='M'+hx+' '+hy+'L'+tip[0]+' '+tip[1]+'M'+t0[0]+' '+t0[1];
+  for(let k=1;k<=18;k++){const q=pt(a*k/18);d+='L'+q[0]+' '+q[1]}
+  return d}
+function drawSwings(){
+  const ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');
+  D.ops.forEach(o=>{if(o.t!=='door')return;
+    const p=document.createElementNS(ns,'path');
+    p.setAttribute('d',swingD(o));p.setAttribute('fill','none');
+    p.setAttribute('stroke','var(--ink)');p.setAttribute('stroke-width',Math.max(D.W,D.H)/320);
+    p.setAttribute('stroke-dasharray','5 5');p.setAttribute('opacity','.85');
+    g.appendChild(p)});
+  s.appendChild(g)}
+const planOrig=plan;plan=function(){planOrig();drawSwings()};
+const opsEl=$('ops');
+function hingeCell(i,o){const vert=o.wall%2===1,v=o.hinge?1:0;
+  return '<label>المفصلات ناحية<select data-o="'+i+'" data-of="hinge"><option value="0"'+(v?'':' selected')+'>'+(vert?'فوق':'أول الحيطة')+'</option><option value="1"'+(v?' selected':'')+'>'+(vert?'تحت':'آخر الحيطة')+'</option></select></label><label>زاوية الفتح<select data-o="'+i+'" data-of="a45"><option value="0"'+(o.a45?'':' selected')+'>٩٠°</option><option value="1"'+(o.a45?' selected':'')+'>٤٥°</option></select></label>'}
+new MutationObserver(()=>{
+  opsEl.querySelectorAll('select[data-of="wall"]').forEach(ws=>{
+    const i=+ws.dataset.o,o=D.ops[i];if(!o||o.t!=='door')return;
+    const box=ws.closest('.grid');if(!box)return;
+    if(!box.querySelector('select[data-of="hinge"]')){box.insertAdjacentHTML('beforeend',hingeCell(i,o));return}
+    const hs=box.querySelector('select[data-of="hinge"]'),as=box.querySelector('select[data-of="a45"]');
+    const vert=o.wall%2===1;
+    if(hs.options[0].text!==(vert?'فوق':'أول الحيطة')){hs.options[0].text=vert?'فوق':'أول الحيطة';hs.options[1].text=vert?'تحت':'آخر الحيطة'}
+    const hv=String(o.hinge?1:0);if(hs.value!==hv)hs.value=hv;
+    if(as){const av=String(o.a45?1:0);if(as.value!==av)as.value=av}
+  })}).observe(opsEl,{childList:true,subtree:true});
+
+/* ===== إضافة سريعة + أزرار الجدول ===== */
+const $qk=$('qk');
+function qSync(){const k=$qk.value;
+  $('qrowWall').style.display=k=='col'?'none':'';
+  $('qrowColY').style.display=k=='col'?'':'none';
+  $('qrowColD').style.display=k=='col'?'':'none';
+  $('qrowSill').style.display=k=='win'?'':'none';
+  $('qrowWh').style.display=k=='win'?'':'none';
+  $('qrowHinge').style.display=k=='door'?'':'none';
+  $('qrowAng').style.display=k=='door'?'':'none';
+  $('qlabA').firstChild.nodeValue=k=='col'?'من اليسار (سم)':'البعد من أول الحيطة (سم)';
+  $('qlabB').firstChild.nodeValue=k=='col'?'عرض العمود (سم)':'العرض (سم)';}
+$qk.onchange=qSync;qSync();
+$('qadd').onclick=e=>{e.stopPropagation();
+  const k=$qk.value,num=(id,dv)=>{const v=+$(id).value;return isFinite(v)&&v>0?v:dv};
+  note='';ideas=[];
+  if(k=='col'){const cw=Math.round(num('qb',30)),cd=Math.round(num('qd',30));
+    const x=Math.round(Math.max(0,Math.min(D.W-cw,+$('qa').value||0))),y=Math.round(Math.max(0,Math.min(D.H-cd,+$('qc').value||0)));
+    cols().push({x,y,w:cw,d:cd});note='العمود اتضاف: '+cw+'×'+cd+' سم، على '+x+' من اليسار و'+y+' من فوق'}
+  else{const wall=+$('qw').value,w=Math.round(num('qb',90)),at=Math.round(Math.max(0,+$('qa').value||0));
+    const o=k=='door'?{t:'door',wall,at,w,out:0,hinge:+$('qhg').value||0,a45:+$('qang').value||0}:{t:'win',wall,at,w,sill:Math.round(num('qs',90)),wh:Math.round(num('qh',130))};
+    D.ops.push(o);fit();const oo=D.ops[D.ops.length-1];
+    note=(k=='door'?'الباب':'الشباك')+' اتضاف: عرض '+oo.w+' سم، على بعد '+oo.at+' سم من أول الحيطة'}
+  done()};
+const tblEl=$('tbl');
+new MutationObserver(()=>{const rows=[...tblEl.rows];
+  rows.forEach((tr,ri)=>{
+    if(ri===0){if(!tr.querySelector('[data-ctl]')){const th=document.createElement('th');th.dataset.ctl='1';th.textContent='تحكم';tr.appendChild(th)}}
+    else if(!tr.querySelector('[data-ctl]')){const td=document.createElement('td');td.dataset.ctl='1';
+      td.innerHTML='<button data-tbl="dup" title="نسخة زيادة" aria-label="نسخة">＋</button><button data-tbl="del" title="شيل القطعة" aria-label="حذف">−</button>';tr.appendChild(td)}})
+}).observe(tblEl,{childList:true,subtree:true});
+function freeSpot(p){
+  const base=rules(D.items).length,ok=q=>rules([...D.items,q]).length<=base;
+  const smart=cands({...p,x:0,y:0},D.items).find(ok);
+  if(smart)return smart;
+  for(let r=0;r<4;r++){const n=box({...p,r});
+    for(let y=0;y+n.h<=D.H;y+=10)for(let x=0;x+n.w<=D.W;x+=10){const q={...p,r,x,y};if(ok(q))return q}}
+  return null}
+tblEl.addEventListener('click',e=>{const b=e.target.closest('button[data-tbl]');if(!b)return;e.stopPropagation();
+  const tr=b.closest('tr'),i=[...tblEl.rows].indexOf(tr)-1;
+  if(i<0||!D.items[i])return;ideas=[];
+  if(b.dataset.tbl=='del'){D.items.splice(i,1);sel=-1;note='اتشالت القطعة';done();return}
+  const p=D.items[i];
+  const spot=freeSpot(p);
+  if(spot){D.items.push({...p,...spot});note='اتضافت نسخة من '+p.n+' في مكان فاضي';sel=D.items.length-1}
+  else{note='مفيش مكان فاضي لنسخة من '+p.n+' — وسّع الأوضة أو صغّر القطعة';return}
+  done()});
+
+/* ===== تصدير DXF (يفتح في أوتوكاد) ===== */
+function dxfSwing(o){
+  const w=o.w,hg=o.hinge?1:0;let hx,hy,ax,ay,nx=0,ny=0;
+  if(o.wall===0){hy=0;hx=hg?o.at+w:o.at;ax=hg?-1:1;ay=0;ny=1}
+  else if(o.wall===2){hy=D.H;hx=hg?o.at+w:o.at;ax=hg?-1:1;ay=0;ny=-1}
+  else if(o.wall===1){hx=D.W;hy=hg?o.at+w:o.at;ax=0;ay=hg?-1:1;nx=-1}
+  else{hx=0;hy=hg?o.at+w:o.at;ax=0;ay=hg?-1:1;nx=1}
+  const sg=o.out?-1:1;nx*=sg;ny*=sg;
+  return {hx:hx,hy:hy,w:w,ax:ax,ay:ay,nx:nx,ny:ny,a:(o.a45?45:90)}}
+function dxfBuild(){
+  const W=D.W,H=D.H,L=[];
+  const P=(...a)=>{for(const v of a)L.push(String(v))};
+  const X=x=>+(+x).toFixed(2),Y=y=>+(H-(+y)).toFixed(2);
+  const line=(ly,x1,y1,x2,y2)=>P(0,'LINE',8,ly,10,X(x1),20,Y(y1),11,X(x2),21,Y(y2));
+  const rect=(ly,x,y,w,h)=>{line(ly,x,y,x+w,y);line(ly,x+w,y,x+w,y+h);line(ly,x+w,y+h,x,y+h);line(ly,x,y+h,x,y)};
+  const txt=(ly,x,y,h2,t)=>P(0,'TEXT',8,ly,10,X(x),20,Y(y),40,h2,1,t);
+  const arc=(ly,cx,cy,r,a1,a2)=>P(0,'ARC',8,ly,10,X(cx),20,Y(cy),40,Number(r.toFixed(2)),50,Number(a1.toFixed(2)),51,Number(a2.toFixed(2)));
+  P(0,'SECTION',2,'HEADER',9,'$INSUNITS',70,5,9,'$EXTMIN',10,0,20,0,9,'$EXTMAX',10,W,20,H,0,'ENDSEC');
+  P(0,'SECTION',2,'TABLES',0,'TABLE',2,'LAYER',70,6);
+  [['ROOM',7],['FURN',1],['DOOR',3],['WIN',5],['COL',8],['TXT',2]].forEach(([n,c])=>P(0,'LAYER',2,n,70,0,62,c,6,'CONTINUOUS'));
+  P(0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'ENTITIES');
+  rect('ROOM',0,0,W,H);
+  cols().forEach(c=>rect('COL',c.x,c.y,c.w,c.d));
+  D.ops.forEach(o=>{
+    if(o.t=='door'){
+      const g=dxfSwing(o),rad=g.a*Math.PI/180;
+      const cx1=g.hx+g.w*g.ax,cy1=g.hy+g.w*g.ay;
+      const tx=g.hx+g.w*(g.ax*Math.cos(rad)+g.nx*Math.sin(rad)),ty=g.hy+g.w*(g.ay*Math.cos(rad)+g.ny*Math.sin(rad));
+      line('DOOR',g.hx,g.hy,tx,ty);
+      let a1=Math.atan2(-(cy1-g.hy),cx1-g.hx)*180/Math.PI,a2=Math.atan2(-(ty-g.hy),tx-g.hx)*180/Math.PI;
+      a1=(a1+360)%360;a2=(a2+360)%360;
+      if(((a2-a1+360)%360)>g.a+0.5){const t2=a1;a1=a2;a2=t2}
+      arc('DOOR',g.hx,g.hy,g.w,a1,a2);
+      txt('TXT',g.hx+(tx-g.hx)/2,g.hy+(ty-g.hy)/2,10,o.w+'cm');
+    }else{
+      const w=o.w,at=o.at;
+      if(o.wall%2===0){const y=o.wall===0?0:H;line('WIN',at,y,at+w,y);line('WIN',at,y+(o.wall===0?4:-4),at+w,y+(o.wall===0?4:-4))}
+      else{const x=o.wall===1?W:0;line('WIN',x,at,x,at+w);line('WIN',x+(o.wall===1?-4:4),at,x+(o.wall===1?-4:4),at+w)}
+      txt('TXT',o.wall%2?at+w/2:at+w/2,o.wall%2?(o.wall===1?W-8:8):(o.wall===0?8:H-8),10,o.w+'cm');
+    }});
+  D.items.forEach((p,i)=>{const b=box(p);rect('FURN',b.x,b.y,b.w,b.h);txt('TXT',b.x+b.w/2,b.y+b.h/2,12,(i+1)+'  '+p.w+'x'+p.d)});
+  P(0,'ENDSEC',0,'EOF');
+  return L.join('\r\n')+'\r\n'}
+function exportDXF(e){
+  if(e)e.stopPropagation();
+  const b=$('dxf');if(!b)return;if(b.dataset.busy)return;b.dataset.busy=1;const t=b.textContent;b.textContent='بيجهّز…';b.disabled=true;
+  try{const s=dxfBuild(),nm=safeName('dxf');
+    dlBlob(new Blob([s],{type:'application/dxf'}),nm);note='ملف DXF اتحفظ على جهازك: '+nm}
+  catch(err){note='تصدير DXF فشل: '+((err&&err.message)||err)}
+  finally{delete b.dataset.busy;b.disabled=false;b.textContent=t;plan()}}
+try{$('dxf').onclick=exportDXF}catch(e){}
+
+/* ===== تصدير PDF وصورة PNG ===== */
+const ARF='system-ui,"Segoe UI",Tahoma,Arial,sans-serif';
+const pad2=n=>String(n).padStart(2,'0');
+const dstr=()=>{const d=new Date();return pad2(d.getDate())+'/'+pad2(d.getMonth()+1)+'/'+d.getFullYear()};
+const freeM2=()=>((D.W*D.H-D.items.reduce((m,p)=>m+p.w*p.d,0))/1e4).toFixed(1);
+const issues=()=>[...new Set(rules(D.items).concat(reach(D.items)).map(e=>e.m))];
+const safeName=ext=>('مقاس ٢ - '+(D.client||'عميل').replace(/[\\/:*?"<>|]+/g,' ').trim()+' - '+dstr().replace(/\//g,'-')+'.'+ext);
+function dlBlob(b,name){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},6000)}
+
+function planCanvas(w,h){return new Promise(res=>{
+  const cl=s.cloneNode(true),map={'var(--ink)':'#14333d','var(--paper)':'#ffffff','var(--piece)':'#f0c97a','var(--bad)':'#c2344d','var(--ok)':'#1d7a5f'};
+  cl.querySelectorAll('g[data-i] text').forEach(t=>t.remove());
+  cl.querySelectorAll('*').forEach(el=>{for(const a of Array.from(el.attributes)){let v=a.value,o=v;for(const k in map)v=v.split(k).join(map[k]);if(v!==o)el.setAttribute(a.name,v)}});
+  cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('font-family',ARF);
+  const vb=(cl.getAttribute('viewBox')||'0 0 100 100').trim().split(/[\s,]+/).map(Number);
+  cl.setAttribute('width',vb[2]);cl.setAttribute('height',vb[3]);
+  const img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+    g.fillStyle='#fff';g.fillRect(0,0,w,h);
+    const sc=Math.min(w/vb[2],h/vb[3]),ox=(w-vb[2]*sc)/2,oy=(h-vb[3]*sc)/2;
+    g.drawImage(img,ox,oy,vb[2]*sc,vb[3]*sc);
+    g.direction='rtl';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#14333d';
+    const fit=(t,base,maxW)=>{let f=base;while(f>7){g.font='700 '+f+'px '+ARF;if(g.measureText(t).width<=maxW)break;f-=1}return f};
+    D.items.forEach(p=>{const b=box(p),bw=b.w*sc,bh=b.h*sc;
+      const cx=ox+(b.x+b.w/2+40)*sc,cy=oy+(b.y+b.h/2+40)*sc;
+      const f1=fit(p.n,Math.min(30,bh*.34),bw*.92);
+      g.font='700 '+f1+'px '+ARF;g.fillText(p.n,cx,cy-f1*.42);
+      const sz=p.w+'×'+p.d,f2=fit(sz,Math.min(26,bh*.3),bw*.92);
+      g.font='400 '+f2+'px '+ARF;g.fillText(sz,cx,cy+f1*.62)});
+    res(c)};
+  img.onerror=()=>res(null);
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));
+})}
+
+function grab3d(kind,w,h){
+  if(!ren)return null;
+  const st={th,ph,eye},ow=cv.width,oh=cv.height;
+  if(kind=='top'){th=0;ph=.05;eye=false}else if(kind=='door'){th=.5;ph=.85;eye=true}else{th=.5;ph=.85;eye=false}
+  ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=eye?75:50;
+  const {W,H,ht}=D;
+  if(eye){const o=D.ops.find(o=>o.t=='door'),z=o?zone(o,40):{x:W/2,y:H-40,w:0,h:40};cam.position.set(z.x+z.w/2-W/2,160,z.y+z.h/2-H/2);cam.lookAt(0,80,0)}
+  else{const R=far*Math.max(W,H);cam.position.set(R*Math.sin(ph)*Math.sin(th),R*Math.cos(ph)+ht*.25,R*Math.sin(ph)*Math.cos(th));cam.lookAt(0,ht*.25,0)}
+  const c=cam.position;[c.z>-H/2,c.x<W/2,c.z<H/2,c.x>-W/2].forEach((v,k)=>walls[k]&&(walls[k].visible=v));
+  cam.updateProjectionMatrix();ren.render(scene,cam);
+  const url=cv.toDataURL('image/jpeg',.9);
+  ren.setSize(ow,oh,false);th=st.th;ph=st.ph;eye=st.eye;draw3();
+  return url;
+}
+
+async function sheet1(){
+  const W=1240,H=1754,c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);const M=70;
+  g.direction='rtl';g.fillStyle='#14333d';g.textAlign='right';g.textBaseline='alphabetic';
+  g.font='700 30px '+ARF;g.fillText('مقاس ٢ — مقاسات غرفة',W-M,80);
+  g.textAlign='left';g.font='400 24px '+ARF;g.fillStyle='#5a6f76';g.fillText('التاريخ: '+dstr(),M,80);
+  g.textAlign='right';g.fillStyle='#0f2229';g.font='700 46px '+ARF;g.fillText(D.client||'عميل',W-M,155);
+  g.font='400 26px '+ARF;g.fillStyle='#14333d';
+  g.fillText('طول الأوضة '+D.W+' سم × عرضها '+D.H+' سم — ارتفاع السقف '+D.ht+' سم',W-M,205);
+  const pc=await planCanvas(1120,1120);
+  if(pc)g.drawImage(pc,M,240,1100,1100);
+  let y=1410;g.textAlign='right';g.font='700 30px '+ARF;g.fillStyle='#14333d';
+  g.fillText('أوسع ممر للقطع الأساسية: '+aisle(D.items)+' سم',W-M,y);
+  g.fillText('المساحة الفاضية في الأوضة: '+freeM2()+' م²',W-M,y+48);
+  const ms=issues();g.font='700 25px '+ARF;
+  if(!D.items.length){g.fillStyle='#5a6f76';g.fillText('• لسه مفيش قطع متحطوطة في الأوضة',W-M,y+104)}
+  else if(ms.length){g.fillStyle='#c2344d';ms.slice(0,4).forEach((m,i)=>g.fillText('• '+m,W-M,y+104+i*38))}
+  else{g.fillStyle='#1d7a5f';g.fillText('• التوزيع عدّى كل الفحوصات: مفيش تراكب ولا تعارض مع الأبواب أو الشبابيك',W-M,y+104);
+       g.fillText('  ومفيش قطعة مسدّدة الممر',W-M,y+142)}
+  g.fillStyle='#5a6f76';g.font='400 20px '+ARF;g.textAlign='center';
+  g.fillText('مقاس ٢ — كل المقاسات بالسنتيمتر — '+dstr(),W/2,H-40);
+  return c;
+}
+
+async function sheet2(){
+  const W=1240,H=1754,c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);const M=70;
+  g.direction='rtl';g.textAlign='right';g.textBaseline='alphabetic';g.fillStyle='#14333d';
+  g.font='700 36px '+ARF;g.fillText('الأثاث والمقاسات',W-M,90);
+  g.font='400 22px '+ARF;g.fillStyle='#5a6f76';g.fillText((D.client||'عميل')+' — '+dstr()+' — المقاسات بالسنتيمتر',W-M,132);
+  const tcols=[['القطعة',320],['ع × عمق × ارتفاع',270],['يسار',135],['يمين',135],['فوق',135],['تحت',135]];
+  const rowH=54;let y=190;
+  const row=(vals,head)=>{let x=W-M;g.textAlign='right';g.textBaseline='middle';
+    g.font=(head?'700 ':'400 ')+'24px '+ARF;
+    if(head){g.fillStyle='#e9eef0';g.fillRect(M,y,W-2*M,rowH)}
+    g.fillStyle='#14333d';
+    vals.forEach((v,i)=>{g.fillText(String(v),x-12,y+rowH/2);x-=tcols[i][1]});
+    g.strokeStyle='#b8c8cd';g.lineWidth=2;g.beginPath();g.moveTo(M,y+rowH);g.lineTo(W-M,y+rowH);g.stroke();y+=rowH};
+  row(tcols.map(x=>x[0]),true);
+  if(D.items.length)D.items.forEach(p=>{const b=box(p);
+    row([p.n+(p.sl?' (جرار)':''),p.w+'×'+p.d+'×'+p.h,Math.round(b.x),Math.round(D.W-b.x-b.w),Math.round(b.y),Math.round(D.H-b.y-b.h)],false)});
+  else row(['مفيش قطع','—','','','',''],false);
+  let iy=y+70;
+  if(iy+380>H-90)iy=H-470;
+  g.textAlign='right';g.textBaseline='alphabetic';g.font='700 30px '+ARF;g.fillStyle='#14333d';
+  g.fillText('مناظر 3D',W-M,iy);
+  const shots=[['بزاوية','3d'],['من فوق','top'],['من الباب','door']],iw=350,ih=262,gp=15;
+  let sx=W-M-(iw*3+gp*2),sy=iy+26,any=false;
+  for(let i=0;i<3;i++){
+    const u=grab3d(shots[i][1],700,524);
+    if(u){any=true;const im=new Image();im.src=u;try{await im.decode()}catch(e){}
+      g.drawImage(im,sx,sy,iw,ih);g.strokeStyle='#b8c8cd';g.lineWidth=2;g.strokeRect(sx,sy,iw,ih);
+      g.fillStyle='#14333d';g.font='700 24px '+ARF;g.textAlign='center';
+      g.fillText(shots[i][0],sx+iw/2,sy+ih+36)}
+    sx+=iw+gp;
+  }
+  if(!any){g.fillStyle='#5a6f76';g.font='400 24px '+ARF;g.textAlign='right';g.fillText('الجهاز ده مش بيدعم 3D، المسقط 2D في الصفحة الأولى',W-M,iy+60)}
+  let oy2=iy+(any?ih+155:100);
+  g.textAlign='right';g.textBaseline='alphabetic';g.font='700 30px '+ARF;g.fillStyle='#14333d';
+  g.fillText('الأبواب والشبابيك والعمدان',W-M,oy2);oy2+=44;
+  const wn=['الحيطة العلوية','الحيطة اليمين','الحيطة السفلية','الحيطة اليسار'];
+  g.font='400 25px '+ARF;
+  if(!D.ops.length&&!cols().length){g.fillStyle='#5a6f76';g.fillText('مفيش فتحات مسجّلة',W-M,oy2);oy2+=38}
+  const oline=t=>{let f=25;g.font='400 '+f+'px '+ARF;while(f>15&&g.measureText(t).width>W-2*M-20){f--;g.font='400 '+f+'px '+ARF}g.fillText(t,W-M,oy2);oy2+=36};
+  D.ops.forEach(o=>{g.fillStyle='#14333d';
+    const t=(o.t=='door'?'باب ':'شباك ')+o.w+' سم — '+wn[o.wall]+' — بعد '+o.at+' سم من أولها'+(o.t=='door'?(' — '+(o.out?'برّه':'جوّه')+'، مفصلات '+(o.hinge?'آخر':'أول')+' الحيطة، فتح '+(o.a45?'٤٥°':'٩٠°')):(' — عتبة '+(o.sill||0)+' وارتفاع '+(o.wh||130)+' سم'));
+    oline('• '+t)});
+  cols().forEach((c2,i)=>{g.fillStyle='#14333d';oline('• عمود '+(i+1)+' — '+c2.w+'×'+c2.d+' سم — بعد '+Math.round(c2.x)+' من اليسار و'+Math.round(c2.y)+' من فوق')});
+  g.fillStyle='#5a6f76';g.font='400 20px '+ARF;g.textAlign='center';
+  g.fillText('مقاس ٢ — '+dstr(),W/2,H-40);
+  return c;
+}
+
+function jpgBytes(c,q){const d=c.toDataURL('image/jpeg',q||.86).split(',')[1];const s2=atob(d),u=new Uint8Array(s2.length);
+  for(let i=0;i<s2.length;i++)u[i]=s2.charCodeAt(i);return u}
+
+function makePDF(pages){
+  const enc=new TextEncoder(),out=[];let len=0;const off=[];
+  const push=b=>{const u=typeof b=='string'?enc.encode(b):b;out.push(u);len+=u.length};
+  const obj=(n,s)=>{off[n]=len;push(n+' 0 obj\n'+s+'\nendobj\n')};
+  push('%PDF-1.4\n');push(new Uint8Array([0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
+  const n=pages.length,kids=pages.map((_,i)=>(3+i*3)+' 0 R').join(' ');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids ['+kids+'] /Count '+n+' >>');
+  pages.forEach((p,i)=>{
+    const pn=3+i*3,im=pn+1,ct=pn+2;
+    obj(pn,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+p.w+' '+p.h+'] /Resources << /XObject << /Im0 '+im+' 0 R >> >> /Contents '+ct+' 0 R >>');
+    off[im]=len;
+    push(im+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+p.iw+' /Height '+p.ih+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.jpg.length+' >>\nstream\n');
+    push(p.jpg);push('\nendstream\nendobj\n');
+    const cs='q '+p.w+' 0 0 '+p.h+' 0 0 cm /Im0 Do Q';
+    obj(ct,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+  });
+  const xref=len,total=3+n*3;
+  let x='xref\n0 '+total+'\n0000000000 65535 f \n';
+  for(let i=1;i<total;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+  push(x);push('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  const buf=new Uint8Array(len);let o=0;for(const b of out){buf.set(b,o);o+=b.length}
+  return buf;
+}
+
+async function exportPDF(e){
+  if(e)e.stopPropagation();
+  const b=$('pdf');if(b.dataset.busy)return;b.dataset.busy=1;const t=b.textContent;
+  b.textContent='بيجهّز الـPDF…';b.disabled=true;note='بجهّز الـPDF…';plan();
+  try{
+    const p1=await sheet1(),p2=await sheet2();
+    const pages=[p1,p2].map(c=>({jpg:jpgBytes(c),iw:c.width,ih:c.height,w:595.28,h:841.89}));
+    const nm=safeName('pdf');
+    dlBlob(new Blob([makePDF(pages)],{type:'application/pdf'}),nm);
+    note='الـPDF اتحفظ على جهازك: '+nm;toast('✓ الـPDF اتحفظ: '+nm);
+  }catch(err){note='التصدير فشل: '+((err&&err.message)||err)}
+  finally{delete b.dataset.busy;b.disabled=false;b.textContent=t;plan()}
+}
+
+async function exportPNG(e){
+  if(e)e.stopPropagation();
+  const b=$('png');if(b.dataset.busy)return;b.dataset.busy=1;const t=b.textContent;
+  b.textContent='بيجهّز الصورة…';b.disabled=true;note='بجهّز الصورة…';plan();
+  try{
+    const c=await sheet1(),blob=await new Promise(r=>c.toBlob(r,'image/png'));
+    const nm=safeName('png');
+    dlBlob(blob,nm);note='الصورة اتحفظت على جهازك: '+nm;toast('✓ الصورة اتحفظت: '+nm);
+  }catch(err){note='التصدير فشل: '+((err&&err.message)||err)}
+  finally{delete b.dataset.busy;b.disabled=false;b.textContent=t;plan()}
+}
+$('pdf').onclick=exportPDF;$('png').onclick=exportPNG;
+let ip=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;const b=$('inst');if(b){b.hidden=false;b.onclick=()=>{try{ip.prompt()}catch(x){}ip=null;b.hidden=true}}});
+if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+
+/* ===== الغرفة ٣د: مجسم الغرفة + ملف مجسم GLB + قطع بارامترية ===== */
+let room=false,gltfRoot=null,gltfInner=null,gltfK=1,gltfRot=0,gltfPos={x:0,y:0},gltfName='';
+let gltfBase={w:1,d:1,h:1},gltfSize={w:0,d:0,h:0};
+const texCache=new Map();
+
+function labelTex(txt,sub){
+  const key=txt+'|'+(sub||'');
+  if(texCache.has(key))return texCache.get(key);
+  const c=document.createElement('canvas'),m=c.getContext('2d');
+  const F1='700 64px system-ui,Tahoma,Arial',F2='600 52px system-ui,Tahoma,Arial';
+  m.font=F1;const w1=m.measureText(txt).width;
+  let w2=0;if(sub){m.font=F2;w2=m.measureText(sub).width}
+  const W=Math.ceil(Math.max(w1,w2))+44,H=sub?150:94,r=18;
+  c.width=W;c.height=H;
+  const g=c.getContext('2d');
+  g.fillStyle='rgba(255,255,255,.96)';
+  g.beginPath();g.moveTo(r,1);g.lineTo(W-r,1);g.quadraticCurveTo(W-1,1,W-1,r);g.lineTo(W-1,H-r);
+  g.quadraticCurveTo(W-1,H-1,W-r,H-1);g.lineTo(r,H-1);g.quadraticCurveTo(1,H-1,1,H-r);g.lineTo(1,r);
+  g.quadraticCurveTo(1,1,r,1);g.closePath();g.fill();
+  g.strokeStyle='#14333d';g.lineWidth=5;g.stroke();
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#14333d';
+  if(sub){g.direction='rtl';g.font=F1;g.fillText(txt,W/2,46);
+    g.direction='ltr';g.font=F2;g.fillText(sub,W/2,110)}
+  else{g.direction='rtl';g.font=F1;g.fillText(txt,W/2,H/2+2)}
+  const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.needsUpdate=true;
+  texCache.set(key,t);return t;
+}
+function labelSprite(txt,size,sub){
+  const t=labelTex(txt,sub);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false}));
+  sp.scale.set(size*t.image.width/t.image.height,size,1);sp.renderOrder=999;
+  return sp;
+}
+function applyGltf(){
+  if(!gltfRoot)return;
+  gltfRoot.scale.setScalar(gltfK);
+  gltfRoot.rotation.y=gltfRot*Math.PI/180;
+  gltfRoot.position.set(gltfPos.x-D.W/2,0,gltfPos.y-D.H/2);
+  gltfSize={w:gltfBase.w*gltfK,d:gltfBase.d*gltfK,h:gltfBase.h*gltfK};
+}
+function gltfInfo(){
+  const el=$('gInfo');if(!el)return;
+  const gs=$('gSize');if(gs)gs.style.display=gltfRoot?'':'none';
+  const r='الأوضة '+D.W+'×'+D.H+' سم — السقف '+D.ht+' سم. ';
+  if(!gltfRoot){el.textContent=r+'لسه مفيش مجسم — حمّل ملف .glb من جهازك.';return}
+  const f=n=>Math.round(n);
+  el.textContent=r+'المجسم: '+gltfName+' — '+f(gltfSize.w)+'×'+f(gltfSize.d)+'×'+f(gltfSize.h)+' سم';
+}
+function loadGLB(file){
+  const rd=new FileReader();
+  rd.onload=()=>{
+    note='بحمّل المجسم…';plan();
+    let done2=false;
+    try{
+      new THREE.GLTFLoader().parse(rd.result,'',g=>{
+        if(done2)return;done2=true;
+        const sc=g.scene;
+        let bb=new THREE.Box3().setFromObject(sc),s=new THREE.Vector3();bb.getSize(s);
+        const mx=Math.max(s.x,s.y,s.z)||1;
+        const unit=mx<=12?100:1;                 /* أغلب ملفات ٣د بالمتر */
+        sc.scale.multiplyScalar(unit);
+        bb=new THREE.Box3().setFromObject(sc);
+        const c=new THREE.Vector3();bb.getCenter(c);
+        sc.position.set(-c.x,-bb.min.y,-c.z);    /* يقف على الأرض وفي النص */
+        gltfBase={w:Math.max(1,bb.max.x-bb.min.x),d:Math.max(1,bb.max.z-bb.min.z),h:Math.max(1,bb.max.y-bb.min.y)};
+        fixGltfMaterials(sc);
+        groupRoomPieces(sc);
+        roomWalls=[];tuneLights();
+        gltfInner=sc;gltfRoot=new THREE.Group();gltfRoot.add(sc);
+        gltfRoom=false;
+        gltfName=(file.name||'مجسم').replace(/\.(glb|gltf)$/i,'');
+        const big=Math.max(gltfBase.w,gltfBase.d),lim=Math.min(D.W,D.H)*0.9;
+        const target=Math.min(D.W,D.H)*0.45;
+        gltfK=(big>lim||big<25)?target/big:1;
+        gltfRot=0;gltfPos={x:D.W/2,y:D.H/2};
+        applyGltf();$('gW').value=Math.round(gltfSize.w);$('gR').value=0;
+        note='المجسم اتحمّل واتظبط على الغرفة. عدّل العرض أو اسحبه جوه الأوضة.';
+        gltfInfo();setView('room');done();
+      },err=>{
+        if(done2)return;done2=true;
+        note='مش قادر أفتح الملف ده. لو مضغوط (Draco) جرّب تصديره من غير ضغط، أو صدّره .glb عادي.';
+        plan();
+      });
+    }catch(e){if(!done2){done2=true;note='مش قادر أفتح الملف ده: '+((e&&e.message)||e);plan()}}
+  };
+  rd.onerror=()=>{note='مش قادر أقرا الملف من الجهاز.';plan()};
+  rd.readAsArrayBuffer(file);
+}
+
+/* ---- الغرفة الجاهزة المرفقة مع البرنامج ---- */
+let gltfRoom=false,roomTried=false;
+let roomLoaded=false;
+function loadDefaultRoom(){
+  if(roomLoaded){note='الغرفة الجاهزة محمّلة بالفعل';return plan()}
+  roomLoaded=true;
+  const shellOnly=D.items.length>0;   /* عندنا قطع بالفعل: خد مقاسات الغرفة بس من غير ما تكرر الأثاث */
+  note='بحمّل الغرفة الجاهزة…';plan();
+  fetch('room-default.glb').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
+    .then(buf=>importRoomBuffer(buf,'bedroom-white-gold.glb',shellOnly))
+    .catch(()=>{note='الغرفة الجاهزة مش متاحة دلوقتي (أول تحميل محتاج نت).';try{loadProtos()}catch(e){}plan()});
+}
+
+/* ---- القطع البارامترية: كل دالة بتاخد (عرض، عمق، ارتفاع) وترجّع مجسم ---- */
+const WOOD='#a9784f',WOOD2='#8d6a49',GOLD='#c9a24b',MATT='#efe9df',FAB='#5f8291';
+function pWard(w,d,h,c){
+  const W=Math.max(31,Math.round(w)),Dd=Math.max(26,Math.round(d)),H=Math.max(81,Math.round(h));
+  let g;
+  try{g=buildWardrobe(THREE,{widthCm:W,depthCm:Dd,heightCm:H,panelThicknessCm:1.8,doorOpen:0})}
+  catch(e){return null}
+  const m=measureWardrobeCm(THREE,g);
+  g.userData.measured={widthCm:m.widthCm,depthCm:m.depthCm,heightCm:m.heightCm};
+  g.scale.setScalar(100);
+  return g}
+function pBed(w,d,h,c){
+  const g=new THREE.Group(),base=Math.max(10,h*0.28),mt=Math.max(10,h*0.3),hb=h;
+  B(g,w,base,d,0,base/2,0,c);
+  B(g,Math.max(10,w-6),mt,Math.max(10,d-8),0,base+mt/2,0,MATT);
+  B(g,w,hb,6,0,hb/2,-d/2+3,c);
+  B(g,Math.max(10,w*0.36),Math.max(6,mt*0.5),Math.max(10,d*0.16),-w*0.23,base+mt+mt*0.22,-d/2+d*0.16,'#ffffff');
+  B(g,Math.max(10,w*0.36),Math.max(6,mt*0.5),Math.max(10,d*0.16), w*0.23,base+mt+mt*0.22,-d/2+d*0.16,'#ffffff');
+  B(g,Math.max(10,w-8),Math.max(4,mt*0.28),Math.max(10,d*0.55),0,base+mt+mt*0.14,d*0.18,FAB);
+  return g}
+function pDres(w,d,h,c){
+  const g=new THREE.Group(),bh=h*0.62,rows=3,cols=2,dh=(bh-6)/rows;
+  B(g,w,bh,d,0,bh/2,0,c);
+  B(g,w,2,d,0,bh+1,0,WOOD2);
+  for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
+    const x=-w/2+(w/cols)*(j+.5),y=4+dh*(i+.5);
+    B(g,w/cols-4,dh-4,2,x,y,d/2-1,c);
+    B(g,Math.min(20,w/cols*0.4),2.5,1,x,y,d/2-0.5,GOLD)}
+  const mw=w*0.62,mh=Math.max(20,h-bh-3);
+  B(g,mw,mh,3,0,bh+3+mh/2,-d/2+2,'#bfe0ea');
+  return g}
+function pNight(w,d,h,c){
+  const g=new THREE.Group(),legs=Math.min(10,h*0.18),body=h-legs,rows=2,dh=(body-4)/rows;
+  for(const x of[-1,1])for(const z of[-1,1])B(g,4,legs,4,x*(w/2-3),legs/2,z*(d/2-3),WOOD2);
+  B(g,w,body,d,0,legs+body/2,0,c);
+  for(let i=0;i<rows;i++){const y=legs+2+dh*(i+.5);
+    B(g,w-4,dh-3,2,0,y,d/2-1,c);
+    B(g,Math.min(16,w*0.35),2.5,1,0,y,d/2-0.5,GOLD)}
+  return g}
+const PARAM={ward:pWard,bed:pBed,dres:pDres,night:pNight};
+const modelOld=model;
+const PROTO={};let keepShape=false;
+const PIECE_FILES={bed:'pieces/bed.glb',wardrobe:'pieces/wardrobe.glb',dresser:'pieces/dresser.glb',nightstand:'pieces/nightstand.glb',decor:'pieces/decor.glb'};
+function loadProtos(){
+  Object.keys(PIECE_FILES).forEach(k=>{
+    if(PROTO[k])return;
+    fetch(PIECE_FILES[k]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{
+      new THREE.GLTFLoader().parse(b,'',g=>{
+        const sc=g.scene;sc.updateMatrixWorld(true);
+        fixGltfMaterials(sc);
+        const bb=new THREE.Box3().setFromObject(sc),v=new THREE.Vector3();bb.getSize(v);
+        PROTO[k]={scene:sc,w:v.x*100,d:v.z*100,h:v.y*100};
+        if(room)plan();
+      },()=>{});
+    }).catch(()=>{});
+  });
+}
+function protoPiece(p){
+  const pr=PROTO[p.src||p.k];if(!pr)return null;
+  const g=pr.scene.clone(true);
+  const sx=Math.max(5,p.w)/pr.w,sy=Math.max(5,p.h)/pr.h,sz=Math.max(5,p.d)/pr.d;
+  const u=keepShape?sx:null;
+  if(u)g.scale.set(u*100,u*100,u*100);
+  else{
+    g.scale.set(sx*100,sy*100,sz*100);
+    if(Math.abs(sx-sz)>0.02||Math.abs(sx-sy)>0.02)
+      g.traverse(o=>{if(o.isMesh&&/Trim|Cornice|Top|Plinth/i.test(o.name||''))
+        o.scale.set(sy/sx,1,sy/sz)});
+  }
+  g.userData.proto=1;
+  p.__m=u?{widthCm:pr.w*u,depthCm:pr.d*u,heightCm:pr.h*u}
+        :{widthCm:pr.w*sx,depthCm:pr.d*sz,heightCm:pr.h*sy};
+  p.__dist=u?Math.max(Math.abs(pr.d*u/p.d-1),Math.abs(pr.h*u/p.h-1)):0;
+  return g;
+}
+const pieceCache=new WeakMap(),cachedGroups=new Set();
+function measureCm(g){
+  g.updateMatrixWorld(true);
+  const bb=new THREE.Box3().setFromObject(g),v=new THREE.Vector3();bb.getSize(v);
+  return {widthCm:v.x,depthCm:v.z,heightCm:v.y};
+}
+function buildPiece(p){
+  const gp=protoPiece(p);
+  if(gp)return gp;
+  if(p.k=='ward'){const g=pWard(p.w,p.d,p.h);if(g){p.__m=g.userData.measured;return g}}
+  const f=PARAM[p.k];
+  if(f){const g=f(Math.max(10,p.w),Math.max(10,p.d),Math.max(10,p.h),p.c||WOOD);
+    if(g)p.__m=measureCm(g);return g}
+  const g=modelOld(p);p.__m=measureCm(g);return g}
+function dropGroup(g){
+  if(!g.userData.proto)g.traverse(o=>{if(o.geometry)o.geometry.dispose();
+    if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose())}});
+  cachedGroups.delete(g)}
+model=function(p){
+  const sig=[p.k,p.w,p.d,p.h,p.c||'',p.sl?1:0,PROTO[p.src||p.k]?'P':'B',keepShape?1:0].join('|');
+  let e=pieceCache.get(p);
+  if(e&&e.sig!==sig){dropGroup(e.g);e=null}
+  if(!e){const g=buildPiece(p);e={sig,g};pieceCache.set(p,e);cachedGroups.add(g)}
+  e.g.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive)o.material.emissive.setHex(0x000000)});
+  return e.g};
+
+/* ---- إضافات الغرفة ٣د على مشهد ٣د ---- */
+function roomExtras(){
+  const {W,H,ht}=D;
+  const ls0=Math.max(W,H)*0.048;
+  if(gltfRoom){
+    const fg2=new THREE.PlaneGeometry(W,H);
+    const fl2=new THREE.Mesh(fg2,new THREE.MeshLambertMaterial({color:'#e7dcc8'}));
+    fl2.rotation.x=-Math.PI/2;fl2.position.y=0.2;root.add(fl2);
+    const sp0=labelSprite('الغرفة الجاهزة',Math.max(W,H)*0.04);
+    sp0.position.set(0,ht*0.55,-H/2+ls0*0.5);root.add(sp0);
+    if(D.items[sel]){const p=D.items[sel],b=box(p),m=W/2;
+      const sp=labelSprite(p.n,ls0,p.w+'×'+p.d+'×'+p.h);
+      sp.position.set(Math.max(-m+ls0*2.2,Math.min(m-ls0*2.2,b.x+b.w/2-W/2)),Math.min(ht-ls0*0.7,Math.min(ht,p.h)+ls0*0.85),b.y+b.h/2-H/2);
+      root.add(sp)}
+    return}
+  const fg=new THREE.PlaneGeometry(W,H);
+  const fl=new THREE.Mesh(fg,new THREE.MeshLambertMaterial({color:'#e7dcc6'}));
+  fl.rotation.x=-Math.PI/2;fl.position.y=0.5;root.add(fl);
+  walls.forEach(wg=>wg&&wg.traverse(o=>{if(o.isMesh&&o.material&&o.material.color){
+    const hx=o.material.color.getHex();
+    if(hx===0xe4ddd2)o.material.color.setHex(0xf7f3ec);
+    else if(hx===0xefe9e0)o.material.color.setHex(0xfdfaf4)}}));
+  const pg=new THREE.PlaneGeometry(W,H);
+  const ceil=new THREE.Mesh(pg,new THREE.MeshLambertMaterial({color:'#fbf7ee',side:THREE.FrontSide}));
+  ceil.rotation.x=Math.PI/2;ceil.position.y=ht;root.add(ceil);
+  const el=new THREE.LineSegments(new THREE.EdgesGeometry(pg),new THREE.LineBasicMaterial({color:0x14333d,transparent:true,opacity:.45}));
+  el.rotation.x=Math.PI/2;el.position.y=ht;root.add(el);
+  const pos=[];
+  for(let x=0;x<=W+1;x+=100)pos.push(x-W/2,0.7,-H/2,x-W/2,0.7,H/2);
+  for(let z=0;z<=H+1;z+=100)pos.push(-W/2,0.7,z-H/2,W/2,0.7,z-H/2);
+  const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  root.add(new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0xc9d6da})));
+  const ls=Math.max(W,H)*0.048,rs=Math.max(W,H)*0.04,cap=ht-ls*0.7;
+  const cx=(v,m)=>Math.max(-m+ls*2.2,Math.min(m-ls*2.2,v));
+  if(D.items[sel]){const p=D.items[sel],b=box(p);
+    const sp=Math.min(b.w,b.h)<45?null:labelSprite(p.n,ls,p.w+'×'+p.d+'×'+p.h);
+    if(sp){sp.position.set(cx(b.x+b.w/2-W/2,W/2),Math.min(cap,Math.min(ht,p.h)+ls*0.85),b.y+b.h/2-H/2);root.add(sp)}}
+  if(gltfRoot&&!gltfRoom){const sp=labelSprite(gltfName,ls,Math.round(gltfSize.w)+'×'+Math.round(gltfSize.d)+'×'+Math.round(gltfSize.h));
+    sp.position.set(cx(gltfPos.x-W/2,W/2),Math.min(cap,Math.min(ht,gltfSize.h)+ls*0.85),gltfPos.y-H/2);root.add(sp)}
+}
+const buildOld=build;
+build=function(bad){
+  cachedGroups.forEach(g=>{if(g.parent)g.parent.remove(g)});
+  if(roomBox&&roomBox.parent)roomBox.parent.remove(roomBox);
+  if(roomLabel&&roomLabel.parent)roomLabel.parent.remove(roomLabel);
+  if(gltfRoot&&gltfRoot.parent)gltfRoot.parent.remove(gltfRoot);
+  buildOld(bad);
+  if(!ren)return;
+  if(gltfRoot){applyGltf();root.add(gltfRoot)}
+  if(room){insideAll();if(roomBox)root.add(roomBox);if(roomLabel)root.add(roomLabel);
+    if(gltfRoom)showRoomUnits(false);
+    root.children.forEach(g=>{const i=g.userData?g.userData.i:null;
+      if(i==null)return;
+      const it=D.items[i];if(it&&it.hz)g.position.y=it.hz;
+      g.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive)
+        o.material.emissive.setHex(i==sel?0x174a55:(bad&&bad.has(i)?0x330c12:0x000000))})});
+    roomExtras();draw3()}
+};
+const draw3Old=draw3;
+draw3=function(){
+  if(!ren||!room)return draw3Old();
+  if(!cv.clientWidth)return;
+  const {W,H,ht}=D,w=cv.clientWidth,h=cv.clientHeight;
+  const pr=drag?1:Math.min(devicePixelRatio,2);
+  if(ren.getPixelRatio()!==pr)ren.setPixelRatio(pr);
+  ren.shadowMap.enabled=!drag;
+  ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=45;
+  const r=0.5*Math.sqrt(W*W+ht*ht+H*H),dist=(r/Math.sin(cam.fov*Math.PI/360))*far*(D.items&&D.items.length?1.38:1.5),ty=ht*0.34;
+  cam.position.set(dist*Math.sin(ph)*Math.sin(th),ty+dist*Math.cos(ph),dist*Math.sin(ph)*Math.cos(th));
+  cam.lookAt(0,ty,0);
+  const c=cam.position;[c.z>-H/2,c.x<W/2,c.z<H/2,c.x>-W/2].forEach((v,k)=>walls[k]&&(walls[k].visible=gltfRoom?false:v));
+  if(gltfRoom&&roomWalls.length)hideNearWalls(c.x,c.z);
+  cam.updateProjectionMatrix();ren.render(scene,cam)};
+const setViewOld=setView;
+setView=function(v){
+  room=(v=='room');
+  const rb=$('roomBar');if(rb)rb.style.display=room?'':'none';
+  const ch=$('cHint');if(ch)ch.style.display=room?'':'none';
+  setViewOld(room?'3d':v);
+  if(room){th=D.items.length?bestAzimuth():.62;ph=.86;far=1.0;eye=false;draw3();gltfInfo();drawCards();
+    /* الغرفة الجاهزة تتحمّل لوحدها بس لو الأوضة لسه على المقاسات الافتراضية ومفيش قطع —
+       عشان ما نغيّرش مقاسات كتبها المستخدم ولا نضيف أثاث مش بتاعه */
+    const virgin=!D.items.length&&D.W===400&&D.H===400&&D.ht===280;
+    if(!gltfRoot&&!roomTried&&virgin){roomTried=true;loadDefaultRoom()}}
+};
+
+/* ---- إضاءة بيئية + ألوان وإضاءة زي برامج الـ3D ---- */
+let sun2Ref=null,hemiRef=null,dirRef=null,roomWalls=[];
+if(ren){
+  try{
+    ren.outputEncoding=THREE.sRGBEncoding;
+    ren.toneMapping=THREE.ACESFilmicToneMapping;
+    ren.toneMappingExposure=1.05;
+    ren.setClearColor(0xe6ebec,1);scene.background=new THREE.Color(0xe6ebec);
+    ren.shadowMap.enabled=true;
+    ren.shadowMap.type=THREE.PCFSoftShadowMap;
+  }catch(e){}
+  hemiRef=scene.children.find(o=>o.isHemisphereLight)||null;
+  dirRef=scene.children.find(o=>o.isDirectionalLight)||null;
+  try{
+    const pm=new THREE.PMREMGenerator(ren);
+    scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+    pm.dispose();
+  }catch(e){
+    try{
+      const cc=document.createElement('canvas');cc.width=8;cc.height=64;
+      const g2=cc.getContext('2d'),gr=g2.createLinearGradient(0,0,0,64);
+      gr.addColorStop(0,'#ffffff');gr.addColorStop(.55,'#f2ece2');gr.addColorStop(1,'#c9bda8');
+      g2.fillStyle=gr;g2.fillRect(0,0,8,64);
+      const tx=new THREE.CanvasTexture(cc);tx.mapping=THREE.EquirectangularReflectionMapping;
+      const pm2=new THREE.PMREMGenerator(ren);pm2.compileEquirectangularShader();
+      scene.environment=pm2.fromEquirectangular(tx).texture;tx.dispose();pm2.dispose();
+    }catch(e2){}
+  }
+  try{
+    sun2Ref=new THREE.DirectionalLight(0xfff6e8,0.9);
+    sun2.position.set(700,1100,600);
+    sun2.castShadow=true;
+    sun2.shadow.mapSize.set(1024,1024);
+    const sc2=sun2.shadow.camera;
+    sc2.left=-800;sc2.right=800;sc2.top=800;sc2.bottom=-800;sc2.near=10;sc2.far=4000;
+    sun2.shadow.bias=-0.0006;
+    scene.add(sun2);scene.add(sun2.target);
+  }catch(e){}
+}
+
+/* ---- ظبط إضاءة الغرفة الجاهزة: أقل غسيل، ظل أوضح ---- */
+function tuneLights(){
+  if(hemiRef)hemiRef.intensity=gltfRoom?0.16:0.85;
+  if(dirRef)dirRef.intensity=gltfRoom?0.28:0.4;
+  if(sun2Ref)sun2Ref.intensity=gltfRoom?0.95:0.6;
+  if(ren)ren.toneMappingExposure=gltfRoom?0.74:1.0;
+}
+/* ---- الحيطة اللي بين الكاميرا والأوضة تتشال ---- */
+const ROOM_PREFIX=['Bed','Wardrobe','Dresser','Nightstand','Decor'];
+let roomPieces=[],roomSel=null,roomBox=null,roomLabel=null;
+function groupRoomPieces(rootObj){
+  roomPieces=[];roomSel=null;
+  rootObj.updateMatrixWorld(true);
+  const bags={};
+  rootObj.traverse(o=>{
+    if(!o.isMesh||!o.name)return;
+    const p=ROOM_PREFIX.find(k=>o.name.indexOf(k)===0);
+    if(!p)return;(bags[p]=bags[p]||[]).push(o);
+  });
+  Object.keys(bags).forEach(k=>{
+    const g=new THREE.Group();g.name='Unit_'+k;
+    rootObj.add(g);
+    bags[k].forEach(m=>{g.attach(m)});
+    const b=new THREE.Box3().setFromObject(g),sz=new THREE.Vector3();b.getSize(sz);
+    g.userData.unitName=k;g.userData.sizeCm={w:sz.x,d:sz.z,h:sz.y};
+    roomPieces.push(g);
+  });
+}
+function showRoomUnits(on){
+  roomPieces.forEach(g=>{g.visible=on});
+  if(!on&&roomSel){selectRoomPiece(null)}
+}
+function selectRoomPiece(g){
+  roomSel=g;
+  if(roomBox){root.remove(roomBox);roomBox.geometry.dispose();roomBox.material.dispose();roomBox=null}
+  if(!g){if(roomLabel){root.remove(roomLabel);roomLabel=null}return}
+  roomBox=new THREE.BoxHelper(g,0x14333d);roomBox.material.depthTest=false;root.add(roomBox);
+  const sz=g.userData.sizeCm,names={Bed:'سرير',Wardrobe:'دولاب',Dresser:'تسريحة',Nightstand:'كومودينو',Decor:'ديكور'};
+  if(roomLabel){root.remove(roomLabel)}
+  roomLabel=labelSprite((names[g.userData.unitName]||g.userData.unitName),Math.max(D.W,D.H)*0.05,
+    Math.round(sz.w)+'×'+Math.round(sz.d)+'×'+Math.round(sz.h));
+  const b=new THREE.Box3().setFromObject(g),c=new THREE.Vector3();b.getCenter(c);
+  roomLabel.position.set(c.x,Math.min(D.ht,b.max.y)+Math.max(D.W,D.H)*0.045,c.z);
+  root.add(roomLabel);
+  note='القطعة اتحددت: '+(names[g.userData.unitName]||g.userData.unitName)+' — اسحبها في أي مكان';
+  plan();
+}
+function pickRoomWalls(rootObj){
+  roomWalls=[];
+  rootObj.updateMatrixWorld(true);
+  rootObj.traverse(o=>{
+    if(!o.isMesh||!/Wall/i.test(o.name||''))return;
+    const b=new THREE.Box3().setFromObject(o),c=new THREE.Vector3();b.getCenter(c);
+    const ax=Math.abs(c.x),az=Math.abs(c.z);
+    if(ax<0.05&&az<0.05)return;
+    const side=ax>=az?(c.x<0?'left':'right'):(c.z<0?'back':'front');
+    roomWalls.push({o,side});
+  });
+}
+function hideNearWalls(cx,cz){
+  roomWalls.forEach(w=>{
+    w.o.visible=!((w.side=='left'&&cx<0)||(w.side=='right'&&cx>0)||(w.side=='back'&&cz<0)||(w.side=='front'&&cz>0));
+  });
+}
+/* ---- تنضيف خامات أي ملف GLB: ظل، ومن غير شفافية كاذبة ---- */
+function fixGltfMaterials(rootObj){
+  rootObj.traverse(o=>{
+    if(o.isMesh){
+      o.castShadow=true;o.receiveShadow=true;
+      const ms=Array.isArray(o.material)?o.material:[o.material];
+      ms.forEach(m=>{
+        if(!m)return;
+        if(m.transparent&&(m.opacity==null||m.opacity<0.98)){m.transparent=false;m.opacity=1;m.depthWrite=true}
+        if(m.envMapIntensity!=null)m.envMapIntensity=0.45;
+        if(m.color){
+          const c=m.color,lu=.299*c.r+.587*c.g+.114*c.b;
+          if(c.b>=c.r&&c.g>=c.r*0.98&&lu<0.85&&(c.b-c.r)>0.02){m.color.setHex(0xe9e3d8);m.metalness=0.05;m.roughness=0.6}
+          else if(lu<0.22){m.color.setHex(0x8d6a49)}
+        }
+        m.needsUpdate=true;
+      });
+    }
+  });
+}
+
+/* ---- صورة الطباعة تتولد وقت الطباعة بس، مش مع كل تحديث للمشهد ---- */
+shot=function(){if(!ren)return;draw3()};
+addEventListener('beforeprint',()=>{if(ren&&cv.clientWidth){draw3();try{$('shot').src=cv.toDataURL()}catch(e){}}});
+
+/* ---- سحب القطع في ٣د من غير ما يبني المشهد كله من الأول ---- */
+const moveToOld=moveTo;
+moveTo=function(q){
+  if(document.body.classList.contains('d2'))return moveToOld(q);
+  const p=D.items[sel];if(!p||!drag)return;
+  const b=box(p),snap=(v,m)=>{v=Math.round(v/5)*5;return v<10?3:v>m-10?m-3:v};
+  p.x=snap(q.x-drag.dx,D.W-b.w);p.y=snap(q.y-drag.dy,D.H-b.h);clamp(p);
+  const g=root.children.find(o=>o.userData&&o.userData.i===sel);
+  if(g){const nb=box(p);g.position.set(nb.x+nb.w/2-D.W/2,0,nb.y+nb.h/2-D.H/2)}
+  draw3();
+};
+
+/* ---- سحب المجسم جوه الأوضة ---- */
+if(ren){
+  const mr=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+  const ndc=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2}};
+  const floorPt=e=>{mr.setFromCamera(ndc(e),cam);const v=new THREE.Vector3();
+    return mr.ray.intersectPlane(plane,v)?{x:v.x+D.W/2,y:v.z+D.H/2}:null};
+  const dOld=cv.onpointerdown,mOld=cv.onpointermove,uOld=cv.onpointerup,cOld=cv.onpointercancel;
+  cv.onpointerdown=e=>{
+    if(room&&gltfRoot){
+      mr.setFromCamera(ndc(e),cam);
+      const hit=mr.intersectObject(gltfRoot,true)[0];
+      if(hit){
+        cv.setPointerCapture(e.pointerId);
+        let o=hit.object,unit=null;
+        while(o&&o!==gltfRoot){if(o.userData&&o.userData.unitName){unit=o;break}o=o.parent}
+        const q=floorPt(e);
+        if(unit){
+          selectRoomPiece(unit);
+          if(q){const b=new THREE.Box3().setFromObject(unit),c=new THREE.Vector3();b.getCenter(c);
+            drag={unit:1,grp:unit,dx:q.x-c.x,dy:q.y-c.z}}
+          return;
+        }
+        if(q){drag={gltf:1,dx:q.x-gltfPos.x,dy:q.y-gltfPos.y};note='اسحب المجسم في أي مكان جوه الأوضة';plan()}
+        return;
+      }
+      if(roomSel){selectRoomPiece(null);draw3()}
+    }
+    dOld(e)};
+  cv.onpointermove=e=>{
+    if(drag&&drag.unit){
+      const q=floorPt(e);if(!q)return;
+      const g=drag.grp;
+      const nx=q.x-drag.dx,nz=q.y-drag.dy;
+      const b=new THREE.Box3().setFromObject(g),c=new THREE.Vector3();b.getCenter(c);
+      const ddx=(nx-c.x)/100,ddz=(nz-c.z)/100;
+      g.position.x+=ddx;g.position.z+=ddz;
+      const b2=new THREE.Box3().setFromObject(g);
+      const W2=D.W/2,H2=D.H/2;
+      let fixX=0,fixZ=0;
+      if(b2.min.x<-W2)fixX=(-W2-b2.min.x)/100;
+      if(b2.max.x>W2)fixX=(W2-b2.max.x)/100;
+      if(b2.min.z<-H2)fixZ=(-H2-b2.min.z)/100;
+      if(b2.max.z>H2)fixZ=(H2-b2.max.z)/100;
+      if(fixX)g.position.x+=fixX;
+      if(fixZ)g.position.z+=fixZ;
+      if(roomBox)roomBox.setFromObject(g);
+      if(roomLabel){const bb=new THREE.Box3().setFromObject(g);
+        roomLabel.position.set((bb.min.x+bb.max.x)/2,Math.min(D.ht,bb.max.y)+Math.max(D.W,D.H)*0.045,(bb.min.z+bb.max.z)/2)}
+      draw3();return}
+    if(drag&&drag.gltf){const q=floorPt(e);
+      if(q){gltfPos.x=Math.max(0,Math.min(D.W,q.x-drag.dx));gltfPos.y=Math.max(0,Math.min(D.H,q.y-drag.dy));applyGltf();draw3()}
+      return}
+    mOld(e)};
+  cv.onpointerup=e=>{if(drag&&(drag.gltf||drag.unit)){drag=null;uOld(e);done();return}uOld(e)};
+  cv.onpointercancel=e=>{if(drag&&(drag.gltf||drag.unit)){drag=null;cOld(e);done();return}cOld(e)};
+}
+
+/* ---- أزرار الغرفة ٣د ---- */
+$('glbf').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)loadGLB(f);e.target.value=''};
+$('gFit').onclick=e=>{e.stopPropagation();if(!gltfRoot){note='حمّل مجسم الأول';return plan()}
+  const t=Math.min(D.W,D.H)*0.55;gltfK=t/Math.max(gltfBase.w,gltfBase.d);
+  gltfPos={x:D.W/2,y:D.H/2};applyGltf();$('gW').value=Math.round(gltfSize.w);
+  note='المجسم اتظبط على '+Math.round(Math.max(gltfSize.w,gltfSize.d))+' سم';gltfInfo();done()};
+$('gRot').onclick=e=>{e.stopPropagation();if(!gltfRoot){note='حمّل مجسم الأول';return plan()}
+  gltfRot=(gltfRot+90)%360;$('gR').value=gltfRot;applyGltf();done()};
+$('gDel').onclick=e=>{e.stopPropagation();gltfRoot=null;gltfInner=null;gltfSize={w:0,d:0,h:0};gltfRoom=false;roomWalls=[];tuneLights();
+  note='المجسم اتشال';gltfInfo();done()};
+$('gRoom').onclick=e=>{e.stopPropagation();loadDefaultRoom()};
+$('gFitAll').onclick=e=>{e.stopPropagation();th=D.items.length?bestAzimuth():.62;ph=.86;far=1.0;eye=false;
+  if(!room)setView('room');else{draw3();}
+  note='الكاميرا رجعت تشوف الأوضة كلها';plan()};
+$('gW').onchange=e=>{if(!gltfRoot)return;const v=+e.target.value;if(!(v>0))return;
+  gltfK=v/Math.max(1,gltfBase.w);applyGltf();gltfInfo();done()};
+$('gR').onchange=e=>{if(!gltfRoot)return;gltfRot=+e.target.value||0;applyGltf();done()};
+gltfInfo();
+
+/* ---- اقتراحات التوزيع: ٣ اختيارات بوصف، وكل واحد بيترسم في الغرفة ---- */
+const WALLN=['الحيطة اللي فوق','الحيطة اليمين','الحيطة اللي تحت','الحيطة اليسار'];
+function posDesc(p){
+  const b=box(p),g=[b.y,D.W-b.x-b.w,D.H-b.y-b.h,b.x];
+  return Math.min.apply(null,g)<=12?WALLN[p.r]:'في النص';
+}
+function descOf(items){
+  const pick=k=>items.find(p=>p.k==k);
+  const out=[],w=pick('ward'),b=pick('bed'),d=pick('dres'),n=pick('night');
+  if(w)out.push('الدولاب على '+posDesc(w));
+  if(b)out.push('السرير '+posDesc(b));
+  if(d)out.push('التسريحة على '+posDesc(d));
+  if(n)out.push('كومودينو جانب السرير');
+  return out.join('، ');
+}
+let cards=[];
+function cardThumb(items,w,h){
+  return new Promise(res=>{
+    const oldHTML=s.innerHTML, oldItems=D.items;
+    const restore=()=>{s.innerHTML=oldHTML;D.items=oldItems};
+    try{
+      D.items=items; s.innerHTML=planSVG(items,-1);
+      planCanvas(w,h).then(cv2=>{const url=cv2?cv2.toDataURL('image/webp',.82):'';restore();res(url)})
+        .catch(()=>{restore();res('')});
+    }catch(e){restore();res('')}
+  });
+}
+function factsOf(c){
+  const items=c.items,dOp=D.ops.find(o=>o.t=='door'),wOp=D.ops.find(o=>o.t=='window');
+  const wallOf=p=>{const b=box(p);const g=[b.y,D.W-b.x-b.w,D.H-b.y-b.h,b.x];return g.indexOf(Math.min.apply(null,g))};
+  const f={},w=items.find(p=>p.k=='ward'),bed=items.find(p=>p.k=='bed'),d=items.find(p=>p.k=='dres');
+  if(w){f.wardWall=wallOf(w);if(dOp)f.wardDoor=(f.wardWall===dOp.wall||(f.wardWall+2)%4===dOp.wall)}
+  if(bed){const b=box(bed),g=[b.y,D.W-b.x-b.w,D.H-b.y-b.h,b.x],m=Math.min.apply(null,g),i=g.indexOf(m);
+    const rest=g.filter((_,k)=>k!==i).sort((x,y)=>x-y);
+    f.bedWall=i;f.bedCentered=(m<=14&&Math.abs(rest[1]-rest[2])<70);f.bedCorner=(m<=14&&!f.bedCentered)}
+  if(wOp)f.winClear=!items.some(p=>box(p).y<60&&wallOf(p)===wOp.wall);
+  if(d&&dOp)f.dresDoor=(wallOf(d)===dOp.wall);
+  return f;
+}
+function reasonFor(c,peers,used){
+  const f=factsOf(c),all=[c].concat(peers||[]);
+  const maxA=Math.max.apply(null,all.map(x=>x.a)),maxF=Math.max.apply(null,all.map(x=>+x.free));
+  const P=[];
+  if(f.wardDoor)P.push('الدولاب جنب الباب عشان توفّر الحيطة الطويلة للسرير');
+  if(f.bedCentered)P.push('السرير في نص الحيطة عشان تدخل من الناحيتين');
+  if(f.bedCorner)P.push('السرير في الركن عشان تفتح مساحة حركة في النص');
+  if(f.winClear)P.push('الشباك فاضي من غير أي قطعة قدامه');
+  if(f.dresDoor)P.push('التسريحة جنب الباب عشان تبقى أول حاجة تقابلك');
+  if(f.wardWall!=null)P.push('الدولاب على '+WALLN[f.wardWall]);
+  if(f.bedWall!=null)P.push('السرير على '+WALLN[f.bedWall]);
+  if(c.a>=maxA)P.push('أوسع ممر للحركة ('+c.a+' سم)');
+  if(+c.free>=maxF)P.push('أكبر مساحة فاضية ('+c.free+' م²)');
+  const tail='أوسع ممر '+c.a+' سم والمكان الفاضي '+c.free+' م²';
+  const pick=P.find(t=>!used||!used.has(t));
+  if(!pick)return null;
+  return {pick:pick,reason:pick+'، '+tail};
+}
+let searching=false;
+function drawCards(){
+  const el=$('cards');if(!el)return;
+  if(searching){
+    el.style.display='';
+    el.innerHTML='<h2 style="margin-top:0">اقتراحات التوزيع</h2><div style="background:#fff;border:1px solid #d7dee0;border-radius:14px;padding:16px;font-size:17px">بدوّر على ٣ توزيعات مختلفة… استنى ثانية</div>';
+    return;
+  }
+  if(!cards.length){el.style.display='none';el.innerHTML='';return}
+  el.style.display='';
+  el.innerHTML='<h2 style="margin-top:0">اقتراحات التوزيع</h2>'+cards.map((c,i)=>
+    `<div data-sug="${i}" style="background:#fff;border:1px solid #d7dee0;border-radius:14px;padding:10px;margin:0 0 12px">
+       <img alt="" style="width:100%;height:118px;object-fit:contain;border-radius:10px;background:#f4f6f6;display:block">
+       <div style="font-weight:700;font-size:18px;margin:8px 0 2px">توزيع ${i+1}</div>
+       <div style="font-size:15px;line-height:1.55">${esc(c.reason||c.desc)}</div>
+       ${/chair|bench/.test((c.items||[]).map(p=>p.k).join(','))?'<div style="font-size:13px;color:#5a6b70;margin-top:2px">الكرسي والبانكيت مدخلين تحت القطع — ده مقصود</div>':''}
+       <button data-apply="${i}" style="margin-top:10px;width:100%;padding:13px;font-size:17px;font-weight:700">طبّق التوزيع</button>
+     </div>`).join('')+
+    '<small>دوس «طبّق التوزيع» وبعدها اسحب أي قطعة بإيدك في المسقط أو في المجسم.</small>';
+  el.querySelectorAll('[data-apply]').forEach(b=>{
+    b.onclick=e=>{e.stopPropagation();applyCard(+b.dataset.apply)};
+  });
+  cards.forEach((c,i)=>cardThumb(c.items,340,150).then(url=>{
+    const im=el.querySelector('[data-sug="'+i+'"] img');
+    if(im&&url)im.src=url;
+  }));
+}
+function insideAll(){
+  let moved=0;
+  D.items.forEach(p=>{
+    const b=box(p);
+    const nx=Math.max(0,Math.min(D.W-b.w,p.x)),ny=Math.max(0,Math.min(D.H-b.h,p.y));
+    if(nx!==p.x||ny!==p.y){p.x=nx;p.y=ny;moved++}
+  });
+  return moved;
+}
+function azScore(a){
+  const dx=Math.sin(a),dz=Math.cos(a);
+  let s=0;
+  D.items.forEach(p=>{const b=box(p);
+    const d=(b.x+b.w/2-D.W/2)*dx+(b.y+b.h/2-D.H/2)*dz;   /* >0 = ناحية الكاميرا */
+    if(d>0){
+      s+=1;
+      if(p.h>150)s+=3;                                   /* القطع الطويلة تتقدّم على الحيطة البعيدة */
+      if(b.x<12||b.y<12||b.x+b.w>D.W-12||b.y+b.h>D.H-12)s+=2;  /* واللي على الحيطة كمان */
+    }});
+  return s;
+}
+function bestAzimuth(){
+  let best=.62,bestS=1e18;
+  for(let k=0;k<4;k++){
+    const a=.62+k*Math.PI/2,s=azScore(a);
+    if(s<bestS-1e-9){bestS=s;best=a}
+  }
+  return best;
+}
+function bestCard(){
+  if(!cards.length)return -1;
+  const keep=D.items;
+  let bi=0,bs=1e18;
+  cards.forEach((c,i)=>{
+    D.items=c.items.map(p=>({...p}));
+    const s=azScore(bestAzimuth());
+    if(s<bs-1e-9){bs=s;bi=i}
+  });
+  D.items=keep;
+  return bi;
+}
+function applyCard(i){
+  const c=cards[i];if(!c)return;
+  const beforeItems=D.items.map(p=>({...p}));
+  D.items=c.items.map(p=>({...p}));insideAll();
+  /* اللوحات المعلّقة تفضل دايمًا على الحيطة البعيدة (اللي فوق) فوق السرير */
+  D.items.forEach(p=>{if(p.hz){p.y=0;p.r=0;p.x=Math.max(0,Math.round((D.W-p.w)/2))}});
+  /* ضهر السرير يلزق في الحيطة اللي هو عليها، وإلا التوزيع بيطلع بخطأ */
+  D.items.forEach(p=>{
+    if(p.k!=='bed')return;
+    const b=box(p),g=[b.y,D.W-b.x-b.w,D.H-b.y-b.h,b.x],m=g[p.r];
+    if(m>6){
+      const keep={x:p.x,y:p.y};
+      if(p.r===0)p.y=0;else if(p.r===1)p.x=D.W-b.w;else if(p.r===2)p.y=D.H-b.h;else p.x=0;
+      clamp(p);
+      const idx=D.items.indexOf(p),bad=new Set(['راكب على']);
+      const errsNow=rules(D.items).filter(e=>e.i===idx&&e.m.indexOf('راكب')>=0).length;
+      if(errsNow){Object.assign(p,keep)}
+    }
+  });
+  const badNow=rules(D.items);
+  if(badNow.length){
+    D.items=beforeItems.map(p=>({...p}));
+    sel=-1;note='مش هطبّق التوزيع ده — فيه تعارض: '+badNow[0].m;plan();return;
+  }
+  sel=-1;
+  th=bestAzimuth();
+  note='التوزيع '+(i+1)+' اتنفّذ: '+c.desc;
+  ideas=[];done();save();
+  if(!room)setView('room');else draw3();
+  plan();
+  save();setTimeout(()=>{try{save()}catch(e){}},400);
+}
+function suggestCards(){
+  if(!D.items.length){
+    cards=[];searching=false;drawCards();
+    note='ضيف قطع الأول (من «+ ضيف قطعة») عشان أقدر أقترح توزيع — مفيش قطع أفرشها.';
+    toast('ضيف قطع الأول عشان أقترح توزيع');
+    return plan();
+  }
+  const target=D;cards=[];searching=true;
+  note='بدوّر على ٣ توزيعات…';plan();drawCards();
+  setTimeout(()=>{
+    if(D!=target)return;
+    const steps=ladder(),seen=new Set(),out=[],usedR=new Set();
+    for(const [label,list] of steps){
+      if(out.length>=3)break;
+      const r=solve(list,out.length?900:1800);
+      if(!r)continue;
+      const sg=sig(r);if(seen.has(sg))continue;seen.add(sg);
+      const cand={label,list,items:r,a:aisle(r),desc:descOf(r),
+        free:((target.W*target.H-r.reduce((m,p)=>m+p.w*p.d,0))/1e4).toFixed(1)};
+      if(cand.a<90)continue;              /* قاعدة الممر ٩٠ سم للاقتراحات */
+      const rr=reasonFor(cand,out,usedR);
+      if(!rr)continue;                    /* مفيش سبب مختلف = مش اقتراح جديد، جرّب توزيع تاني */
+      usedR.add(rr.pick);cand.reason=rr.reason;
+      out.push(cand);
+    }
+    /* لو مفيش ٣ توزيعات بممر ٩٠ سم، وسّع الشرط بالتدريج بدل ما نرجع بصفر اقتراحات */
+    if(out.length<3){
+      for(const [label,list] of steps){
+        if(out.length>=3)break;
+        const r=solve(list,900);
+        if(!r)continue;
+        const sg=sig(r);if(seen.has(sg))continue;seen.add(sg);
+        const cand={label,list,items:r,a:aisle(r),desc:descOf(r),
+          free:((target.W*target.H-r.reduce((m,p)=>m+p.w*p.d,0))/1e4).toFixed(1)};
+        if(cand.a<60)continue;
+        const rr=reasonFor(cand,out,usedR);
+        if(!rr)continue;
+        usedR.add(rr.pick);
+        cand.reason=rr.reason+(cand.a<90?' (أوسع ممر '+cand.a+' سم — أقل من ٩٠، محتاج تعديل بإيدك)':'');
+        out.push(cand);
+      }
+    }
+    searching=false;
+    if(D!=target)return;
+    cards=out;
+    note=out.length>=3?'دي ٣ توزيعات مختلفة، كل واحد عدّى فحوصات الممر ٩٠ سم والباب والشباك'
+      :out.length?'دي '+out.length+' توزيعات مختلفة عدّت الفحوصات — مفيش توزيع تالت مختلف فعلًا بالمقاسات دي'
+      :'الأوضة صغيرة على القطع دي — مفيش توزيع يعدّي الفحوصات بالمقاسات دي من غير ما نصغّر أو نشيل قطعة. وسّع الأوضة أو صغّر القطع، وشوف الفحوصات الحمرا تحت.';
+    if(out.length&&room)setView('room');
+    plan();drawCards();
+  },30);
+}
+
+/* ---- لوحة مقاسات الدولاب (بارامتري) + المقاس الفعلي ---- */
+const doorsOf=w=>w>=150?3:w>=90?2:1;
+const RANGE={ward:[[35,300,5],[26,90,1],[85,280,5],'الدولاب'],
+  bed:[[80,220,5],[150,220,5],[30,90,5],'السرير'],
+  dres:[[50,200,5],[30,70,1],[55,120,5],'التسريحة'],
+  night:[[25,90,5],[25,60,1],[30,90,5],'الكومودينو'],
+  desk:[[80,200,5],[40,90,5],[60,90,5],'المكتب'],
+  sofa:[[100,300,5],[70,120,5],[60,100,5],'الكنبة'],
+  table:[[60,240,5],[60,120,5],[50,90,5],'الترابيزة'],
+  chair:[[35,70,1],[35,70,1],[60,120,5],'الكرسي'],
+  other:[[20,600,5],[20,600,5],[20,400,5],'القطعة']};
+function wardUI(){
+  const box=$('wardBox'),p=D.items[sel];
+  if(!box)return;
+  const rg=p&&RANGE[p.k];
+  if(!rg){box.style.display='none';return}
+  box.style.display='';
+  box.querySelector('h2').textContent=rg[3]+' — المقاسات';
+  const sw=$('shapeSw');if(sw)sw.checked=!!keepShape;
+  const set=(id,v,lim)=>{const el=$(id);el.min=lim[0];el.max=lim[1];el.step=lim[2];if(+el.value!==v)el.value=v};
+  set('wW',p.w,rg[0]);set('wD',p.d,rg[1]);set('wH',p.h,rg[2]);
+  $('wWv').textContent=p.w;$('wDv').textContent=p.d;$('wHv').textContent=p.h;
+  const m=p.__m,f=v=>Math.round(v*10)/10;
+  if(m){
+    const ok=Math.abs(m.widthCm-p.w)<0.7&&Math.abs(m.depthCm-p.d)<0.7&&Math.abs(m.heightCm-p.h)<0.7;
+    $('wardMeas').innerHTML=(ok?'<span style="color:#1d7a5f">✓ المقاس الفعلي مطابق: ':'<span style="color:#c2344d">المقاس الفعلي: ')
+      +f(m.widthCm)+' × '+f(m.depthCm)+' × '+f(m.heightCm)+' سم</span>'+(p.k=='ward'?' — الضلف: '+doorsOf(p.w):'')
+      +((p.__dist&&p.__dist>0.25)?'<br><span style="color:#c2344d">⚠ التشويه '+Math.round(p.__dist*100)+'% — المقاس ده محتاج قطعة مخصوصة</span>':'');
+  }else $('wardMeas').textContent='—';
+}
+$('shapeSw').onchange=e=>{keepShape=e.target.checked;save();done()};
+[['wW','w','wWv'],['wD','d','wDv'],['wH','h','wHv']].forEach(([id,key,lbl])=>{
+  $(id).oninput=e=>{const p=D.items[sel];if(!p||!RANGE[p.k])return;
+    p[key]=+e.target.value;clamp(p);$(lbl).textContent=p[key];
+    save();plan();wardUI()};
+  $(id).onchange=()=>done()});
+const renderOld=render;
+render=function(){renderOld();wardUI();gltfInfo()};
+
+/* ===== تحميل أوضة كاملة من ملف: GLB / GLTF / ZIP ===== */
+const KINDS={Bed:['bed','سرير'],Wardrobe:['ward','دولاب'],Dresser:['dres','تسريحة'],Nightstand:['night','كومودينو'],Decor:['other','ديكور'],Room:['room','']};
+let importSeq=0;
+function splitScene(sc){
+  sc.updateMatrixWorld(true);
+  const bags={},singles=[];
+  sc.traverse(o=>{
+    if(!o.isMesh)return;
+    const n=o.name||'';
+    const pre=Object.keys(KINDS).find(k=>n.indexOf(k)===0);
+    if(pre==='Bed'&&/Headboard|Sconce/.test(n)){singles.push(o);return}
+    if(pre)(bags[pre]=bags[pre]||[]).push(o);else singles.push(o);
+  });
+  return {bags,singles};
+}
+function frontAngle(g){
+  const front=/Door|DrawerFront|Drawer|Handle|Knob|Mirror/i;
+  let fx=0,fz=0,n=0;
+  const bb0=new THREE.Box3().setFromObject(g),c0=new THREE.Vector3();bb0.getCenter(c0);
+  g.traverse(o=>{
+    if(!o.isMesh||!front.test(o.name||''))return;
+    const b=new THREE.Box3().setFromObject(o),c=new THREE.Vector3();b.getCenter(c);
+    fx+=c.x;fz+=c.z;n++;
+  });
+  if(!n)return 0;
+  const dx=fx/n-c0.x,dz=fz/n-c0.z;
+  if(Math.abs(dx)<1e-4&&Math.abs(dz)<1e-4)return 0;
+  const ang=Math.atan2(dx,dz);                 // how far the front is from +Z
+  return -Math.round(ang/(Math.PI/2))*(Math.PI/2);
+}
+/* كل التحويلات بتتحرق في الـ geometry نفسها: مفيش إزاحة على الجروب،
+   عشان لما القطعة تتكلون وتتكبّر تفضل متوسّطة على نقطة الصفر */
+function normalizePiece(meshes,kind){
+  const g=new THREE.Group();
+  /* كل ميش بيتحط في محور (pivot) في نصّه: التحويل بيتحرق في الـgeometry،
+     والمحور بيفضل في مكانه — عشان أي تكبير/تصغير يفضل متوسّط ومفيش إزاحة */
+  meshes.forEach(m=>{
+    m.updateMatrixWorld(true);
+    const geo=m.geometry.clone();
+    geo.applyMatrix4(m.matrixWorld);
+    geo.computeBoundingBox();
+    const c=new THREE.Vector3();geo.boundingBox.getCenter(c);
+    geo.translate(-c.x,-c.y,-c.z);
+    const nm=new THREE.Mesh(geo,m.material);
+    nm.name=m.name||'';nm.castShadow=m.castShadow;nm.receiveShadow=m.receiveShadow;
+    const pv=new THREE.Group();pv.name=m.name||'';pv.position.copy(c);pv.add(nm);
+    g.add(pv);
+  });
+  g.updateMatrixWorld(true);
+  const rot=kind!='room'?frontAngle(g):0;
+  if(rot){
+    const Y=new THREE.Vector3(0,1,0);
+    g.children.forEach(pv=>{pv.position.applyAxisAngle(Y,rot);pv.rotation.y=rot});
+    g.updateMatrixWorld(true);
+  }
+  let bb=new THREE.Box3().setFromObject(g),sz=new THREE.Vector3();bb.getSize(sz);
+  const c=new THREE.Vector3();bb.getCenter(c);
+  g.children.forEach(pv=>pv.position.sub(new THREE.Vector3(c.x,bb.min.y,c.z)));
+  g.updateMatrixWorld(true);
+  bb=new THREE.Box3().setFromObject(g);bb.getSize(sz);
+  return {g,w:sz.x*100,d:sz.z*100,h:sz.y*100};
+}
+async function importRoomBuffer(buf,fname,shellOnly){
+  const gltf=await new Promise((res,rej)=>new THREE.GLTFLoader().parse(buf,'',res,rej));
+  const sc=gltf.scene;
+  fixGltfMaterials(sc);
+  const {bags,singles}=splitScene(sc);
+  let added=0;
+  if(bags.Room&&bags.Room.length){
+    const room=normalizePiece(bags.Room,'room');
+    const b=new THREE.Box3().setFromObject(room.g),v=new THREE.Vector3();b.getSize(v);
+    D.W=Math.round(v.x*100);D.H=Math.round(v.z*100);D.ht=Math.round(v.y*100);
+    gltfRoom=false;roomWalls=[];roomPieces=[];
+    gltfRoot=null;gltfInner=null;gltfSize={w:D.W,d:D.H,h:D.ht};
+    gltfName=fname.replace(/\.(glb|gltf|zip)$/i,'');
+    tuneLights();fit();
+    if(shellOnly){note='مقاسات الغرفة اتاخدت من الملف: '+D.W+'×'+D.H+' سم';setView('room');done();return}
+  }
+  const put=(meshes,kind,label)=>{
+    const {g,w,d,h}=normalizePiece(meshes,kind);
+    if(Math.max(w,d,h)<5)return;
+    const id='imp_'+(++importSeq);
+    PROTO[id]={scene:g,w:Math.max(1,w),d:Math.max(1,d),h:Math.max(1,h)};
+    const wallHang=(kind=='other'&&Math.min(w,d)<=18);
+    const p={k:kind,n:label,w:Math.round(w),d:Math.round(d),h:Math.round(h),r:0,x:0,y:0,src:id};
+    if(wallHang){p.hz=150;p.r=0;p.x=Math.max(0,Math.round((D.W-w)/2));p.y=0;
+      g.traverse(o=>{if(o.isMesh)o.rotation.set(0,0,0)});}
+    const spot=(!wallHang&&freeSpot)?freeSpot(p):null;
+    D.items.push(spot?{...p,...spot}:p);
+    added++;
+  };
+  const counts={};
+  Object.keys(bags).forEach(pre=>{
+    if(pre==='Room')return;
+    const [kind,label]=KINDS[pre];
+    const list=bags[pre];
+    // nightstands come in pairs: split by side of the room centre
+    if(pre==='Nightstand'){
+      const left=[],right=[];
+      list.forEach(m=>{const b=new THREE.Box3().setFromObject(m),c=new THREE.Vector3();b.getCenter(c);(c.x<0?left:right).push(m)});
+      if(left.length)put(left,kind,label+' ١');
+      if(right.length)put(right,kind,label+' ٢');
+      return;
+    }
+    put(list,kind,label);
+  });
+  if(singles.length&&!added)put(singles,'other',fname.replace(/\.(glb|gltf|zip)$/i,'')||'قطعة');
+  sel=D.items.length-1;
+  note=added?('اتحمّل '+added+' قطعة — بظبّط التوزيع…'):'مفيش قطع اتقرأت من الملف';
+  setView('room');done();
+  if(added)setTimeout(()=>{try{suggestCards();setTimeout(()=>{if(cards.length)applyCard(bestCard())},2400)}catch(e){}},60);
+}
+async function unzip(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder();
+  let eocd=-1;
+  for(let i=buf.byteLength-22;i>=0&&i>buf.byteLength-66000;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+  if(eocd<0)throw new Error('zip');
+  const n=dv.getUint16(eocd+10,true),off=dv.getUint32(eocd+16,true);
+  const out=[];let p=off;
+  for(let i=0;i<n;i++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),usize=dv.getUint32(p+24,true);
+    const nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);
+    const lho=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nl));
+    p+=46+nl+el+cl;
+    if(!/\.(glb|gltf)$/i.test(name))continue;
+    const lnl=dv.getUint16(lho+26,true),lel=dv.getUint16(lho+28,true);
+    const start=lho+30+lnl+lel;
+    const data=u8.subarray(start,start+csize);
+    if(method===0)out.push({name,buf:data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength)});
+    else if(method===8){
+      const ds=new DecompressionStream('deflate-raw');
+      const ab=await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer();
+      out.push({name,buf:ab});
+    }
+  }
+  return out;
+}
+$('roomImport').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';
+  if(!f)return;
+  note='بحمّل '+f.name+'…';plan();
+  try{
+    const buf=await f.arrayBuffer();
+    if(/\.zip$/i.test(f.name)){
+      const files=await unzip(buf);
+      if(!files.length){note='الـzip مفيش جواه ملف GLB أو GLTF';return plan()}
+      for(const it of files){
+        const isJson=/\.gltf$/i.test(it.name);
+        await importRoomBuffer(isJson?new TextDecoder().decode(it.buf):it.buf,it.name);
+      }
+      note='اتحمّل من الـzip: '+files.length+' ملف';
+    }else{
+      const isJson=/\.gltf$/i.test(f.name);
+      await importRoomBuffer(isJson?new TextDecoder().decode(buf):buf,f.name);
+    }
+    try{await idbPut(f.name,new Uint8Array(buf))}catch(err){}
+    done();
+  }catch(err){note='مش قادر أقرا الملف: '+((err&&err.message)||err);plan()}
+};
+
+/* ===== صورة → مجسم: خدمة مجانية عامة على Hugging Face (من غير حساب ولا مفتاح) ===== */
+const I23={space:'https://tencent-hunyuan3d-2-1.hf.space',page:'https://huggingface.co/spaces/tencent/Hunyuan3D-2.1',fn:'shape_generation',idx:2};
+function b64Of(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const u=String(r.result);res(u.slice(u.indexOf(',')+1))};r.onerror=()=>rej(new Error('read'));r.readAsDataURL(file)})}
+function i23say(msg,bad){
+  const el=$('img3dNote');if(!el)return;
+  el.style.display='';el.style.color=bad?'#c2344d':'#14333d';el.innerHTML=msg;
+}
+async function queueWait(sh,eid,ms){
+  return new Promise((res,rej)=>{
+    let es,done=false;
+    const fin=(fn,v)=>{if(done)return;done=true;clearTimeout(t);try{es&&es.close()}catch(e){};fn(v)};
+    const t=setTimeout(()=>fin(rej,new Error('timeout')),ms);
+    try{es=new EventSource(I23.space+'/queue/data?session_hash='+encodeURIComponent(sh))}
+    catch(e){return fin(rej,new Error('sse'))}
+    es.onmessage=e=>{
+      let d;try{d=JSON.parse(e.data)}catch(_){return}
+      if(d.msg==='process_completed'){
+        if(d.success===false)return fin(rej,new Error((d.output&&d.output.error)||'service'));
+        fin(res,(d.output&&d.output.data)||[]);
+      }else if(d.msg==='close_stream'){fin(rej,new Error('closed'))}
+    };
+    es.onerror=()=>fin(rej,new Error('sse'));
+  });
+}
+async function imageTo3D(file){
+  const el=$('img3dNote');if(el){el.style.display='';el.style.color='#14333d';el.textContent='بعت الصورة للخدمة المجانية… الخدمة بتعمل المجسم في ٣٠–٩٠ ثانية، سيب الصفحة مفتوحة.'}
+  try{
+    if(!/^image\//.test(file.type||''))throw new Error('notimage');
+    if(file.size>8*1024*1024)throw new Error('big');
+    const fd=new FormData();fd.append('files',file);
+    const up=await fetch(I23.space+'/upload',{method:'POST',body:fd});
+    if(!up.ok)throw new Error('upload'+up.status);
+    const paths=await up.json();
+    const path=(paths&&paths[0])||'';
+    if(!path)throw new Error('upload');
+    const img={path:path,meta:{_type:'gradio.FileData'}};
+    const sh='m'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+    const body={data:[null,img,null,null,null,null,30,5.0,1234,256,true,8000,true],event_data:null,fn_index:I23.idx,trigger_id:null,session_hash:sh};
+    const r=await fetch(I23.space+'/queue/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok)throw new Error('join'+r.status);
+    const j=await r.json();
+    if(!j||!j.event_id)throw new Error('noevent');
+    const out=await queueWait(sh,j.event_id,300000);
+    const f=(out||[]).find(v=>v&&(v.url||v.path));
+    if(!f)throw new Error('nofile');
+    i23say('المجسم خلص، بنحمّله…');
+    const glbUrl=f.url&&/^https?:/.test(f.url)?f.url:I23.space+'/file='+encodeURIComponent(f.path||'');
+    const ab=await (await fetch(glbUrl)).arrayBuffer();
+    if(ab.byteLength<2000)throw new Error('empty');
+    await importRoomBuffer(ab,(file.name||'image').replace(/\.[^.]+$/,'')+'.glb');
+    i23say('تمام: المجسم دخل الأوضة ('+Math.round(ab.byteLength/1024)+' كيلوبايت). عدّل مقاسه من السلايدرز أو اسحبه جوه الغرفة.');
+  }catch(err){
+    const m=String((err&&err.message)||err);
+    let why='الخدمة المجانية مش راضية تشتغل دلوقتي (الـSpaces المجانية بتنام وبتحدد الاستخدام).';
+    if(m==='notimage')why='الملف ده مش صورة. اختار صورة JPG أو PNG.';
+    else if(m==='big')why='الصورة كبيرة (أكبر من ٨ ميجا). صغّرها أو اختار صورة تانية.';
+    else if(m==='timeout')why='الخدمة اتأخرت أكتر من ٥ دقايق ووقفنا المحاولة.';
+    else if(m==='nofile'||m==='empty')why='الخدمة رجّعت رد من غير ملف مجسم — غالبًا الصورة مش واضحة.';
+    else if(/quota|ZeroGPU|exceeded/i.test(m))why='الخدمة المجانية وصلت حد الاستخدام من الشبكة دي دلوقتي. جرّب تاني بعد شوية، أو ارفع ملف GLB جاهز.';
+    i23say('<b>مقدرتش أطلع مجسم من الصورة.</b><br>'+why+'<br>أفضل نتيجة: صورة فيها <b>قطعة واحدة في النص</b>، خلفية سادة، إضاءة كويسة، من غير كلام أو أشخاص. أو استخدم <b>«تحميل مجسمات الأوضة»</b> فوق وارفع ملف GLB جاهز.',true);
+  }
+}
+const i23open=$('i23open');
+if(i23open)i23open.href=I23.page||('https://huggingface.co/spaces/tencent/Hunyuan3D-2.1');
+const i23file=$('i23file');
+if(i23file)i23file.onchange=e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';
+  if(!f)return;
+  const ri=$('roomImport');
+  if(ri&&ri.onchange)ri.onchange({target:{files:[f],value:''}});
+};
+const i23=$('imgTo3d');
+if(i23)i23.onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)imageTo3D(f)};
+/* ---- تخزين آخر ملف في المتصفح ---- */
+function idbOpen(){
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open('maqas2room',1);
+    r.onupgradeneeded=()=>{try{r.result.createObjectStore('files')}catch(e){}};
+    r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);
+  });
+}
+async function idbPut(name,bytes){
+  const db=await idbOpen();
+  await new Promise((res,rej)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put({name,bytes},'last');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
+}
+async function idbGet(){
+  const db=await idbOpen();
+  return new Promise((res,rej)=>{const tx=db.transaction('files','readonly');const rq=tx.objectStore('files').get('last');rq.onsuccess=()=>res(rq.result||null);rq.onerror=()=>rej(rq.error)});
+}
+async function restoreRoom(){
+  try{
+    const rec=await idbGet();if(!rec)return;
+    D.items=D.items.filter(p=>!p.src);
+    const u8=rec.bytes,buf=u8.buffer.slice(u8.byteOffset,u8.byteOffset+u8.byteLength);
+    const isJson=/\.gltf$/i.test(rec.name);
+    await importRoomBuffer(isJson?new TextDecoder().decode(buf):buf,rec.name);
+    note='رجعت الأوضة اللي حمّلتها قبل كده: '+rec.name;plan();
+  }catch(e){}
+}
+
+render();
+restoreRoom();
+
+</script>
+</body>
+</html>

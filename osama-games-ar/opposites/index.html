@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هات الضد</title>
+<style>
+  :root{
+    --ink:#11161c; --muted:#4c5763; --line:#c9d2dc; --bg:#ffffff;
+    --ok:#1b6b3a; --okbg:#eaf6ee; --focus:#0b4f9c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:19px; line-height:1.75;
+    padding:18px 16px 40px; max-width:640px; margin:0 auto;
+  }
+  h1{font-size:26px; margin:0 0 6px}
+  .lead{color:var(--muted); font-size:16.5px; margin:0 0 16px}
+  .bar{
+    font-size:16px; color:var(--muted);
+    border-bottom:1px solid var(--line);
+    padding-bottom:8px; margin-bottom:16px;
+  }
+  .bar b{color:var(--ink)}
+  .promptbox{
+    border:2px solid var(--line); border-radius:14px;
+    padding:14px 16px; text-align:center; margin:0 0 6px;
+  }
+  .promptlabel{font-size:15px; color:var(--muted); margin:0 0 2px}
+  #prompt{font-size:38px; font-weight:700; margin:0}
+  .choices{display:grid; gap:12px; margin:16px 0 0}
+  .choice{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    width:100%; min-height:64px; padding:12px 18px;
+    font:inherit; font-size:23px; font-weight:600; text-align:right;
+    color:var(--ink); background:#f7f9fb;
+    border:2px solid var(--line); border-radius:12px; cursor:pointer;
+  }
+  .choice:hover{background:#eef3f8}
+  .choice:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .choice .mark{font-size:16px; font-weight:600; white-space:nowrap}
+  .choice.ok{background:var(--okbg); border-color:var(--ok)}
+  .choice.ok .mark{color:var(--ok)}
+  .choice.tried{background:#f2f5f9; border-style:dashed}
+  .choice.tried .mark{color:var(--muted)}
+  .choice[aria-disabled="true"]{cursor:default}
+  .fb{
+    margin:16px 0 0; padding:12px 14px; border-radius:12px; min-height:28px;
+    font-size:17px; border:1px solid transparent;
+  }
+  .fb:empty{display:none}
+  .fb.hint{background:#f2f5f9; border-color:var(--line)}
+  .fb.good{background:var(--okbg); border-color:var(--ok)}
+  .fb.reveal{background:#f7f9fb; border-color:var(--line)}
+  .fb .why{display:block; margin-top:6px; color:var(--muted); font-size:16.5px}
+  .actions{margin:18px 0 0; display:grid; gap:10px}
+  .btn{
+    min-height:62px; padding:12px 18px; font:inherit; font-size:21px; font-weight:700;
+    border-radius:12px; border:2px solid #123; background:#123; color:#fff; cursor:pointer;
+  }
+  .btn:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .btn.ghost{background:#fff; color:#123; border-color:#123}
+  .btn[hidden]{display:none}
+  .foot{margin:26px 0 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:14.5px}
+</style>
+</head>
+<body>
+
+<h1>هات الضد</h1>
+<p class="lead">كل جولة هيطلعلك كلمة، وانت تختار الكلمة اللي معناها عكسها.</p>
+
+<div class="bar" id="roundlbl">الجولة <b>١</b> من <b>٣</b></div>
+
+<div class="promptbox">
+  <p class="promptlabel">الكلمة</p>
+  <p id="prompt" aria-live="polite">—</p>
+</div>
+
+<div class="choices" id="choices"></div>
+
+<div class="fb" id="fb" role="status" aria-live="polite"></div>
+
+<div class="actions">
+  <button class="btn" id="next" type="button" hidden>الجولة اللي بعدها</button>
+  <button class="btn ghost" id="again" type="button" hidden>العب تاني</button>
+</div>
+
+<p class="foot">الصفحة دي شغالة لوحدها على جهازك: مفيش صور، ولا صوت، ولا وقت، ولا إنترنت، ومفيش حاجة بتتسجل.</p>
+
+<script>
+(function(){
+  "use strict";
+
+  var PAIRS = [
+    { word:"كبير",  answer:"صغير",  other:["طويل","ساخن"],
+      hint:"السرير في الأوضة كبير، والكرسي اللي جنبه مش كبير. إيه الكلمة اللي بتقول كده في كلمة واحدة؟",
+      why:"«كبير» ضدها «صغير». الحاجة الكبيرة عكس الحاجة الصغيرة." },
+    { word:"فوق",   answer:"تحت",   other:["جنب","جوه"],
+      hint:"فوق معناه في العالي، بعيد عن الأرض. إيه الكلمة اللي بتقول المكان التاني خالص، عند الأرض؟",
+      why:"«فوق» ضدها «تحت». فوق يعني عالي، وتحت يعني في الآخر من تحت." },
+    { word:"مفتوح", answer:"مقفول", other:["ثقيل","بارد"],
+      hint:"الباب المفتوح تقدر تعدّي منه على طول. إيه الكلمة اللي بتقول إنك مش قادر تعدّي؟",
+      why:"«مفتوح» ضدها «مقفول». الباب المفتوح عكس الباب المقفول." }
+  ];
+
+  var ARABIC = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARABIC[+d]; }); }
+
+  function shuffled(a){
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
+
+  var el = {
+    roundlbl: document.getElementById("roundlbl"),
+    prompt:   document.getElementById("prompt"),
+    choices:  document.getElementById("choices"),
+    fb:       document.getElementById("fb"),
+    next:     document.getElementById("next"),
+    again:    document.getElementById("again")
+  };
+
+  var order = [], idx = 0, wrongHere = 0, answered = false;
+
+  function setFeedback(kind, main, why){
+    el.fb.className = "fb " + kind;
+    el.fb.textContent = main;
+    if (why){
+      var s = document.createElement("span");
+      s.className = "why";
+      s.textContent = why;
+      el.fb.appendChild(s);
+    }
+  }
+
+  function clearFeedback(){ el.fb.className = "fb"; el.fb.textContent = ""; }
+
+  function render(){
+    var r = PAIRS[order[idx]];
+    answered = false; wrongHere = 0;
+    clearFeedback();
+    el.next.hidden = true; el.again.hidden = true;
+    el.next.textContent = (idx === order.length - 1) ? "خلصنا" : "الجولة اللي بعدها";
+    el.roundlbl.innerHTML = "الجولة <b>" + ar(idx + 1) + "</b> من <b>" + ar(order.length) + "</b>";
+    el.prompt.textContent = r.word;
+
+    el.choices.textContent = "";
+    var opts = shuffled([r.answer].concat(r.other));
+    opts.forEach(function(word){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice";
+      b.setAttribute("data-word", word);
+      var t = document.createElement("span");
+      t.className = "txt"; t.textContent = word;
+      var m = document.createElement("span");
+      m.className = "mark";
+      b.appendChild(t); b.appendChild(m);
+      b.addEventListener("click", function(){ pick(b, r); });
+      el.choices.appendChild(b);
+    });
+
+    var first = el.choices.querySelector("button");
+    if (first) first.focus();
+  }
+
+  function markTried(b){
+    b.classList.add("tried");
+    b.setAttribute("aria-disabled", "true");
+    b.querySelector(".mark").textContent = "جرّب تاني";
+  }
+
+  function markRight(b){
+    b.classList.add("ok");
+    b.setAttribute("aria-disabled", "true");
+    b.querySelector(".mark").textContent = "✓ صح";
+  }
+
+  function lockAll(){
+    Array.prototype.forEach.call(el.choices.querySelectorAll("button"), function(b){
+      b.setAttribute("aria-disabled", "true");
+    });
+  }
+
+  function pick(b, r){
+    if (answered || b.getAttribute("aria-disabled") === "true") return;
+    var word = b.getAttribute("data-word");
+
+    if (word === r.answer){
+      answered = true;
+      markRight(b);
+      lockAll();
+      setFeedback("good", "صح ✓ «" + r.answer + "» هي الضد.", r.why);
+      el.next.hidden = false;
+      el.next.focus();
+      return;
+    }
+
+    wrongHere++;
+    markTried(b);
+
+    if (wrongHere === 1){
+      setFeedback("hint", "مش دي. " + r.hint);
+      var firstLeft = null;
+      Array.prototype.forEach.call(el.choices.querySelectorAll("button"), function(x){
+        if (!firstLeft && !x.classList.contains("tried")) firstLeft = x;
+      });
+      if (firstLeft) firstLeft.focus();
+      return;
+    }
+
+    answered = true;
+    Array.prototype.forEach.call(el.choices.querySelectorAll("button"), function(x){
+      if (x.getAttribute("data-word") === r.answer) markRight(x);
+    });
+    lockAll();
+    setFeedback("reveal", "الضد هو «" + r.answer + "».", r.why);
+    el.next.hidden = false;
+    el.next.focus();
+  }
+
+  el.next.addEventListener("click", function(){
+    if (idx < order.length - 1){
+      idx++;
+      render();
+      return;
+    }
+    el.choices.textContent = "";
+    el.prompt.textContent = "خلصت ✓";
+    el.roundlbl.textContent = "الثلاث جولات خلصوا";
+    setFeedback("good", "برافو، خلصت الجولات التلاتة.", "لو حبيت تلعب تاني، الترتيب بيتغيّر كل مرة.");
+    el.next.hidden = true;
+    el.again.hidden = false;
+    el.again.focus();
+  });
+
+  el.again.addEventListener("click", function(){
+    order = shuffled([0,1,2]);
+    idx = 0;
+    render();
+  });
+
+  order = shuffled([0,1,2]);
+  render();
+})();
+</script>
+</body>
+</html>

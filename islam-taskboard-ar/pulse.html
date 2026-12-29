@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
+<title>نبض الأوامر</title>
+<link rel="manifest" href="./manifest-pulse.json">
+<link rel="apple-touch-icon" href="./apple-pulse.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#f7f7f5;color:#14161a;font:16px/1.5 -apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:12px 10px 28px}
+.page{max-width:820px;margin:0 auto}
+header{border-bottom:2px solid #1f2937;padding:8px 2px 12px;margin-bottom:12px}
+nav{display:flex;gap:8px;margin-bottom:12px}
+nav a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:#eff6ff;border:2px solid #bfdbfe;color:#1d4ed8;font-weight:800;font-size:14px;text-decoration:none}
+h1{font-size:24px;line-height:1.25;font-weight:900}
+.sub{font-size:13px;color:#52606d;margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin-top:10px}
+.chips li{font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;background:#ececea;color:#3a3f45}
+.chips .g{background:#e3f3e6;color:#12692c}.chips .y{background:#fdf0d0;color:#8a5b00}.chips .r{background:#fbe1e1;color:#a51d1d}.chips .n{background:#e9eaee;color:#4b5158}
+.stale{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;font-size:12px;font-weight:800}
+.stale[hidden]{display:none}
+.stale.good{background:#e8f5e9;border-color:#c8e6c9;color:#256029}
+.comment-card{margin:12px 0;padding:10px 12px;border:2px solid #bfdbfe;border-radius:13px;background:#eff6ff;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.comment-main{min-width:0;flex:1 1 180px}
+.comment-title{font-size:14px;font-weight:800;color:#1e3a8a}
+.comment-count{font-size:19px;font-weight:900;color:#0b1220;margin-top:2px}
+.comment-read{font-size:11px;color:#475569;margin-top:2px}
+.comment-read.old{color:#a51d1d;font-weight:800}
+.comment-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 13px;border-radius:10px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+section{margin-top:14px}
+h2{font-size:17px;font-weight:900;margin:8px 0 4px}
+.hint{font-size:12px;color:#64748b;line-height:1.5}
+.hint a{display:inline-flex;min-height:44px;align-items:center;vertical-align:middle;padding:0 4px}
+ul.l{list-style:none;margin-top:8px}
+.i{display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid #e7e7e3}
+.d{flex:0 0 12px;width:12px;height:12px;border-radius:50%;margin-top:6px;background:#9aa0a6}
+.b{display:flex;flex-direction:column;min-width:0;flex:1 1 200px}
+.t{font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.s{font-size:12px;color:#5b6169;margin-top:3px}
+.e{font-size:11px;color:#6b7078;margin-top:3px}
+footer{margin-top:18px;font-size:11px;color:#6b7078;text-align:center}
+@media(max-width:420px){body{padding:10px 8px 24px}.comment-card{align-items:stretch}.comment-main{flex-basis:100%}.comment-link{width:100%}.t{font-size:14px}}
+</style>
+<style id="pulseActs">
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pact{flex:1 1 30%;min-width:96px;min-height:48px;padding:10px 8px;border:0;border-radius:12px;
+ background:#1d4ed8;color:#fff;font-family:inherit;font-size:15px;font-weight:800;line-height:1.15;
+ box-shadow:0 3px 0 #0f2f8a;cursor:pointer}
+.pact[data-act="pause"]{background:#b45309;box-shadow:0 3px 0 #7c3a06}
+.pact[data-act="report"]{background:#0f766e;box-shadow:0 3px 0 #0b4f49}
+.pact:active{transform:translateY(2px);box-shadow:none}
+.pact.sent{background:#15803d!important;box-shadow:0 3px 0 #0b4f27!important}
+.pact[disabled]{opacity:.6}
+/* Hide command controls until the live command route is wired to an authorized UI. */
+.acts,.pact{display:none!important}
+</style>
+</head><body><div class="page">
+<nav><a href="./">↩ اللوحة</a><a href="./dashboard.html">الداشبورد</a></nav>
+<header>
+<h1>نبض الأوامر</h1>
+<p class="sub" id="lastUpdated">جاري تحميل البيانات…</p>
+<ul class="chips" id="pulseStats"></ul>
+<p class="stale" id="freshWarning" hidden></p>
+<p class="hint">أزرار الأوامر من النبض متوقفة مؤقتًا. لإرسال أمر، <a href="./orders">افتح صفحة الأوامر</a>.</p>
+</header>
+<section class="comment-card" id="pulseComments" aria-live="polite"></section>
+<section id="scheduleSection">
+<h2>المواعيد المجدولة</h2>
+<p class="hint" id="scheduleHint">قائمة مباشرة من بيانات المواعيد المتاحة.</p>
+<ul class="l" id="pulseList"></ul>
+</section>
+<footer>الحالة من بيانات اللوحة العامة.</footer>
+<template id="pulseRow">
+<li class="i n"><span class="d"></span><div class="b"><span class="t"></span><span class="s"></span><span class="e"></span><span class="acts"><button type="button" class="pact" data-act="activate">تشغيل</button><button type="button" class="pact" data-act="pause">إيقاف</button><button type="button" class="pact" data-act="report">تقرير</button></span></div></li>
+</template>
+<script>
+(function(){
+"use strict";
+var ARD="٠١٢٣٤٥٦٧٨٩";
+var ACTIVITY_URL="https://www.facebook.com/aslam.bdalghny.bdalrazq.2025/allactivity?activity_history=false&category_key=COMMENTSCLUSTER";
+function ar(v){return String(v==null?"":v).replace(/[0-9]/g,function(d){return ARD[+d]})}
+function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;")}
+function fmtDate(v,opts){return new Intl.DateTimeFormat("ar-EG",Object.assign({timeZone:"Africa/Cairo"},opts||{})).format(v)}
+function keyDate(v){return fmtDate(v,{year:"numeric",month:"2-digit",day:"2-digit"})}
+function renderComments(d){
+ var root=document.getElementById("pulseComments"),p=d.primary_comments||null;
+ var n=p&&Number.isFinite(+p.comments_today)?Math.max(0,+p.comments_today):null;
+ var read=p&&p.read_at?new Date(p.read_at):null,valid=read&&Number.isFinite(read.getTime());
+ var now=new Date(),same=valid&&keyDate(read)===keyDate(now),old=!valid||!same||(now-read>3600000);
+ var title=same?"تعليقات النهاردة":(valid?"تعليقات "+fmtDate(read,{day:"numeric",month:"long"}):"تعليقات");
+ var time=valid?(same?fmtDate(read,{hour:"numeric",minute:"2-digit"}):fmtDate(read,{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})):"غير متاح";
+ root.innerHTML='<div class="comment-main"><div class="comment-title">تعليقات الحساب الأساسي</div><div class="comment-count">'+(n===null?'—':'<span dir="ltr">'+String(n)+'</span>')+' '+title+'</div><div class="comment-read '+(old?'old':'')+'">'+(old?'رقم قديم — آخر قراءة ':'آخر قراءة ')+esc(time)+'</div></div><a class="comment-link" href="'+esc(ACTIVITY_URL)+'" target="_blank" rel="noopener noreferrer">فتح سجل النشاطات</a>';
+}
+function render(d){
+ var generated=d.generated_at?new Date(d.generated_at):null,valid=generated&&Number.isFinite(generated.getTime());
+ var age=valid?Date.now()-generated.getTime():Infinity;
+ document.getElementById("lastUpdated").textContent=valid?"آخر تحديث حقيقي: "+fmtDate(generated,{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}):"وقت التحديث غير متاح";
+ var warn=document.getElementById("freshWarning");
+ if(!valid||age>1800000||age< -300000){warn.hidden=false;warn.className="stale";warn.textContent="تحذير: بيانات اللوحة أقدم من ٣٠ دقيقة أو وقتها غير معروف."}
+ else{warn.hidden=false;warn.className="stale good";warn.textContent="البيانات محدثة منذ أقل من ٣٠ دقيقة."}
+ var rows=d.dash||[], total=rows.length;
+ var active=rows.filter(function(x){return x.st==="active"}).length;
+ var done=rows.filter(function(x){return x.st==="done"||+x.p>=100}).length;
+ var queued=rows.filter(function(x){return x.st==="queued"&&x.st!=="done"&&+x.p<100}).length;
+ var now=new Date();now.setHours(0,0,0,0);
+ var stale=rows.filter(function(x){var m=String(x.d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return false;var dt=new Date(+m[1],+m[2]-1,+m[3]);return Math.round((now-dt)/86400000)>3}).length;
+ document.getElementById("pulseStats").innerHTML='<li>'+ar(total)+' إجمالي</li><li class="g">'+ar(active)+' شغال</li><li class="g">'+ar(done)+' خلص</li><li class="n">'+ar(queued)+' في الطابور</li>';
+ var list=document.getElementById("pulseList"),tpl=document.getElementById("pulseRow");list.textContent="";
+ var entries=Object.entries(d.sched||{}).filter(function(x){return x[1]&&x[1].iso}).sort(function(a,b){return String(a[1].iso).localeCompare(String(b[1].iso))});
+ var scheduleSection=document.getElementById("scheduleSection");
+ if(scheduleSection){
+   if(!entries.length){scheduleSection.hidden=true;scheduleSection.style.display="none";}
+   else{
+     scheduleSection.hidden=false;scheduleSection.style.display="";
+     document.getElementById("scheduleHint").textContent=""+entries.length+" موعدًا متاحًا. العدد القديم (>٣ أيام) منفصل عن الإجمالي: "+ar(stale)+".";
+   }
+ }
+ entries.forEach(function(pair){
+   var name=pair[0],item=pair[1],when=new Date(item.iso),row=tpl.content.firstElementChild.cloneNode(true);
+   row.querySelector(".t").textContent=name;
+   row.querySelector(".s").textContent="الدور الجاي: "+(Number.isFinite(when.getTime())?fmtDate(when,{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}):String(item.label||"موعد مجدول"));
+   row.querySelector(".e").textContent="موعد مجدول";
+   list.appendChild(row);
+ });
+
+ renderComments(d);
+}
+var busy=false;
+async function load(){if(busy)return;busy=true;try{var r=await fetch("./data.json?refresh="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);render(await r.json())}catch(e){var w=document.getElementById("freshWarning");w.hidden=false;w.className="stale";w.textContent="تعذر تحديث البيانات الآن."}finally{busy=false}}
+load();setInterval(load,600000);
+})();
+</script>
+<script src="./pwa.js" defer></script>
+</div>
+<script id="pulseActsJs">
+(function(){
+ var GATE="https://board-cmd-gate.islamsurveyor04.workers.dev";
+ function say(msg,err){
+   var d=document.getElementById("pulseMsg");
+   if(!d){d=document.createElement("div");d.id="pulseMsg";
+     d.style.cssText="position:fixed;inset-inline:12px;bottom:14px;z-index:99;background:#0b1220;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;font-weight:700;box-shadow:0 8px 24px #0006";
+     document.body.appendChild(d);}
+   d.textContent=msg;d.style.background=err?"#b3261e":"#0b1220";d.hidden=false;
+   clearTimeout(d._t);d._t=setTimeout(function(){d.hidden=true},5000);
+ }
+ document.addEventListener("click",function(e){
+   var b=e.target.closest?e.target.closest(".pact"):null;if(!b)return;
+   var card=b.closest("li"),t=card?card.querySelector(".t"):null;
+   var item=t?t.textContent.trim():"";
+   var act=b.getAttribute("data-act");
+   var label={activate:"تشغيل",pause:"إيقاف",report:"تقرير"}[act]||act;
+   if(!item){say("اسم البند غير موجود، لم يُرسل أمر.",true);return;}
+   var id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+   var p={};p[act]=item;p.v=1;p.action=act;p.item=item;p.ts=Date.now();p.id=id;
+   var original=b.textContent;
+   b.disabled=true;
+   fetch(GATE+"/cmd",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)})
+    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {s:r.status,j:j};});})
+    .then(function(x){
+      if(x.s<200||x.s>=300||!x.j||x.j.ok!==true||x.j.queued!==true)
+        throw new Error(String((x.j&&x.j.error)||"unknown_error")+" ("+x.s+")");
+      b.classList.add("sent");b.textContent=label+" ✓";
+      say(act==="report"?"طلب التقرير اتسجل في الطابور: "+item:"طلب "+label+" اتسجل في الطابور: "+item);
+      setTimeout(function(){b.classList.remove("sent");b.textContent=original;b.disabled=false;},2500);
+    })
+    .catch(function(err){b.disabled=false;say("الأمر اترفض أو الإرسال فشل: "+String((err&&err.message)||err),true);});
+ });
+})();
+</script>
+
+</body></html>

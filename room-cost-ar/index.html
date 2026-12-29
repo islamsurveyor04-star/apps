@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حاسبة تكلفة غرفة النوم</title><meta name="theme-color" content="#0b6b5c"><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b5c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="تكلفة غرفة"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body><div id="root"></div><script src="app.js?v=9"></script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script><script>/* بيان العميل: صفحة طباعة مستقلة */(function(){function go(e){if(e){e.preventDefault();e.stopPropagation();}location.assign("/quote.html");}document.addEventListener("click",function(ev){var t=ev.target;var a=t&&t.closest?t.closest('a[href="#/quote"]'):null;if(a){go(ev);}},true);window.addEventListener("hashchange",function(){var x=location.hash.replace(/^#/,"");if(x==="/quote"||x.indexOf("/quote/")===0){location.replace("/quote.html"+location.search);}});var hh=location.hash.replace(/^#/,"");if(hh==="/quote"||hh.indexOf("/quote/")===0){location.replace("/quote.html"+location.search);}})();</script><script>/* حارس أنواع الطلبية: السعر الظاهر مش حساب للنوع ده — تنبيه مش ممكن يتفوت */
+(function(){
+  var KEY='ls:bedroom-store.v1';
+  var NAMES={kitchen:'مطبخ',shoe:'جزامة',corner:'ركنية',tv:'مكتبة شاشة',dining:'سفرة',niche:'نيش',buffet:'بوفيه'};
+  var el=document.createElement('div');
+  el.id='typeGuard';
+  el.setAttribute('dir','rtl');
+  el.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:none;background:#b3261e;color:#fff;font-family:"Noto Sans Arabic",system-ui,sans-serif;font-size:15px;font-weight:800;line-height:1.55;padding:12px 14px 14px;text-align:center;box-shadow:0 -8px 22px rgba(0,0,0,.28);border-top:3px solid #7f1710';
+  var on='', lastRaw=null;
+  function show(name){
+    if(name===on) return;
+    on=name;
+    if(!name){ el.style.display='none'; return; }
+    el.innerHTML='<span style="font-size:19px">\u26A0\uFE0F</span> '+name+': السعر اللي فوق مش حساب '+name+
+      '<div style="font-size:13.5px;font-weight:700;margin-top:3px;opacity:.95">لسه بيجمع إكسسوارات غرفة النوم. متقولش الرقم ده لعميل.</div>';
+    el.style.display='block';
+  }
+  function check(){
+    var raw=null; try{ raw=localStorage.getItem(KEY); }catch(e){ raw=null; }
+    if(raw===lastRaw) return;
+    lastRaw=raw;
+    var kind=null;
+    try{ var st=JSON.parse(raw||'null'); kind=st&&st.state?st.state.kind:null; }catch(e){}
+    show(NAMES[kind]||'');
+  }
+  function boot(){
+    document.body.appendChild(el);
+    check();
+    setInterval(check,400);
+    window.addEventListener('storage',check);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script></body></html>

@@ -1,0 +1,685 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>داشبورد اللوحة</title><meta name="theme-color" content="#ffffff"><link rel="manifest" href="./manifest-dash.json"><link rel="apple-touch-icon" href="./apple-dash.png"><style>
+/* ===== داشبورد إنستنتكت — كروم الصفحة (الشرائح والهيدر) ===== */
+header{position:sticky;top:0;z-index:30;background:#fff;padding:8px 10px 9px;border-bottom:3px solid #0f172a;box-shadow:0 2px 12px #0f172a1f}
+.hrow{display:flex;align-items:center;gap:8px;max-width:820px;margin:0 auto 7px}
+.hrow h1{flex:1 1 auto;min-width:0;font-size:16px;overflow-wrap:anywhere;line-height:1.3}
+.back{flex:0 0 auto;font-family:inherit;cursor:pointer;font-size:11px;font-weight:800;color:#1d4ed8;text-decoration:none;background:#eff6ff;border:2px solid #bfdbfe;border-radius:9px;height:32px;min-height:32px;padding:0 7px;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1}
+.back.go{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.back.go[disabled]{background:#94a3b8;border-color:#94a3b8}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:820px;margin:0 auto}
+.tile{border-radius:11px;padding:6px 3px 7px;text-align:center;border:2px solid;line-height:1.1;min-width:0}
+.tile b{display:block;font-size:19px;font-weight:800;letter-spacing:-.5px}
+.tile span{display:block;font-size:10.5px;font-weight:800;margin-top:2px}
+.t-all{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+.t-run{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+.t-done{background:#dcfce7;border-color:#86efac;color:#166534}
+.t-queue{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
+.stale-note{max-width:820px;margin:4px auto 0;font-size:10px;color:#64748b;font-weight:600;line-height:1.3}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ==== تدقيق ٣٦٠px — أهداف لمس ٤٤px (١٥ ديسمبر ٢٠٢٦) ==== */
+.back{height:44px!important;min-height:44px!important;font-size:13px!important;padding:0 12px!important;line-height:1.1!important}
+.hrow{flex-wrap:wrap!important;row-gap:8px!important;max-width:100%!important}
+
+/* ===== أقسام مشتركة بين داشبورد إنستنتكت والداشبورد ===== */
+*{box-sizing:border-box}
+html{color-scheme:light only;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#eef2f7;color:#0b1220;direction:rtl}
+h1{margin:0;font-weight:800}
+main{max-width:820px;margin:auto;padding:10px 8px 26px}
+.lbl{font-size:12px;font-weight:800;color:#334155;margin:10px 4px 7px;display:flex;gap:6px;align-items:center}
+.lbl span{font-size:11px;color:#64748b;font-weight:700}
+.lbl:first-child{margin-top:2px}
+.note{font-size:11px;color:#64748b;text-align:center;margin:14px 4px 0;line-height:1.7}
+#snack{position:fixed;left:10px;right:10px;bottom:12px;z-index:60;background:#fff;border:3px solid #16a34a;border-radius:14px;padding:11px 12px;font-size:13px;font-weight:800;text-align:center;box-shadow:0 8px 26px #0f172a3d}
+#snack[hidden]{display:none}
+#snack.err{border-color:#b91c1c;color:#991b1b}
+
+/* صف مساعد قابل للفتح */
+.acc{margin-bottom:6px}
+.row{width:100%;display:block;text-align:right;background:#fff;border:2px solid #e2e8f0;border-radius:12px;padding:8px 10px;font-family:inherit;color:inherit;box-shadow:0 1px 2px #0f172a10}
+.acc.open .row{border-bottom-left-radius:0;border-bottom-right-radius:0;border-color:#93c5fd}
+.rl{display:flex;align-items:center;gap:6px}
+.rn{flex:1 1 auto;min-width:0;font-size:13px;font-weight:800;line-height:1.32;overflow-wrap:anywhere;word-break:normal;hyphens:none}
+.rc{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#475569;background:#f1f5f9;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.chev{flex:0 0 auto;font-size:11px;color:#94a3b8;line-height:1;transition:transform .15s}
+.acc.open .chev{transform:rotate(180deg)}
+.rb2{display:flex;align-items:center;gap:7px;margin-top:6px}
+.rbar{flex:1 1 auto;height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.rbar i{display:block;height:100%;border-radius:99px;background:#2563eb}
+.rbar.mid i{background:#d97706}
+.rbar.hi i{background:#16a34a}
+.rp{flex:0 0 auto;min-width:32px;text-align:left;font-size:11px;font-weight:800;color:#1e40af}
+.ready{flex:1 1 auto;font-size:11.5px;font-weight:800;color:#64748b}
+.panel{display:none;background:#fff;border:2px solid #93c5fd;border-top:0;border-radius:0 0 12px 12px;padding:8px 10px 10px}
+.acc.open .panel{display:block}
+.sub{font-size:11px;font-weight:800;color:#64748b;margin:2px 0 4px}
+.pt{padding:6px 0;border-top:1px solid #eef2f7}
+.pt:first-of-type{border-top:0}
+.pth{display:flex;align-items:flex-start;gap:7px}
+.tt{flex:1 1 auto;min-width:0;font-size:12px;font-weight:600;line-height:1.45;overflow-wrap:anywhere;word-break:normal;hyphens:none}
+.btn32{flex:0 0 auto;height:32px;min-height:32px;padding:0 9px;border:0;border-radius:8px;color:#fff;font-size:10.5px;font-weight:800;font-family:inherit;line-height:1;white-space:nowrap}
+.btn32.act{background:#15803d}
+.btn32[disabled]{background:#94a3b8}
+.ptp{display:flex;align-items:center;gap:7px;margin-top:4px}
+.pbar{flex:1 1 auto;height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#16a34a;border-radius:99px}
+.ptp b{flex:0 0 auto;min-width:30px;text-align:left;font-size:10.5px;font-weight:800;color:#166534}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:6px}
+.acts.owner-single{grid-template-columns:1fr}.owner-line{grid-column:1/-1;padding:3px 2px;color:#1e3a8a;font-size:11px;font-weight:800;line-height:1.45}
+.b32{height:32px;min-height:32px;padding:0 3px;border:0;border-radius:8px;font-size:9.5px;font-weight:800;font-family:inherit;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.b32.p{background:#6d28d9}
+.b32.w{background:#b45309}
+.b32.g{background:#0f766e}
+.b32.t{background:#fff;color:#0b1220;border:2px solid #cbd5e1;font-size:10.5px}
+.b32[disabled]{background:#94a3b8}
+.pick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:5px;background:#f8fafc;border:2px dashed #cbd5e1;border-radius:10px;padding:5px}
+.pick[hidden]{display:none}
+.more{font-size:11px;color:#94a3b8;font-weight:700;padding:5px 0 0}
+.pfoot{display:flex;gap:7px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #eef2f7}
+.plast{flex:1 1 auto;font-size:11px;color:#64748b;font-weight:700;text-align:left}
+
+/* شارات + بيانات الجرد */
+.bd{flex:0 0 auto;font-size:9.5px;font-weight:800;border-radius:999px;padding:1px 6px;white-space:nowrap;line-height:1.6}
+.bd.ready{background:#dcfce7;color:#166534}
+.bd.chk{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.bd.sess{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
+.inv{margin-top:7px;padding:7px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px}
+.ivl{font-size:10.5px;line-height:1.65;color:#334155;font-weight:600;overflow-wrap:anywhere;word-break:normal}
+.ivl b{color:#0f172a;font-weight:800}
+
+/* وكلاء تانيين */
+#others{background:#fff;border:2px solid #e2e8f0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px #0f172a12}
+.or{padding:7px 9px;border-top:1px solid #f1f5f9}
+.or:first-child{border-top:0}
+.orh{display:flex;align-items:baseline;gap:6px}
+.orn{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:800;line-height:1.35;overflow-wrap:anywhere;word-break:normal;hyphens:none}
+.orh .cnt{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#475569;background:#f1f5f9;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.orh .last{flex:0 0 auto;text-align:left;font-size:10.5px;color:#64748b;font-weight:700}
+.ort{display:flex;align-items:flex-start;gap:6px;margin-top:3px}
+.ort .tkt{flex:1 1 auto;min-width:0;font-size:11.5px;line-height:1.4;font-weight:600;color:#334155;overflow-wrap:anywhere;word-break:normal;hyphens:none}
+.ort .pct{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#166534;background:#dcfce7;border-radius:999px;padding:0 6px}
+.ort.none{font-size:11px;color:#94a3b8;font-weight:700}
+.last.stall{color:#92400e;background:#fffbeb;border:1px solid #fcd34d;border-radius:7px;padding:1px 5px}
+
+/* أدوات إنتاج */
+.tools{background:#fff;border:2px solid #e2e8f0;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px #0f172a12}
+.tl{display:flex;align-items:center;gap:6px;padding:5px 8px;border-top:1px solid #f1f5f9}
+.tl:first-child{border-top:0}
+.tl .tn{flex:1 1 auto;min-width:0;font-size:11px;font-weight:700;color:#0b1220;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl .tc{flex:0 0 auto;font-size:9.5px;color:#64748b;font-weight:700;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsub{font-size:10.5px;font-weight:800;color:#92400e;background:#fffbeb;padding:5px 8px;border-top:1px solid #fcd34d}
+
+/* سطور «آخر شغل / الدور الجاي» وزر التوزيع */
+.oline{font-size:11px;line-height:1.6;color:#334155;font-weight:600;margin-top:4px;overflow-wrap:anywhere;word-break:normal}
+.oline b{color:#0f172a;font-weight:800}
+.oline .late{color:#92400e;font-weight:800}
+.oact{margin-top:6px;display:flex;justify-content:flex-start}
+.btn32.assign{background:#0f766e;font-size:10.5px;padding:0 10px;height:32px;min-height:32px;border:0;border-radius:8px;color:#fff;font-weight:800;font-family:inherit}
+.bd.run{background:#dcfce7;color:#166534}
+.wast{margin-top:4px}
+
+/* صف إسلام القابل للفتح */
+.ihdr{width:100%;display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;margin:3px 0 0;font-family:inherit;color:inherit;text-align:right}
+.ihdr .tkt{flex:1 1 auto;min-width:0}
+.ibody{margin-top:2px}
+.ishow{margin-top:5px;height:32px;min-height:32px;padding:0 10px;border:2px solid #cbd5e1;background:#fff;border-radius:8px;font-size:10.5px;font-weight:800;font-family:inherit;color:#0b1220}
+.ort .pct.wait{background:#fffbeb;color:#92400e;border:1px solid #fcd34d}
+
+/* ختم آخر تحديث */
+.stamp{max-width:820px;margin:5px auto 0;font-size:10px;color:#64748b;font-weight:700;text-align:center;line-height:1.4}
+
+/* شيب حالة المهمة */
+.chip-st{flex:0 0 auto;font-size:9px;font-weight:800;border-radius:999px;padding:0 5px;line-height:1.7;white-space:nowrap}
+.chip-st.st-active{background:#dcfce7;color:#166534}
+.chip-st.st-waiting{background:#fffbeb;color:#92400e;border:1px solid #fcd34d}
+.chip-st.st-queued{background:#f1f5f9;color:#475569}
+.chip-st.st-done{background:#dbeafe;color:#1e40af}
+
+/* ==== تدقيق ٣٦٠px — أهداف لمس ٤٤px ونص مش مقطوع (١٥ ديسمبر ٢٠٢٦) ==== */
+.btn32,.btn32.assign{height:44px!important;min-height:44px!important;font-size:13px!important;padding:0 14px!important;line-height:1.1!important;border-radius:10px!important}
+.ihdr{min-height:44px!important;padding:8px 10px!important;font-size:14px!important;line-height:1.45!important;border-radius:10px!important;background:#f8fafc!important;border:1px solid #e2e8f0!important;flex-wrap:wrap!important}
+.ishow{height:44px!important;min-height:44px!important;font-size:13px!important;padding:0 14px!important;line-height:1.1!important;border-radius:10px!important}
+.tl{flex-wrap:wrap!important;gap:4px 8px!important;padding:8px!important}
+.tl .tn{font-size:13px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.4!important;flex:1 1 140px!important}
+.tl .tc{font-size:12px!important;max-width:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.4!important;flex:0 1 auto!important}
+.oline{font-size:13px!important;line-height:1.65!important}
+.tsub{font-size:12px!important}
+.ort .pct{font-size:12px!important;padding:2px 8px!important}
+
+/* قراءة فقط: تعليقات الحساب الأساسي */
+.primary-comments{max-width:820px;margin:10px auto;padding:10px 12px;border:2px solid #bfdbfe;border-radius:13px;background:#eff6ff;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;line-height:1.4}
+.pc-main{min-width:0;flex:1 1 180px}
+.pc-title{font-size:14px;font-weight:800;color:#1e3a8a}
+.pc-count{font-size:19px;font-weight:900;color:#0b1220;margin-top:2px}
+.pc-read{font-size:11px;color:#475569;margin-top:2px}
+.pc-stale{color:#a51d1d;font-weight:800}
+.pc-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 13px;border-radius:10px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+.pc-link:active{background:#1e40af}
+@media(max-width:480px){.primary-comments{align-items:stretch}.pc-main{flex-basis:100%}.pc-link{width:100%}}
+
+/* Preserve a 44px touch target for the non-command link in the paused-command notice. */
+.locknote a{display:inline-flex;min-height:44px;align-items:center;vertical-align:middle;padding:0 4px}
+
+/* Hide command controls in dashboards until their live endpoint is wired to the authorized UI. */
+#allbtn,button[data-allon],button[data-pause],button[data-reas],button[data-assign],button[data-act],button[data-to],.pick,.oact{display:none!important}
+
+
+</style></head><body>
+<header>
+<div class="hrow"><h1>داشبورد إنستنتكت</h1><button class="back go" id="allbtn" type="button">شغّل الكل</button><a class="back" href="./dash-compare.html">مقارنة</a><a class="back" href="./">↩ اللوحة</a><a class="back" href="./pulse.html">النبض</a></div>
+<div class="tiles" id="tiles"></div>
+<div id="staleNote" class="stale-note"></div>
+<div id="stamp" class="stamp"></div>
+<p class="locknote">أزرار الأوامر من الداشبورد متوقفة مؤقتًا. لإرسال أمر، افتح <a href="./orders">صفحة الأوامر</a>.</p>
+</header>
+<main>
+<section id="primaryComments" class="primary-comments" aria-live="polite"></section>
+<div class="lbl">المساعدين <span id="assistn"></span></div>
+<div id="assists"></div>
+<div class="lbl">وكلاء تانيين على اللوحة <span id="othern"></span></div>
+<div id="others"></div>
+<div class="lbl">أدوات إنتاج <span id="prodn"></span></div>
+<div class="tools" id="tools"></div>
+<p class="note">الأرقام كلها من ملف اللوحة. المساعدين اللي عليهم شغل بيفتحوا بالمهام ونسبة كل مهمة، وأدوات الإنتاج من ملف جرد الإيميل من غير نسب.</p>
+</main>
+<div id="snack" hidden></div>
+
+<script>window.TOPIC="islamtb-7b851fe28b60004644cbb50156ce4cd2";window.GATE="https://board-cmd-gate.islamsurveyor04.workers.dev";;window.DATA0={"dash":[{"id":"taea2120f","t":"Friends timeline comments from personal account","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":true,"s":[]},{"id":"t570127a2","t":"Daily summary of unanswered comments and messages with suggested replies","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tf3539806","t":"Customer communications","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t27733941","t":"Follow up with interested customers","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tc11619bc","t":"Customer communications","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td6815243","t":"محاكي التفاوض بصوت: اعتراضات وردود وتقييم","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tee4cf423","t":"Customer communications","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t833a2cf3","t":"خطة إمساك مشروع إنشائي كامل: خطوات + قانوني + تسعير + عملاء","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t7e41bc21","t":"Project content review","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1a5283d6","t":"جمع إيميلات المكاتب والمقاولين (بديل آمن للواتساب)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tc0f84324","t":"Facebook groups: page posts (workshop ad) in Minya groups; earlier doctor post done","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t0c0937e6","t":"Instagram work for the workshop","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t63161061","t":"TikTok for the workshop","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t9e8d59a8","t":"YouTube channel work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t2de1110c","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t4686a2f4","t":"Execute the plan shown in the new reel (free tools only)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1a874bc9","t":"Join Facebook groups found by searching every Minya markaz and village name, add to posting list","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tbd351b10","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t13386ba9","t":"كتالوج صفحة Keshk Furniture: صور بلا أشخاص مجمعة لكل أوضة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tdf603f6c","t":"إطلاق خدمة تصميم الأوض (عرض + أسعار + نشر)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t1d7b12a1","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t7789c718","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td8688ab2","t":"تغيير غلاف الفيديو جوه البوست من غير حذف","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t8ce80da4","t":"Learning app audio settings","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tded7c1d8","t":"نشر صور الصفحة: مسار بديل غير أتمتة المتصفح","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"td4501abb","t":"تنفيذ مشروع GIS: صفحة الخدمة + إعلان خمسات + عرض للمكاتب","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td05917e1","t":"فقرة من حلقة درايف على الصفحة بغلاف شيق","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tbdd91e69","t":"Social media video work","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t8fb7cc03","t":"فيديوهات إعلان للورشة بأدوات مجانية + طابور أتمتة زي بوست ضياء","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t900c7e6d","t":"خط المساحة والهندسة: صفحة جديدة + أول محتوى + ربط صفحة الخدمة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tc6c93697","t":"Income project planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tb87ef1b5","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t116252ea","t":"بوست مأمورية جهاز مدينة الفشن الجديدة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tad724bdb","t":"٨ مقالات أثاث → بوستات صفحة جاهزة","st":"active","l":"","u":"","o":"none","p":null,"d":"","pin":false,"s":[]},{"id":"t6965368e","t":"Social media video work","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"ta6e4f33b","t":"دليل نشر صفحة اولاد عبدالرازق (ملف واحد لكل البيانات)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t69c27655","t":"الريلين: تعليق بصوت  + نشر بكلمته","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t116fa44e","t":"بوستات برنامج المساحة على صفحة مكتب","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tcd8e296f","t":"تحليل بوست فيسبوك 1JMBkJc98s وإزاي نستفاد منه","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t94e73bef","t":"Income planning","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t816eecc6","t":"صفحة المكتب: تحديث اللينكات القديمة للينك الصفحة الجديد","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tf2a0f8d5","t":"Social media video work","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tf22e3184","t":"ريل تقسيم الحمام v2: تعديل الباقي + صورة النهاية الجديدة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t1f21d03d","t":"ريل «نصائح تشطيبات ٢٠٢٧» بصوت الوكيل وختم المكتب","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t3a36a000","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t0bec41c4","t":"بنك ٣٠ بوست لصفحة المكتب جاهز للتسليم","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td3ad2dc1","t":"Social media video work","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t85487e70","t":"Social media video work","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t8243d08e","t":"توثيق مستقل وخمسات + منصات فريلانس بديلة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tae7e7122","t":"Personal financial planning","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tfa730f6a","t":"Bedroom cost estimator program for the workshop","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t9f595711","t":"Income planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"te75e02c5","t":"Income planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td4b9e4cf","t":"Income planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1c642eb1","t":"Income planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t529920d9","t":"Skill-development planning","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t9871c287","t":"Income planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1fb68889","t":"Income planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"te8efc9ec","t":"Income planning","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"td846422c","t":"لوحة المهام تتثبت كتطبيق مستقل (PWA) وفيها الداش بورد والنبض","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t3ca04198","t":"مشروع مستقل: توزيع إنارة منزل سكني + توثيق حساب مستقل","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t8f4bb0ec","t":"Project follow-up","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tdfa9d6ab","t":"رأي الوكلاء (Gemini/ChatGPT/Claude/Muse) في نماذج معرض مستقل","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t56af35b4","t":"Workshop management system (phase 1: orders, workers, payments)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t8f21aaf1","t":"GIS management system for his company: content proposal","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t32ad1a74","t":"Morning report: 15 new AI tools registered, decisions pending","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"ta3fc7b28","t":"Field-added sewer lines and manholes digitized for ArcGIS Pro","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tb88c37c2","t":"Civil 3D-like web app for","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tfddf1c66","t":"Arabic easy GIS web app (ArcGIS Pro tasks, step by step)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tdd0f2be1","t":"برنامج متابعة مهام GIS بأدوار: مدير د/ ايهاب + ٦ موظفين","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t45131c34","t":"محاكي CNC راوتر للورشة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t2a5acfea","t":"نظام موحّد: مصفوفة + ورشة، أفضل من نظام Kareem Junior","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t6be798d0","t":"برنامج حساب كميات الردم من نقط التوتال (DXF)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"teeb00081","t":"Account maintenance","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t60deec5e","t":"قسم المساحة في المكتبة: محاكي لكل جهاز مساحي","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tf3501cda","t":"خدمة كميات الحفر والردم للمقاولين في المنيا: برنامج + عرض + سعر","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t71a3b638","t":"Project content review","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t0227ed19","t":"طبقة الفريق والمهام ولوحة اليوم جوّه برنامج الورشة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t71798162","t":"منشور أسعار بالوحدة + ورقة ضمان/مدة/دفعات للورشة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t32fb2f71","t":"سحب التصميمات المجانية من بلانر٥دي للورشة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t0791424b","t":"منصة الهندسة للماث: أول درس نموذج (شرح + تمارين بتتصحح)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"te1b96fb7","t":"بحث مستمر يومي عن شغل مساحة وحصر كميات","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t9d5568a5","t":"قايمة مقاولين ومكاتب هندسية بأرقام تواصل (مصر + الخليج) لحصر ومساحة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t021400bb","t":"Educational app project","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tc501bc28","t":"Math-from-zero learning app","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"ta4b1ddfe","t":"Children's story project","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t6d78b662","t":"Children's story project","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t4dae2831","t":"Savings feed: verified delivery-app codes + Minya supermarket offers","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t8c4318ff","t":"Simplified math explainer app, 3rd primary term 1 (Egypt)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tec16f967","t":"Daily learning schedule","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tdb25bfe5","t":"Task-board app: everything we work on, ordered, with direct links","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tfe20196b","t":"Learning app audio settings","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tce1d8fea","t":"كل مكونات المكتبة تتثبت كتطبيق (PWA) + لينك بصائر","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tf9ed583c","t":"جدول أسعار «تبدأ من» لكل فئة (سفرة/ليفينج/مطبخ/أطفال/أوضة نوم)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t4f8c1873","t":"Update story illustrations","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t3d91d895","t":"Learning app audio settings","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"te3401c78","t":"Update story illustrations","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t312d1aa5","t":"قاعدة بيانات تخطيطات المباني اللي برنامج التصميم يتعلم منها","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t659de6bc","t":"مسار التنجيد والخياطة الصناعية: تعليم كامل من الماكينة للركنة والأنتريه","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t5763ea33","t":"Daily 10 AM continue-confirmation of running tasks","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t07740781","t":"Campaign on all his platforms from Drive media, varied spacing","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t17c14e4d","t":"Health reminder","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t4e0a36da","t":"Bedroom layout 2D and 3D designs for 3.5x3.5 m room","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tf2060e49","t":"Daily morning news voice summary (~5 min, Egypt + world)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tdf29692b","t":"Orders book kept and reviewed daily","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t8328ebc3","t":"The Matrix: manage his 7 life aspects day by day","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tf22fb729","t":"أطلس المصادر: لوحة تحكم لكل المجالات والمنصات","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tee3a7cd9","t":"برنامج داخلي لمتابعة مهام إدارة نظم المعلومات الجغرافية: التصور الكامل","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t8ee01260","t":"تنشيط حساباته بكل الطرق الآمنة","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tfc2e8c6b","t":"Four trainer presentations for water-company career path (one subject per track)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tc4a5c30b","t":"إعلان ممول لكل المنصات بأعلى مشاهدات (مجاني الأدوات)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tf0bcd5cd","t":"لوحة المنصات: كل الحسابات والمشاهدات والمتابعين في لوحة واحدة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tb86ae54c","t":"توأم الأوتوكاد: برنامج ويب يعمل مهام أوتوكاد وسيفيل ثري دي","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1678cc3c","t":"تحديث كل المكتبة: نسخ سريعة + تصميم حديث","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td5cb9031","t":"برنامج تسعير العروض + محاكي التفاوض","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"ta6ba3f67","t":"بحث: مجالات الذكاء الاصطناعي مش بيعملها + محاكيات بصوتي","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t2ed15829","t":"كتاب بكل اللي  طلبه ولسه ما اكتملش + لينكات","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t3f28d929","t":"مكتبة كتب مقروءة بالصوت زي بصائر","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t9a11c3fc","t":"لوحة المصفوفة: السبع مجالات يوم بيوم","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tc7c3e2b2","t":"خريطة تفاعلية لنقط الرفع المساحي (DXF)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"td79e067c","t":"نقل المكتبة على استضافة أقدر أعدل فيها (Surge)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t4afb10be","t":"برنامج مساعد التخدير والعناية المركزة لطبيبة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t23a9a9e3","t":"الموسوعة العالمية: كتب العالم في المكتبة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tc6ca872b","t":"جرد فولدرات المتجر وتكميل الناقص (المطابخ وغيره)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"ta3bd00c3","t":"كل كتاب: ٣ أزرار (قراءة كاملة زي بصائر + ملخص صوتي + ملخص مكتوب)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t56aba494","t":"برنامج ريموت للتلفزيون والريسيفر","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t448f16b6","t":"المكتبة منشورة بنسخة ddx النهائية وإصلاحات الصوت","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"te992e988","t":"أداة الكليبنج: فيديو طويل → كليب ٣٠-٦٠ ثانية بكابشن عربي","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tdb572ab8","t":"كتالوج أوض: صبحي ثم كشك ثم وهدان","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t23f4810b","t":"اعتراض رسمي لجوجل على إلغاء تجربة Jio (٥ تيرا + جيميني)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tae943c31","t":"فرص شغل حر مدفوعة: تحقق وعرض على","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t26171fd3","t":"شروحات التشطيبات: بنود ومقايسة ومراحل وأسعار","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1ea3b18b","t":"قايمة أدوات مدفوعة بمقابل واضح","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t00e4f910","t":"مراجعة مقاس ٢ وقايمة الناقص","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t8b273fed","t":"قايمة الحسابات الكاملة (٥١) وتسجيل الدخول عليهم كلهم","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tb6ce5825","t":"حل لتنزيل فيديوهات يوتيوب على الكمبيوتر","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t2ff22fba","t":"Children's story project","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t29a12094","t":"عرض يومي: ٣ حاجات جديدة للمكتبة","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1de6a7d7","t":"توأم الأوتوكاد بنفس شكل الأوتوكاد: شريط أدوات وأيقونات وأوامر","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tdf6ef0bf","t":"بلانر أوض بمواصفات مصنع: تخطيط ألواح وحساب شغل","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t72448ece","t":"أوامر أوتوكاد بالعربي: تكتب الأمر بالعربي والرسم يتعمل جوه الأوتوكاد","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t5afdb3de","t":"بلانر أوض:  يختار ترتيب الإصلاحات بعد تقرير الست أدوات","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t87c1e566","t":"تشغيل دائم: توزيع الطابور على المساعدين وأدوات AI","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t8cca0ac8","t":"تصميمين للداشبورد: Muse وClaude","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t1bdc0739","t":"Account maintenance","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"ta9a1bb53","t":"Account maintenance","st":"active","l":"","u":"","o":"none","p":null,"d":"","pin":false,"s":[]},{"id":"tea814529","t":"بديل ميوز شغال في مصر","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tf7816948","t":"أمر ٨:٠٧ — إثبات الأصول + عينة DXF وعينة حصر + تصحيح الماث + الرد على ميوز","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t9f247756","t":"توثيق حسوب: فحص الحالة + إعادة التقديم لو ما اتعملش، وبدء حساب Upwork","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"te9283c14","t":"سعر إيجار توتال استيشن/GPS من إعلان جروب المساحين","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tc31d463c","t":"مقارنة أسعار: حفاظات هالو بيبي + زيت ١ لتر + حلاوة كيلو","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t490a82fd","t":"أمرا الشيت ١٦ و١٧: صور المتجر + لوحات مشروع الأرض","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tc27dd23e","t":"رسم هندسي لقطعة ٩٫١٠ × ١٥٫١٠ (من صورة الورقة)","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"ta38f30e4","t":"تشغيل أدوات الذكاء الاصطناعي الخاملة على شغل حقيقي","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t8270f46d","t":"برنامج القص: صورة تصميم → قائمة قص بالمقاسات","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"te60a62d5","t":"Residential layout planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t25de2ec6","t":"مراجعة برنامج التصميم المعماري عند الأربعة (ميوز/كلود/ChatGPT/جيميني) وإصلاح المؤكد","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t139ef39c","t":"تذكير المغرب: حساب surge + الإيميلات والحسابات والباسوردات","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t6ff88668","t":"Residential layout planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t20b11bba","t":"Residential project planning","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t8ecb552a","t":"بحث تريند: أعلى مشاهدات في محتوى حلول وتصميمات","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t2a2b5b9e","t":"Residential project planning","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t581254d0","t":"مسار تعلّم إنشائي من الرفع المساحي للتشطيبات + أول درس","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"tf45665c0","t":"برنامج تصميم واحد كامل يجمع كل البرامج الحقيقية ونسخنا","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t972a81bc","t":"تسليم أصول الخدامين: ١٥ توزيع أوض + ١٠ منافسين في المنيا","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t31246e2f","t":"كتاب الشغل: كل المجالات في كتاب واحد","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tb2a4fc86","t":"كورس مكثف: ٧ ساعات نوم والباقي شغل ودرس","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"tcc13020d","t":"استبدال صوت  بصوت الوكيل في فيديو + ضبط حركة الشفايف","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"ta086d023","t":"متابعة حالة  النفسية بعد كلام ٧:٣٠م","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t023aaa94","t":"متابعة  يوم بيوم (سجل اليوم + خطة)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t20e53345","t":"بروفايل المكتب على منصة SURVO","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t2c336e13","t":"تحليل لينك فيسبوك 1ARPdsvEuk وإزاي نستفيد منه","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t08cda76a","t":"Project content review","st":"active","l":"","u":"","o":"user","p":null,"d":"","pin":false,"s":[]},{"id":"t5eb7cdef","t":"فيد التوفير اليومي (كودات وعروض متحققة)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t20771e9a","t":"Daily reminder","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]},{"id":"t3be84346","t":"مراجع وأفكار أدوات AI اللي  بعتها (روابط + خلاصة)","st":"active","l":"","u":"","o":"me","p":null,"d":"","pin":false,"s":[]}],"generated_at":"2026-12-22T06:07:15+02:00","mytodos":0,"mywakes":[],"primary_comments":null};</script>
+<script>
+/* ===== الأقسام المشتركة: المساعدين · وكلاء تانيين · أدوات إنتاج ===== */
+(function(){
+"use strict";
+var ARD="٠١٢٣٤٥٦٧٨٩";
+var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var ASSIST=[
+  {o:"me", inv:null, badge:null, me:true},
+  {o:"010", inv:null, badge:null},
+  {o:"011", inv:null, badge:null},
+  {o:"tool:وكيل واتساب (إنستكت)", inv:null, badge:null, wa:true},
+  {o:"tool:ChatGPT", inv:"ChatGPT (OpenAI)", badge:null},
+  {o:"tool:Gemini", inv:"Gemini / Google AI", badge:null},
+  {o:"tool:Claude", inv:"Claude (Anthropic)", badge:null},
+  {o:"tool:Muse", inv:null, badge:"جلسة متصفح"},
+  {o:"tool:Perplexity", inv:"Perplexity", badge:null},
+  {o:"tool:Copilot", inv:"GitHub Copilot", badge:null},
+];
+var TARGETS=[["010","010"],["011","011"],["ChatGPT","ChatGPT"],["Gemini","Gemini"],["Muse","Muse"],["*","الكل"]];
+
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return ARD[+d]});}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function parseDate(v){var m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function daysAgo(dt){if(!dt)return null;var t=new Date();t.setHours(0,0,0,0);return Math.round((t.getTime()-dt.getTime())/864e5);}
+function dlabel(dt){return dt?ar(dt.getDate())+" "+MONTHS[dt.getMonth()]:"—";}
+function label(o){
+  if(o==="me")return "أنا (إنستنتكت)";
+  if(o==="islam")return "إسلام";
+  if(o==="none")return "مش متوزّع";if(o==="user")return "المستخدم";
+  if(o.indexOf("tool:")===0)return o.slice(5);
+  if(o.indexOf("agent:")===0)return o.slice(6);
+  return o;
+}
+function avg(arr){var xs=arr.filter(function(x){return x.p!==null&&x.p!==undefined&&x.p!==""});if(!xs.length)return null;var s=0;xs.forEach(function(x){s+=Math.max(0,Math.min(100,+x.p||0))});return Math.round(s/xs.length);}
+function barCls(p){return p>=80?" hi":(p>=30?" mid":"");}
+function needsCheck(a){
+  var s=String(a.confidence||"")+" "+String(a.status||"");
+  return /جزئي|محتاج تحقق|مش مؤكد|مش مسجل|مش متأكد/.test(s);
+}
+
+function badgeHTML(kind,txt){return '<span class="bd '+kind+'">'+esc(txt)+'</span>';}
+
+/* الوقت الجاي بشكل عربي قصير */
+function fmtNext(iso){
+  var d=new Date(iso);
+  if(isNaN(d.getTime()))return null;
+  var now=new Date();
+  var h=d.getHours(), m=d.getMinutes();
+  var h12=h%12; if(h12===0)h12=12;
+  var t=ar(h12)+":"+(m<10?"٠"+ar(m):ar(m))+(h<12?" ص":" م");
+  var sameDay=d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate();
+  var label=sameDay?t:(ar(d.getDate())+" "+MONTHS[d.getMonth()]+" "+t);
+  return {label:label,past:d.getTime()<now.getTime()};
+}
+function schedFor(name, SCHED){
+  if(!SCHED)return null;
+  if(SCHED[name])return SCHED[name];
+  var keys=Object.keys(SCHED);
+  var base=name.replace(/\s*\(.*\)\s*/g," ").trim();
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i], kb=k.replace(/\s*\(.*\)\s*/g," ").trim();
+    if(kb===base)return SCHED[k];
+  }
+  for(var j=0;j<keys.length;j++){
+    var k2=keys[j], kb2=k2.replace(/\s*\(.*\)\s*/g," ").trim();
+    if(kb2.indexOf(base)===0||base.indexOf(kb2)===0)return SCHED[k2];
+  }
+  return null;
+}
+function lastWork(arr){
+  if(!arr.length)return "";
+  var sorted=arr.slice().sort(function(a,b){
+    var da=parseDate(a.d), db=parseDate(b.d);
+    return (db?db.getTime():0)-(da?da.getTime():0);
+  });
+  var it=sorted[0];
+  var l=String(it.l||"").trim();
+  var txt=(l && !/^مفيش تحديث/.test(l)) ? l : it.t;
+  if(txt.length>90)txt=txt.slice(0,88)+"…";
+  var d=parseDate(it.d);
+  return txt+(d?" — "+dlabel(d):"");
+}
+
+function render(opts){
+  var DATA=(opts.data||[]).slice();
+  var AG=opts.agents||{};
+  var INV=opts.inv||{};
+  INV.accounts=Array.isArray(INV.accounts)?INV.accounts:[];
+  INV.no_evidence=Array.isArray(INV.no_evidence)?INV.no_evidence:[];
+  var SCHED=opts.sched||{};
+  var WA=opts.wa||null;
+  var MYW=opts.mywakes||[];
+  var MYT=opts.mytodos||0;
+  var PC=opts.primaryComments||null;
+  var NURL=(opts.gate||window.GATE||"")?((opts.gate||window.GATE)+"/cmd"):"";
+  var CMD_NOTE="أوامر التشغيل والإيقاف والتقرير تُرسل للطابور وتظهر نتيجة القبول أو الرفض.";
+  function renderPrimaryComments(){
+    var root=document.getElementById("primaryComments");
+    if(!root)return;
+    if(!PC){root.hidden=true;root.innerHTML="";return;}
+    var count=PC&&Number.isFinite(+PC.comments_today)?Math.max(0,+PC.comments_today):null;
+    var read=PC&&PC.read_at?new Date(PC.read_at):null;
+    var valid=read&&Number.isFinite(read.getTime());
+    var cairo={timeZone:"Africa/Cairo"};
+    var dateKey=valid?new Intl.DateTimeFormat("en-CA",Object.assign({year:"numeric",month:"2-digit",day:"2-digit"},cairo)).format(read):"";
+    var todayKey=new Intl.DateTimeFormat("en-CA",Object.assign({year:"numeric",month:"2-digit",day:"2-digit"},cairo)).format(new Date());
+    var isToday=valid&&dateKey===todayKey;
+    var stale=!valid||(Date.now()-read.getTime()>3600000)||!isToday;
+    var time=valid?new Intl.DateTimeFormat("ar-EG",Object.assign({hour:"numeric",minute:"2-digit"},cairo)).format(read):"غير متاح";
+    var dateLabel=valid?new Intl.DateTimeFormat("ar-EG",Object.assign({day:"numeric",month:"long"},cairo)).format(read):"";
+    var countLabel=isToday?"تعليقات النهاردة":(valid?"تعليقات "+dateLabel:"تعليقات");
+    var readLabel=valid?(isToday?time:dateLabel+"، "+time):"غير متاح";
+    var link="https://www.facebook.com/aslam.bdalghny.bdalrazq.2025/allactivity?activity_history=false&category_key=COMMENTSCLUSTER";
+    root.innerHTML='<div class="pc-main"><div class="pc-title">تعليقات الحساب الأساسي</div><div class="pc-count">'+(count===null?'—':'<span dir="ltr">'+String(count)+'</span>')+' '+countLabel+'</div><div class="pc-read '+(stale?'pc-stale':'')+'">'+(stale?'رقم قديم — آخر قراءة ':'آخر قراءة ')+esc(readLabel)+'</div></div><a class="pc-link" target="_blank" rel="noopener noreferrer" href="'+esc(link)+'">فتح سجل النشاطات</a>';
+  }
+  renderPrimaryComments();
+
+  var groups={};
+  DATA.forEach(function(it){var o=it.o||"none";if(!groups[o])groups[o]=[];groups[o].push(it);});
+
+  function invByName(name){
+    if(!name)return null;
+    for(var i=0;i<INV.accounts.length;i++)if(INV.accounts[i].name===name)return INV.accounts[i];
+    return null;
+  }
+  function stLabel(st){
+    if(st==="active")return "شغال";
+    if(st==="waiting")return "مستني قرارك";
+    if(st==="done")return "خلص";
+    return "في الطابور";
+  }
+  function itemHTML(x,ownerHint){
+    var t=esc(x.t), hasP=x.p!==null&&x.p!==undefined&&x.p!=="", p=hasP?Math.max(0,Math.min(100,+x.p||0)):null;
+    var owner=(x&&x.o)||ownerHint||"none",single=!!owner&&owner!=="none";
+    var ownerName=owner==="me"?"أنا (Instinct)":label(owner);
+    var h='<div class="pt"><div class="pth"><span class="tt">'+t+'</span></div>';
+    h+='<div class="ptp">'+(hasP?'<span class="pbar"><i style="width:'+p+'%"></i></span><b>'+ar(Math.round(p))+'%</b>':'<b>—</b>')+'<span class="chip-st st-'+(x.st||"queued")+'">'+stLabel(x.st)+'</span></div>';
+    h+='<div class="acts'+(single?' owner-single':'')+'">';
+    if(single)h+='<div class="owner-line">المسؤول: <b>'+esc(ownerName)+'</b></div>';
+    else{
+      h+='<button class="b32 p" type="button" data-allon="'+t+'">⚡ كلّف الكل بالمهمة</button>';
+      h+='<button class="b32 g" type="button" data-reas="'+t+'">وزّعها</button>';
+    }
+    h+='<button class="b32 w" type="button" data-pause="'+t+'">إيقاف</button>';
+    h+='</div>';
+    if(!single){h+='<div class="pick" hidden>';TARGETS.forEach(function(k){h+='<button class="b32 t" type="button" data-to="'+k[0]+'" data-for="'+t+'">'+esc(k[1])+'</button>';});h+='</div>';}
+    h+='</div>';
+    return h;
+  }
+  function accHTML(cfg){
+    var o=cfg.o, arr=(groups[o]||[]).slice();
+    var ov=AG[label(o)]||null;
+    var inv=cfg.inv?invByName(cfg.inv):null;
+    var wa=(cfg.wa&&WA)?WA:null;
+    var last=null;
+    arr.forEach(function(x){var d=parseDate(x.d);if(d&&(!last||d>last))last=d;});
+    var dA=daysAgo(last);
+    var p=avg(arr);
+    var cnt=wa?(arr.length+wa.tasks.length):arr.length;
+    var bd=cfg.badge?badgeHTML("sess",cfg.badge):badgeHTML("ready","جاهز");
+    var h='<div class="acc" data-o="'+esc(o)+'">';
+    h+='<button class="row" type="button" aria-expanded="false"><div class="rl">';
+    h+='<span class="rn">'+esc(label(o))+'</span>'+bd;
+    h+='<span class="rc">'+ar(cnt)+' مهمة</span>';
+    h+='<span class="chev">▾</span></div>';
+    if(wa){
+      h+='<div class="rb2"><span class="ready">جاهز — شوف اللي عليه تحت</span></div>';
+    }else if(arr.length&&p!==null){
+      h+='<div class="rb2"><span class="rbar'+barCls(p)+'"><i style="width:'+p+'%"></i></span><span class="rp">'+ar(p)+'%</span></div>';
+    }else if(arr.length){
+      h+='<div class="rb2"><span class="ready">—</span></div>';
+    }else{
+      h+='<div class="rb2"><span class="ready">'+(inv&&inv.category?inv.category:(ov&&ov.ready?"جاهز":"مفيش مهام مسندة لسه"))+'</span></div>';
+    }
+    h+='</button><div class="panel">';
+    if(cfg.me){
+      var mine=arr.filter(function(x){return x.st!=="done"&&(+x.p||0)<100;}).sort(function(a,b){
+        var ra=(a.st==="active")?0:1, rb=(b.st==="active")?0:1;
+        if(ra!==rb)return ra-rb;
+        return (+b.p||0)-(+a.p||0);
+      });
+      var show=mine.slice(0,10);
+      h+='<div class="sub">مهامي الحقيقية من بنود اللوحة'+(MYT?" · وعندي "+ar(MYT)+" تودو مفتوح":"")+'</div>';
+      show.forEach(function(x){h+=itemHTML(x,o);});
+      if(mine.length>show.length)h+='<div class="more">+ '+ar(mine.length-show.length)+' مهمة تانية</div>';
+      if(MYW.length){
+        var nextW=null;
+        MYW.forEach(function(w){
+          var t=w.next_fire_at?new Date(w.next_fire_at):null;
+          if(!t||isNaN(t.getTime()))return;
+          if(!nextW||t.getTime()<nextW.getTime())nextW=t;
+        });
+        var nx=nextW?fmtNext(nextW.toISOString()):null;
+        h+='<div class="oline" style="margin-top:8px"><b>الدور الجاي:</b> '+(nx?(esc(nx.label)+(nx.past?' <span class="late">(فات معاده)</span>':'')):'مالوش دور مجدول')+'</div>';
+        h+='<div class="more">موعد الاستيقاظ التالي.</div>';
+      }
+      h+='</div></div>';
+      return h;
+    }
+    if(wa){
+      if(arr.length){
+        h+='<div class="sub">سلّم من بنود اللوحة</div>';
+        arr.forEach(function(x){h+=itemHTML(x,o);});
+      }
+      h+='<div class="sub">مهامه من TODOs الحقيقية — مفيش نسب مسجلة في بياناته</div>';
+      wa.tasks.forEach(function(t){
+        h+='<div class="pt"><div class="pth"><span class="tt">'+esc(t.title)+'</span></div>';
+        h+='<div class="wast">'+badgeHTML("run",t.state||"")+'</div>';
+        h+='<div class="ivl"><b>آخر حاجة:</b> '+esc(t.last||"")+'</div></div>';
+      });
+      h+='<div class="more">'+esc(WA.note||"")+'</div>';
+      h+='</div></div>';
+      return h;
+    }
+    if(ov&&ov.phone)h+='<div class="sub" dir="ltr">'+esc(ov.phone)+'</div>';
+    if(ov&&ov.tasks&&ov.tasks.length){
+      h+='<div class="sub">شغال عليه دلوقتي</div>';
+      ov.tasks.forEach(function(x){h+=itemHTML({t:x.t,p:x.p},o);});
+    }
+    if(arr.length){
+      var act=arr.filter(function(x){return x.st==="active"}).sort(function(a,b){return (+b.p||0)-(+a.p||0)});
+      var rest=arr.filter(function(x){return x.st!=="active"});
+      var ordered=act.concat(rest);
+      var cap=(ov&&ov.tasks&&ov.tasks.length)?4:8;
+      if(ov&&ov.tasks&&ov.tasks.length)h+='<div class="sub">من بنود اللوحة</div>';
+      ordered.slice(0,cap).forEach(function(x){h+=itemHTML(x,o);});
+      if(ordered.length>cap)h+='<div class="more">+ '+ar(ordered.length-cap)+' مهمة تانية في اللوحة</div>';
+    }else if(!(ov&&ov.tasks)){
+      h+='<div class="more">مفيش مهام مسندة لسه</div>';
+    }
+    if(inv){
+      h+='<div class="inv">';
+      h+='<div class="ivl"><b>التصنيف:</b> '+esc(inv.category)+'</div>';
+      if(inv.plan)h+='<div class="ivl"><b>الباقة:</b> '+esc(inv.plan)+'</div>';
+      if(inv.last_activity_visible)h+='<div class="ivl"><b>آخر نشاط:</b> <span dir="ltr">'+esc(inv.last_activity_visible)+'</span></div>';
+      if(inv.status)h+='<div class="ivl"><b>الحالة:</b> '+esc(inv.status)+'</div>';
+      if(inv.note)h+='<div class="ivl"><b>ملاحظة:</b> '+esc(inv.note)+'</div>';
+      h+='</div>';
+    }
+    h+='<div class="pfoot">';
+    if(o!=="none"&&arr.length)h+='<button class="btn32 act" type="button" data-act="'+esc(o)+'">⚡ نشّط</button>';
+    var stall=(dA!==null&&dA>3);
+    var ltxt=!last?"":(stall?"⏸ واقف من "+ar(dA)+" يوم":"آخر نشاط: "+(dA===0?"النهاردة":(dA===1?"امبارح":dlabel(last))));
+    h+='<span class="plast'+(stall?" stall":"")+'">'+ltxt+'</span></div>';
+    h+='</div></div>';
+    return h;
+  }
+  function rowHTML(o){
+    var arr=groups[o]||[],last=null;
+    arr.forEach(function(x){var d=parseDate(x.d);if(d&&(!last||d>last))last=d;});
+    var dA=daysAgo(last);
+    var act=arr.filter(function(x){return x.st==="active"}).sort(function(a,b){return (+b.p||0)-(+a.p||0)}).slice(0,2);
+    var h='<div class="or" data-o="'+esc(o)+'">';
+    h+='<div class="orh"><span class="orn">'+esc(label(o))+'</span><span class="cnt">'+ar(arr.length)+' بند</span>';
+    var stall=(dA!==null&&dA>3);
+    h+='<span class="last'+(stall?" stall":"")+'">'+(last?(stall?"⏸ "+ar(dA)+" يوم":(dA===0?"النهاردة":(dA===1?"امبارح":dlabel(last)))):"")+'</span></div>';
+    if(o==="islam"){
+      var pend=arr.filter(function(x){return x.st==="waiting"||x.st==="queued"});
+      h+='<button class="ihdr" type="button" aria-expanded="false"><span class="tkt"><b>مستني قرارك في '+ar(pend.length)+' بنود</b></span><span class="chev">▾</span></button>';
+      h+='<div class="ibody">';
+      pend.slice(0,3).forEach(function(x){
+        h+='<div class="ort"><span class="tkt">• '+esc(x.t)+'</span></div>';
+      });
+      h+='<div class="iall" hidden>';
+      pend.slice(3).forEach(function(x){
+        h+='<div class="ort"><span class="tkt">• '+esc(x.t)+'</span>'+(x.st==="waiting"?'<b class="pct wait">مستني قرارك</b>':'')+'</div>';
+      });
+      h+='</div>';
+      if(pend.length>3)h+='<button class="ishow" type="button">اعرض الـ'+ar(pend.length)+' كلهم</button>';
+      h+='</div>';
+      h+='</div>';
+      return h;
+    }
+    if(act.length){
+      act.forEach(function(x){var hasP=x.p!==null&&x.p!==undefined&&x.p!=="";h+='<div class="ort"><span class="tkt">'+esc(x.t)+'</span><b class="pct">'+(hasP?ar(+x.p||0)+'%':'—')+'</b></div>';});
+      var nm1=label(o), sc1=schedFor(nm1,SCHED), nx1=sc1&&sc1.iso?fmtNext(sc1.iso):null;
+      if(Object.keys(SCHED).length)h+='<div class="oline"><b>الدور الجاي:</b> '+(nx1?(esc(nx1.label)+(nx1.past?' <span class="late">(فات معاده)</span>':'')):'مالوش دور مجدول')+'</div>';
+    }else{
+      h+='<div class="oline"><b>آخر شغل:</b> '+esc(lastWork(arr))+'</div>';
+      if(Object.keys(SCHED).length){
+        var nm=label(o), sc=schedFor(nm,SCHED), nxt=sc&&sc.iso?fmtNext(sc.iso):null;
+        h+='<div class="oline"><b>الدور الجاي:</b> '+(nxt?(esc(nxt.label)+(nxt.past?' <span class="late">(فات معاده)</span>':'')):'مالوش دور مجدول')+'</div>';
+      }
+      h+='<div class="oact"><button class="btn32 assign" type="button" data-assign="'+esc(o)+'">وزّعله شغل</button></div>';
+    }
+    h+='</div>';
+    return h;
+  }
+  function toolHTML(a,noEvidence){
+    var chk=noEvidence?true:needsCheck(a);
+    return '<div class="tl">'+badgeHTML(chk?"chk":"ready",chk?"محتاج تحقق":"جاهز")+
+      '<span class="tc">'+esc(a.category||"")+'</span>'+
+      '<span class="tn" dir="ltr">'+esc(a.name)+'</span></div>';
+  }
+
+  var openKeys=[].slice.call(document.querySelectorAll("#assists .acc.open")).map(function(e){return e.getAttribute("data-o");});
+  var hasAgentMeta=Object.keys(AG).length>0||!!WA;
+  var assistKeys=hasAgentMeta?ASSIST.map(function(a){return a.o;}):[];
+  var assistRoot=document.getElementById("assists");
+  if(hasAgentMeta){
+    document.getElementById("assistn").textContent="("+ar(ASSIST.length)+")";
+    assistRoot.innerHTML=ASSIST.map(accHTML).join("");
+  }else{
+    assistRoot.style.display="none";
+    if(assistRoot.previousElementSibling)assistRoot.previousElementSibling.style.display="none";
+  }
+
+  var others=["islam"].filter(function(o){return groups[o]})
+    .concat(Object.keys(groups).filter(function(o){
+      return assistKeys.indexOf(o)<0 && ["me","islam","none"].indexOf(o)<0;
+    }).sort(function(a,b){return groups[b].length-groups[a].length||a.localeCompare(b)}));
+  document.getElementById("othern").textContent="("+ar(others.length)+")";
+  document.getElementById("others").innerHTML=others.map(rowHTML).join("");
+  document.getElementById("others").addEventListener("click",function(e){
+    var t=e.target;
+    var sh=t.closest?t.closest("button.ishow"):null;
+    if(sh){
+      var row=sh.closest(".or");
+      var all=row.querySelector(".iall");
+      if(all){
+        var show=all.hidden;
+        all.hidden=!show;
+        sh.textContent=show?"اقفل القايمة":"اعرض الـ"+ar(row.querySelectorAll(".ort").length)+" كلهم";
+      }
+      return;
+    }
+    var a=t.closest?t.closest("button[data-assign]"):null;
+    if(!a)return;
+    var who=a.getAttribute("data-assign");
+    post({reassign:"*",to:who,ts:Date.now()},a,"اتبعت — أول مهمة في الطابور هتتوزّع على "+label(who));
+  });
+
+  var hasInventory=INV.accounts.length>0||INV.no_evidence.length>0;
+  var toolsRoot=document.getElementById("tools");
+  if(hasInventory){
+    var usedInv={};
+    ASSIST.forEach(function(c){if(c.inv)usedInv[c.inv]=1;});
+    var prod=INV.accounts.filter(function(a){return !usedInv[a.name];});
+    var noEv=INV.no_evidence.filter(function(a){return a.name!=="Muse";});
+    document.getElementById("prodn").textContent="("+ar(prod.length+noEv.length)+")";
+    var toolsHTML=prod.map(function(a){return toolHTML(a,false);}).join("");
+    if(noEv.length){
+      toolsHTML+='<div class="tsub">من غير دليل تسجيل في الإيميل</div>';
+      toolsHTML+=noEv.map(function(a){return toolHTML({name:a.name,category:"—"},true);}).join("");
+    }
+    toolsRoot.innerHTML=toolsHTML;
+  }else{
+    toolsRoot.style.display="none";
+    if(toolsRoot.previousElementSibling)toolsRoot.previousElementSibling.style.display="none";
+  }
+  openKeys.forEach(function(k){
+    var el=document.querySelector('#assists .acc[data-o="'+k.replace(/"/g,'\\"')+'"]');
+    if(el){el.classList.add("open");var r=el.querySelector(".row");if(r)r.setAttribute("aria-expanded","true");}
+  });
+
+  /* تفاعل */
+  var snack=document.getElementById("snack"),snT=null;
+  function toast(msg,err){
+    if(!snack)return;
+    snack.textContent=msg;snack.hidden=false;snack.className=err?"err":"";
+    clearTimeout(snT);snT=setTimeout(function(){snack.hidden=true;},6000);
+  }
+  function cmdId(){try{if(crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
+    return "c"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}
+  function post(payload,btn,okText){
+    var k=Object.keys(payload)[0], v=payload[k], id=cmdId(), ts=Date.now();
+    var item=typeof payload.item==="string"?payload.item:(typeof v==="string"?v:String(v));
+    var out={}; out[k]=v; out.v=1; out.action=k; out.item=item; out.ts=ts; out.id=id;
+    if(payload.to)out.to=payload.to;
+    if(!NURL){toast("عنوان البوابة غير متاح",true);return Promise.resolve();}
+    if(btn)btn.disabled=true;
+    return fetch(NURL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(out),keepalive:true})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {s:r.status,j:j};});})
+      .then(function(x){
+        if(x.s<200||x.s>=300||!x.j||x.j.ok!==true||x.j.queued!==true){
+          throw new Error(String((x.j&&x.j.error)||"unknown_error")+" ("+x.s+")");
+        }
+        toast(okText||"الأمر اتسجل في الطابور — التنفيذ منتظر المعالجة");
+        if(btn){btn.classList.add("sent");setTimeout(function(){btn.classList.remove("sent");},2000);}
+      })
+      .catch(function(e){toast("الأمر اترفض أو الإرسال فشل: "+String((e&&e.message)||e),true);})
+      .finally(function(){if(btn)btn.disabled=false;});
+  }
+  document.getElementById("assists").addEventListener("click",function(e){
+    var t=e.target;
+    var pick=t.closest?t.closest("button[data-to]"):null;
+    if(pick){
+      var pb=pick.parentNode;if(pb)pb.hidden=true;
+      var to=pick.getAttribute("data-to");
+      post({reassign:pick.getAttribute("data-for"),to:to,ts:Date.now()},pick,"اتبعت — المهمة اتنقلت لـ"+(to==="*"?"الكل":to));
+      return;
+    }
+    var b=t.closest?t.closest("button[data-allon]"):null;
+    if(b){post({all_on:b.getAttribute("data-allon"),ts:Date.now()},b,"اتبعت — هيتوزّع على الكل");return;}
+    var pa=t.closest?t.closest("button[data-pause]"):null;
+    if(pa){post({pause:pa.getAttribute("data-pause"),ts:Date.now()},pa,"طلب الإيقاف اتسجل في الطابور، التنفيذ منتظر المعالجة");return;}
+    var re=t.closest?t.closest("button[data-reas]"):null;
+    if(re){
+      var box=re.parentNode.nextElementSibling;
+      if(box&&box.classList.contains("pick"))box.hidden=!box.hidden;
+      return;
+    }
+    var a=t.closest?t.closest("button[data-act]"):null;
+    if(a){post({activate:a.getAttribute("data-act"),ts:Date.now()},a,"طلب التشغيل اتسجل في الطابور، التنفيذ منتظر المعالجة");return;}
+    var row=t.closest?t.closest("button.row"):null;
+    if(!row)return;
+    var acc=row.parentNode,open=acc.classList.contains("open");
+    acc.classList.toggle("open",!open);
+    row.setAttribute("aria-expanded",open?"false":"true");
+  });
+  /* الأوامر غير المدعومة تذهب إلى البوابة وتُرفض بوضوح بدل النسخ الصامت. */
+  var CMD="button[data-allon],button[data-pause],button[data-act],button[data-to],button[data-reas]";
+  [].forEach.call(document.querySelectorAll(CMD),function(b){b.setAttribute("title",CMD_NOTE);});
+
+  var ab=document.getElementById("allbtn");
+  if(ab){ab.setAttribute("title","الأوامر الجماعية غير مدعومة وستُرفض");ab.textContent="⚡ شغّل الكل (غير مدعوم)";
+    ab.addEventListener("click",function(){post({all_on:"*",ts:Date.now()},ab,"");});}
+}
+
+window.TB_SECTIONS={render:render};
+
+/* ===== ختم آخر تحديث + سحب بيانات جديد من غير ريفريش ===== */
+function stamp(iso){
+  var el=document.getElementById("stamp");
+  if(!el)return;
+  var d=iso?new Date(iso):null;
+  if(!d||isNaN(d.getTime())){el.textContent="";return;}
+  var h=d.getHours(),m=d.getMinutes(),h12=h%12; if(h12===0)h12=12;
+  el.textContent="آخر تحديث للبيانات: "+ar(h12)+":"+(m<10?"٠"+ar(m):ar(m))+(h<12?" ص":" م")+" — بيتحدث لوحده";
+}
+window.TB_STAMP=stamp;
+
+(function(){
+  var last=(window.DATA0&&window.DATA0.generated_at)||null;
+  function poll(){
+    if(document.hidden)return;
+    fetch("data.json?ts="+Date.now(),{cache:"no-store"})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(j){
+        if(!j||!j.generated_at)return;
+        if(!last){last=j.generated_at;if(window.TB_STAMP)window.TB_STAMP(last);return;}
+        if(j.generated_at===last)return;
+        last=j.generated_at;
+        if(window.TB_ONNEW)window.TB_ONNEW(j);
+      })
+      .catch(function(){});
+  }
+  setInterval(poll,10*60*1000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)poll();});
+})();
+
+})();
+
+(function(){
+"use strict";
+var ARD="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return ARD[+d]});}
+function isDone(x){return x.st==="done"||+x.p>=100;}
+function parseDate(v){var m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function daysAgo(dt){if(!dt)return null;var t=new Date();t.setHours(0,0,0,0);return Math.round((t.getTime()-dt.getTime())/864e5);}
+
+function boot(D){
+  D=D||window.DATA0||{dash:[]};
+  var DATA=D.dash||[];
+  var total=DATA.length;
+  var activeN=DATA.filter(function(x){return x.st==="active"}).length;
+  var doneN=DATA.filter(isDone).length;
+  var queuedN=DATA.filter(function(x){return x.st==="queued"&&!isDone(x)}).length;
+  var staleN=DATA.filter(function(x){var n=daysAgo(parseDate(x.d));return n!==null&&n>3;}).length;
+  document.getElementById("tiles").innerHTML=
+   '<div class="tile t-all"><b>'+ar(total)+'</b><span>إجمالي</span></div>'+
+   '<div class="tile t-run"><b>'+ar(activeN)+'</b><span>شغال</span></div>'+
+   '<div class="tile t-done"><b>'+ar(doneN)+'</b><span>خلص</span></div>'+
+   '<div class="tile t-queue"><b>'+ar(queuedN)+'</b><span>في الطابور</span></div>';
+  document.getElementById("staleNote").textContent="قديم، آخر تحديث أقدم من ٣ أيام: "+ar(staleN)+" (منفصل عن الإجمالي)";
+
+  window.TB_SECTIONS.render({
+    data:DATA,
+    agents:D.agents||{},
+    inv:D.inv||{accounts:[],no_evidence:[]},
+    sched:D.sched||{},
+    wa:D.wa||null,
+    mywakes:D.mywakes||[],
+    mytodos:D.mytodos||0,
+    primaryComments:D.primary_comments||null,
+    topic:window.TOPIC||""
+  });
+  if(window.TB_STAMP)window.TB_STAMP(D.generated_at);
+}
+window.TB_ONNEW=boot;
+boot(window.DATA0);
+})();
+
+</script>
+<script src="./pwa.js" defer></script>
+</body></html>

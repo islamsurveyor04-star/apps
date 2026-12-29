@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار قصير: مراجعة المساحة وGIS ولوحة AutoCAD</title>
+<style>
+  :root{
+    --ink:#1c1c1e; --muted:#5b5b60; --line:#d9d9de; --bg:#f6f6f8; --card:#ffffff;
+    --ok:#0f6b3d; --okbg:#e8f5ee; --bad:#8f2323; --badbg:#fbeceb; --pick:#1c4f8f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+    font-size:17px; line-height:1.9; padding:16px;
+  }
+  main{max-width:640px;margin:0 auto}
+  h1{font-size:1.25rem;line-height:1.6;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;
+       font-size:.9rem;color:var(--muted);margin-bottom:10px}
+  .q{font-size:1.05rem;margin:0 0 12px;line-height:1.85}
+  .sit{background:#fbfbfc;border:1px solid var(--line);border-radius:10px;
+       padding:12px;margin:0 0 14px;line-height:1.9}
+  .opts{display:grid;gap:10px;margin:0 0 14px}
+  button.opt{
+    display:block;width:100%;text-align:right;background:#fff;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;
+    font:inherit;line-height:1.8;cursor:pointer;min-height:48px;
+  }
+  button.opt:hover{border-color:#b9b9c2}
+  button.opt[aria-pressed="true"]{border-color:var(--pick);box-shadow:0 0 0 2px rgba(28,79,143,.15)}
+  button.opt.ok{border-color:var(--ok);background:var(--okbg)}
+  button.opt.bad{border-color:var(--bad);background:var(--badbg)}
+  button.opt:disabled{cursor:default;opacity:1}
+  button.opt:focus-visible,button.act:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+  .act{
+    font:inherit;border-radius:12px;padding:11px 18px;min-height:48px;cursor:pointer;
+    border:1.5px solid var(--pick);background:var(--pick);color:#fff;
+  }
+  .act.ghost{background:#fff;color:var(--pick)}
+  .act[disabled]{background:#c9c9d1;border-color:#c9c9d1;color:#6d6d75;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .fb{border-radius:10px;padding:12px;margin:0 0 14px;line-height:1.9}
+  .fb.good{background:var(--okbg);border:1px solid #b9dcc8}
+  .fb.bad{background:var(--badbg);border:1px solid #e8c3c0}
+  .fb b{display:block;margin-bottom:4px}
+  .score{font-size:1.15rem;margin:0 0 8px}
+  .note{color:var(--muted);font-size:.85rem;margin-top:16px;line-height:1.8}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>اختبار قصير: مراجعة المساحة وGIS ولوحة AutoCAD</h1>
+  <p class="sub">خمس أسئلة، اختيار واحد لكل سؤال. البيانات والأمثلة كلها وهمية للتدريب.</p>
+
+  <section class="card" id="quizCard" aria-labelledby="qText">
+    <div class="bar">
+      <span id="progress">سؤال ١ من ٥</span>
+    </div>
+    <h2 class="q" id="qText"></h2>
+    <p class="sit" id="situation"></p>
+    <div class="opts" id="opts"></div>
+    <div class="fb hidden" id="feedback" aria-live="polite"></div>
+    <div class="row">
+      <button class="act" id="confirmBtn" disabled>تأكيد الإجابة</button>
+      <button class="act ghost hidden" id="nextBtn">السؤال التالي</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="resultCard">
+    <h2 class="q">خلصت الاختبار</h2>
+    <p class="score" id="scoreText"></p>
+    <p id="scoreDetail" class="sub"></p>
+    <button class="act" id="restartBtn">محاولة جديدة</button>
+  </section>
+
+  <p class="note">الاختبار ده للتدريب الداخلي بس، وكل الأرقام والأمثلة فيه وهمية. أي ناتج منه مش نتيجة معتمدة ولا قرار موقع.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var QUESTIONS = [
+    {
+      q: "١) منسوب من غير مصدر",
+      sit: "رسم وهمي لموقع مساحته ١٢٠٠ م²، وفيه منسوب للسطح الموجود ومنسوب للسطح التصميمي. مفيش مكتوب مين أصدر منسوب السطح الموجود ولا امتى، ومفيش رفع مساحي مرفق. زميلك بيقول: اطرح المنسوبين واضرب في المساحة وخلص.",
+      options: [
+        "تطرح المنسوبين، وتضرب الفرق في المساحة، وتكتب في التقرير إن مصدر المنسوب هو الرسم.",
+        "توقف الحساب لحد ما يتسجل مصدر منسوب السطح الموجود (مين أصدره وامتى)، ويتحدد مين يعتمد كل منسوب، وبعدها تحسب.",
+        "تحسب وتكتب جنب الرقم «تقديري» وتكمل."
+      ],
+      correct: 1,
+      reason: "منسوب من غير مصدر مسجل يبقى قيمة مش مؤكدة، وضربها في مساحة كبيرة بيكبّر الخطأ بدل ما يقلله. وكتابة «تقديري» مش بديل عن مصدر مسجل، لأن الرقم لسه مبني على قيمة مش متأكدة."
+    },
+    {
+      q: "٢) م² ولا م³",
+      sit: "جدول كميات فيه بند مساحة سطح ٩٠٠ م²، وبند حجم حفر ٦٠٠ م³، والمطلوب خانة «إجمالي» واحدة.",
+      options: [
+        "تجمع ٩٠٠ و٦٠٠ في خانة الإجمالي، وتكتب جنبها إن الوحدة مختلطة.",
+        "تحوّل ٩٠٠ م² لـ ٩٠٠ م³ عشان الوحدة تبقى واحدة، وبعدها تجمع.",
+        "تسيب بند المساحة في سطر بوحدة م²، وبند الحجم في سطر بوحدة م³، ومفيش إجمالي واحد بينهم."
+      ],
+      correct: 2,
+      reason: "م² بتحسب سطح، و م³ بتحسب حجم، وجمعهم بيدّي رقم مالوش معنى في خانة واحدة. والتحويل من مساحة لحجم مش تغيير اسم وحدة: محتاج فرق منسوب معروف ومسجل، وصالح بس لما الفرق يبقى ثابت على المساحة كلها."
+    },
+    {
+      q: "٣) مراجعة طبقة قبل حساب المساحة",
+      sit: "طبقة مضلعات فيها معلم بيقطع نفسه، ووصف البيانات مش بيقول نظام الإحداثيات، وخانة الوحدة فاضية. المطلوب مساحة المنطقة.",
+      options: [
+        "تصلّح المعلم على الملف الأصلي وتحسب المساحة على طول.",
+        "تحسب على المعلم زي ما هو، وتكتب ملاحظة إن فيه خطأ هندسي.",
+        "توقف الحساب، وتسجل المشكلة والدليل في سجل المراجعة، وأي حساب يتم بعد التحقق على نسخة عمل والقرار يتوثق."
+      ],
+      correct: 2,
+      reason: "المراجعة تسجيل للأدلة والقرار، مش إصلاح على الأصل. ومن غير نظام إحداثيات موثّق، ووحدة معتمدة، وهندسة سليمة، أي رقم مساحة يطلع غير قابل للتقرير حتى لو شكله معقول. وتسجيل الخطأ لوحده مش كفاية عشان تكمل الحساب."
+    },
+    {
+      q: "٤) وحدة الرسم مقابل المقياس المطبوع",
+      sit: "لوحة وهمية لجدار طوله ٥٠٠٠ وحدة رسم، والمطلوب إنه يطلع على الورق ٥٠ مم. افتراض المثال (وهمي): كل وحدة رسم بتمثل ١ مم، ومفيش ملاءمة للورق ولا إعادة تحجيم بعد كده.",
+      options: [
+        "تسيب الرسم على ٥٠٠٠ وحدة، وتظبط المقياس المطبوع ١:١٠٠.",
+        "تصغّر الرسم نفسه لحد ما يبقى ٥٠ وحدة، وتصدّر بمقياس ١:١.",
+        "تظبط المقياس المطبوع ١:٥٠ عشان الرسم يبان أوضح على الورق."
+      ],
+      correct: 0,
+      reason: "١:١٠٠ نسبة فيزيائية بين الورق والواقع: كل ١ مم على الورق بيمثل ١٠٠ مم في الواقع، و٥٠٠٠ ÷ ١٠٠ = ٥٠ مم. والرقم ده طالع من افتراض إن كل وحدة رسم = ١ مم؛ لو الوحدة مش المليمتر الناتج بيتغير. ولو صغّرت الرسم بتغيّر الأبعاد نفسها وأي قياس على اللوحة يبقى غلط. يعني ١:١٠٠ مش معناها إن أي وحدة رسم بتساوي مليمتر."
+    },
+    {
+      q: "٥) التحقق من الـ PDF",
+      sit: "صدّرت الـ PDF، وفتحته وكبّرت على الشاشة لحد ما الشكل بان حلو، فقلت خلاص تمام.",
+      options: [
+        "التكبير على الشاشة دليل كافي إن الملف سليم.",
+        "تفتح الملف على جهاز تاني وتشوفه بيبان إزاي، وده كفاية.",
+        "تتحقق من مقاس الصفحة، ومن إن المحتوى ظاهر كامل مش مقصوص، ومن وضوح القراءة عند المقاس الطبيعي، وتقيس عنصر معروف الطول (زي خط مرجعي) وتتأكد إنه طالع بالمقياس المتوقع."
+      ],
+      correct: 2,
+      reason: "التكبير على الشاشة بيخلي أي حاجة تبان مقبولة، ومش بيقول حاجة عن مقاس الورق ولا المحتوى المقصوص ولا المقياس. ولو طبعت نسخة على ورق بحجمها الطبيعي ١٠٠٪ ومن غير ملاءمة للصفحة، قياس المسطرة يبقى دليل إضافي؛ وأي ملاءمة تلقائية للصفحة بتكسر دليل المقياس."
+    }
+  ];
+
+  var idx = 0;
+  var picked = null;
+  var answered = false;
+  var score = 0;
+
+  var elProgress = document.getElementById("progress");
+  var elQ = document.getElementById("qText");
+  var elSit = document.getElementById("situation");
+  var elOpts = document.getElementById("opts");
+  var elFb = document.getElementById("feedback");
+  var btnConfirm = document.getElementById("confirmBtn");
+  var btnNext = document.getElementById("nextBtn");
+  var cardQuiz = document.getElementById("quizCard");
+  var cardResult = document.getElementById("resultCard");
+  var elScore = document.getElementById("scoreText");
+  var elScoreDetail = document.getElementById("scoreDetail");
+  var btnRestart = document.getElementById("restartBtn");
+
+  function arNum(n) {
+    return String(n).replace(/[0-9]/g, function (d) {
+      return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));
+    });
+  }
+
+  function clearNode(node) {
+    while (node.firstChild) { node.removeChild(node.firstChild); }
+  }
+
+  function render() {
+    var item = QUESTIONS[idx];
+    elProgress.textContent = "سؤال " + arNum(idx + 1) + " من " + arNum(QUESTIONS.length);
+    elQ.textContent = item.q;
+    elSit.textContent = item.sit;
+
+    var LETTERS = ["أ", "ب", "ج", "د", "هـ"];
+    clearNode(elOpts);
+    item.options.forEach(function (text, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.setAttribute("aria-pressed", "false");
+      b.dataset.index = String(i);
+      b.textContent = LETTERS[i] + ") " + text;
+      b.addEventListener("click", function () { pick(i); });
+      elOpts.appendChild(b);
+    });
+
+    elFb.className = "fb hidden";
+    elFb.textContent = "";
+    btnConfirm.disabled = true;
+    btnConfirm.classList.remove("hidden");
+    btnNext.classList.add("hidden");
+    btnNext.textContent = (idx === QUESTIONS.length - 1) ? "شوف النتيجة" : "السؤال التالي";
+    cardQuiz.classList.remove("hidden");
+    cardResult.classList.add("hidden");
+  }
+
+  function pick(i) {
+    if (answered) { return; }
+    picked = i;
+    var buttons = elOpts.querySelectorAll("button.opt");
+    for (var k = 0; k < buttons.length; k++) {
+      buttons[k].setAttribute("aria-pressed", buttons[k].dataset.index === String(i) ? "true" : "false");
+    }
+    btnConfirm.disabled = false;
+  }
+
+  function confirmAnswer() {
+    if (answered || picked === null) { return; }
+    answered = true;
+    var item = QUESTIONS[idx];
+    var isRight = (picked === item.correct);
+    if (isRight) { score += 1; }
+
+    var buttons = elOpts.querySelectorAll("button.opt");
+    for (var k = 0; k < buttons.length; k++) {
+      var bi = Number(buttons[k].dataset.index);
+      buttons[k].disabled = true;
+      if (bi === item.correct) { buttons[k].classList.add("ok"); }
+      if (bi === picked && !isRight) { buttons[k].classList.add("bad"); }
+    }
+
+    elFb.className = "fb " + (isRight ? "good" : "bad");
+    var head = document.createElement("b");
+    head.textContent = isRight ? "إجابة صح." : "مش الإجابة الصح. الإجابة الصح مظللة بالأخضر.";
+    var body = document.createElement("span");
+    body.textContent = item.reason;
+    clearNode(elFb);
+    elFb.appendChild(head);
+    elFb.appendChild(body);
+
+    btnConfirm.classList.add("hidden");
+    btnNext.classList.remove("hidden");
+    btnNext.focus();
+  }
+
+  function next() {
+    if (!answered) { return; }
+    if (idx === QUESTIONS.length - 1) {
+      showResult();
+      return;
+    }
+    idx += 1;
+    picked = null;
+    answered = false;
+    render();
+    var first = elOpts.querySelector("button.opt");
+    if (first) { first.focus(); }
+  }
+
+  function showResult() {
+    cardQuiz.classList.add("hidden");
+    cardResult.classList.remove("hidden");
+    elScore.textContent = "أجبت صح على " + arNum(score) + " من " + arNum(QUESTIONS.length) + ".";
+    var msg;
+    if (score === QUESTIONS.length) {
+      msg = "كل الإجابات صح. جرّب محاولة جديدة بعد شوية عشان تتأكد إنها مش حفظ.";
+    } else if (score >= 3) {
+      msg = "كويس. راجع الأسئلة اللي غلطت فيها، وخصوصًا شرط التوقف قبل أي حساب.";
+    } else {
+      msg = "محتاج مراجعة. ارجع للبطاقات والأسئلة اللي اتسلمت، وبعدها جرّب تاني.";
+    }
+    elScoreDetail.textContent = msg;
+    btnRestart.focus();
+  }
+
+  function restart() {
+    idx = 0;
+    picked = null;
+    answered = false;
+    score = 0;
+    elScore.textContent = "";
+    elScoreDetail.textContent = "";
+    render();
+    var first = elOpts.querySelector("button.opt");
+    if (first) { first.focus(); }
+  }
+
+  btnConfirm.addEventListener("click", confirmAnswer);
+  btnNext.addEventListener("click", next);
+  btnRestart.addEventListener("click", restart);
+
+  render();
+})();
+</script>
+</body>
+</html>

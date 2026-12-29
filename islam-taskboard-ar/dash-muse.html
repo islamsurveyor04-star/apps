@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>لوحة متابعة المساعدين</title>
+
+<style>
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+
+    background:#eef2f7;color:#0b1220;
+
+    font-size:17px;line-height:1.45;
+
+    padding:10px;
+
+  }
+
+  .wrap{max-width:520px;margin:0 auto}
+
+  .summary{
+
+    background:#0b1220;color:#fff;
+
+    border-radius:12px;padding:10px 12px;
+
+    font-size:18px;font-weight:800;text-align:center;
+
+    margin-bottom:10px;white-space:nowrap;overflow:hidden;
+
+  }
+
+  .summary b{color:#ffd166}
+
+  .card{
+
+    background:#fff;border:1px solid #cbd5e1;border-radius:12px;
+
+    padding:10px 12px;margin-bottom:9px;
+
+    box-shadow:0 1px 3px rgba(15,23,42,.08);
+
+  }
+
+  .head{
+
+    display:flex;align-items:center;gap:8px;
+
+    border-bottom:2px solid #e2e8f0;padding-bottom:7px;margin-bottom:8px;
+
+  }
+
+  .avatar{
+
+    width:34px;height:34px;flex:0 0 34px;border-radius:50%;
+
+    display:grid;place-items:center;font-size:18px;color:#fff;font-weight:900;
+
+  }
+
+  .a010{background:#b45309}.a011{background:#0369a1}
+
+  .achat{background:#047857}.agem{background:#1d4ed8}.aclaude{background:#c2410c}
+
+  h2{font-size:19px;font-weight:900;flex:1;min-width:0;white-space:nowrap}
+
+  .btn{
+
+    height:34px;max-height:36px;padding:0 12px;border:0;border-radius:9px;
+
+    background:#0b1220;color:#fff;font:inherit;font-size:14px;font-weight:800;
+
+    cursor:pointer;flex:0 0 auto;
+
+  }
+
+  .btn:active{transform:scale(.97)}
+
+  .task{padding:5px 0 7px}
+
+  .task + .task{border-top:1px dashed #e2e8f0}
+
+  .task-line{
+
+    display:flex;align-items:baseline;gap:8px;width:100%;
+
+  }
+
+  .task-name{
+
+    flex:1;min-width:0;font-weight:700;font-size:16.5px;
+
+    white-space:normal;overflow-wrap:break-word;word-break:normal;
+
+  }
+
+  .pct{flex:0 0 auto;font-weight:900;font-size:15px;color:#334155;direction:ltr}
+
+  .bar{
+
+    height:6px;background:#e2e8f0;border-radius:99px;
+
+    overflow:hidden;margin-top:4px;width:100%;
+
+  }
+
+  .fill{height:100%;background:#f59e0b;border-radius:99px}
+
+  .fill.done{background:#16a34a}
+
+  .ready{
+
+    display:flex;align-items:center;gap:8px;
+
+    font-weight:800;color:#047857;font-size:16.5px;padding:2px 0;
+
+  }
+
+  .dot{width:11px;height:11px;border-radius:50%;background:#16a34a;flex:0 0 11px}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="wrap">
+
+
+
+  <div class="summary">إجمالي البنود <b>١٥٧</b> · شغال <b>٣٢</b> · خلص <b>١١</b></div>
+
+
+
+  <section class="card">
+
+    <div class="head">
+
+      <div class="avatar a010">🛠️</div>
+
+      <h2>010</h2>
+
+      <button class="btn" type="button">فتح</button>
+
+    </div>
+
+
+
+    <div class="task">
+
+      <div class="task-line">
+
+        <div class="task-name">مصاريف الورشة وتقارير الفترة</div>
+
+        <div class="pct">0%</div>
+
+      </div>
+
+      <div class="bar"><div class="fill" style="width:0%"></div></div>
+
+    </div>
+
+
+
+    <div class="task">
+
+      <div class="task-line">
+
+        <div class="task-name">واجهة طلب تعديل المقاسات</div>
+
+        <div class="pct">0%</div>
+
+      </div>
+
+      <div class="bar"><div class="fill" style="width:0%"></div></div>
+
+    </div>
+
+
+
+    <div class="task">
+
+      <div class="task-line">
+
+        <div class="task-name">واجهة رفع الصور المقترحة</div>
+
+        <div class="pct">0%</div>
+
+      </div>
+
+      <div class="bar"><div class="fill" style="width:0%"></div></div>
+
+    </div>
+
+  </section>
+
+
+
+  <section class="card">
+
+    <div class="head">
+
+      <div class="avatar a011">📐</div>
+
+      <h2>011</h2>
+
+      <button class="btn" type="button">فتح</button>
+
+    </div>
+
+
+
+    <div class="task">
+
+      <div class="task-line">
+
+        <div class="task-name">Civil 3D قراءة نموذج تصريف بالجاذبية</div>
+
+        <div class="pct">0%</div>
+
+      </div>
+
+      <div class="bar"><div class="fill" style="width:0%"></div></div>
+
+    </div>
+
+
+
+    <div class="task">
+
+      <div class="task-line">
+
+        <div class="task-name">Civil 3D قراءة نموذج مياه مضغوطة</div>
+
+        <div class="pct">0%</div>
+
+      </div>
+
+      <div class="bar"><div class="fill" style="width:0%"></div></div>
+
+    </div>
+
+
+
+    <div class="task">
+
+      <div class="task-line">
+
+        <div class="task-name">GIS مصفوفة الأدوار</div>
+
+        <div class="pct">100%</div>
+
+      </div>
+
+      <div class="bar"><div class="fill done" style="width:100%"></div></div>
+
+    </div>
+
+  </section>
+
+
+
+  <section class="card">
+
+    <div class="head">
+
+      <div class="avatar achat">🤖</div>
+
+      <h2>ChatGPT</h2>
+
+      <button class="btn" type="button">فتح</button>
+
+    </div>
+
+    <div class="ready"><span class="dot"></span>جاهز (مفيش مهمة شغالة)</div>
+
+  </section>
+
+
+
+  <section class="card">
+
+    <div class="head">
+
+      <div class="avatar agem">✨</div>
+
+      <h2>Gemini</h2>
+
+      <button class="btn" type="button">فتح</button>
+
+    </div>
+
+    <div class="ready"><span class="dot"></span>جاهز (مفيش مهمة شغالة)</div>
+
+  </section>
+
+
+
+  <section class="card">
+
+    <div class="head">
+
+      <div class="avatar aclaude">🧠</div>
+
+      <h2>Muse</h2>
+
+      <button class="btn" type="button">فتح</button>
+
+    </div>
+
+    <div class="ready"><span class="dot"></span>جاهز (مفيش مهمة شغالة)</div>
+
+  </section>
+
+
+
+</main>
+
+</body>
+
+</html>
+

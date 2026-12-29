@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>لغز الأشكال</title>
+<style>
+  :root{
+    --ink:#1c2b33;
+    --ink-soft:#3c4d57;
+    --bg:#fbf6ea;
+    --card:#fffdf7;
+    --line:#b9ac93;
+    --line-soft:#cfc3ab;
+    --shadow:#d9cfb9;
+    --circle:#2b8a7e;
+    --square:#d98428;
+    --triangle:#3f6fb5;
+    --diamond:#9a5a92;
+    --slot-fill:#ece5d6;
+    --slot-line:#5b6a72;
+    --focus:#0f5c8c;
+    --picked:#ffe6a8;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    padding:clamp(14px,3vw,30px);
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif;
+    font-size:clamp(17px,2.2vw,20px);
+    line-height:1.65;
+  }
+  .wrap{max-width:1020px;margin:0 auto;}
+  h1{
+    margin:0 0 6px;
+    font-size:clamp(27px,4.6vw,40px);
+    line-height:1.25;
+    letter-spacing:0;
+  }
+  .intro{
+    margin:0 0 16px;
+    color:var(--ink-soft);
+    font-size:clamp(17px,2.2vw,20px);
+  }
+  h2{
+    margin:26px 0 10px;
+    font-size:clamp(19px,2.6vw,24px);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  h2::after{
+    content:"";
+    flex:1;
+    height:3px;
+    background:var(--line-soft);
+    border-radius:3px;
+  }
+
+  /* polite feedback line */
+  .status{
+    margin:0 0 4px;
+    min-height:3.6em;
+    display:flex;
+    align-items:center;
+    padding:14px 18px;
+    background:var(--card);
+    border:3px solid var(--line-soft);
+    border-inline-start:10px solid #8fbfae;
+    border-radius:18px;
+    font-size:clamp(17px,2.3vw,21px);
+    font-weight:700;
+    color:var(--ink);
+  }
+
+  .tray{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(148px,1fr));
+    gap:clamp(10px,2vw,18px);
+  }
+
+  .piece,.target,.reset{
+    -webkit-appearance:none;
+    appearance:none;
+    font:inherit;
+    color:var(--ink);
+    cursor:pointer;
+  }
+
+  .piece,.target{
+    position:relative;
+    width:100%;
+    min-height:clamp(152px,25vw,190px);
+    padding:14px 10px 12px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:4px solid var(--line);
+    border-radius:24px;
+    background:var(--card);
+    box-shadow:0 5px 0 var(--shadow);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease,box-shadow .12s ease;
+  }
+  .piece:hover,.target:hover{border-color:#8d8069;}
+  .piece:active,.target:active,.reset:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow);}
+
+  .art,.art-hollow,.art-filled{display:flex;align-items:center;justify-content:center;}
+  .art svg,.art-hollow svg,.art-filled svg{
+    width:clamp(84px,17vw,106px);
+    height:auto;
+    display:block;
+    overflow:visible;
+  }
+  .art-hollow svg{filter:drop-shadow(0 3px 0 rgba(28,43,51,.10));}
+  .lbl{
+    font-size:clamp(17px,2.3vw,21px);
+    font-weight:700;
+    line-height:1.3;
+    text-align:center;
+  }
+
+  /* selected piece: ring + chip, not colour alone */
+  .piece[aria-pressed="true"]{
+    border-color:var(--ink);
+    background:#fff8e4;
+    box-shadow:0 0 0 6px var(--picked),0 5px 0 var(--shadow);
+    transform:translateY(-2px);
+  }
+  .chip{
+    display:none;
+    position:absolute;
+    top:-16px;
+    inset-inline-start:50%;
+    transform:translateX(50%);
+    background:var(--ink);
+    color:#fffdf7;
+    font-size:15px;
+    font-weight:700;
+    padding:3px 14px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  [dir="rtl"] .chip{transform:translateX(50%);}
+  .piece[aria-pressed="true"] .chip{display:block;}
+
+  /* placed piece: shows an empty slot instead of the shape */
+  .piece[data-placed="true"]{
+    cursor:default;
+    border-style:dashed;
+    border-color:var(--line-soft);
+    background:#f4efe3;
+    box-shadow:none;
+    transform:none;
+  }
+  .piece[data-placed="true"] .art,
+  .piece[data-placed="true"] .chip{display:none;}
+  .piece[data-placed="true"] .lbl{color:#55636b;}
+  .doneart{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .piece[data-placed="true"] .doneart{display:flex;}
+  .slotbox{
+    width:clamp(84px,17vw,106px);
+    height:clamp(84px,17vw,106px);
+    border:3px dashed #a9a08c;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#3c4d57;
+    font-size:16px;
+    font-weight:700;
+  }
+
+  /* target that got its piece */
+  .target[data-filled="true"]{
+    border-color:#7fb3a1;
+    background:#f3fbf6;
+    box-shadow:0 5px 0 #cfe3d9;
+  }
+  .target[data-filled="true"] .art-hollow{display:none;}
+  .target[data-filled="true"] .art-filled{display:flex;}
+  .target[data-filled="true"] .lbl{color:#1f5f4f;}
+  .target .art-filled{display:none;}
+
+  .target[data-nudge="true"]{
+    border-color:#b98a2e;
+    background:#fff8e4;
+    box-shadow:0 0 0 6px #ffe6a8,0 5px 0 var(--shadow);
+  }
+
+  .reset{
+    margin-top:30px;
+    min-height:70px;
+    padding:16px 30px;
+    border:4px solid var(--ink);
+    border-radius:22px;
+    background:var(--card);
+    box-shadow:0 5px 0 var(--shadow);
+    font-size:clamp(18px,2.4vw,22px);
+    font-weight:700;
+  }
+  .reset:hover{background:#fff8e4;}
+
+  /* visible focus ring everywhere */
+  .piece:focus-visible,
+  .target:focus-visible,
+  .reset:focus-visible{
+    outline:5px solid var(--focus);
+    outline-offset:5px;
+    box-shadow:0 0 0 11px #fffdf7,0 5px 0 var(--shadow);
+  }
+  .piece[aria-pressed="true"]:focus-visible{
+    box-shadow:0 0 0 11px #fffdf7,0 0 0 16px var(--focus);
+  }
+
+  .note{
+    margin:22px 0 0;
+    color:#5b6a72;
+    font-size:16px;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>لغز الأشكال</h1>
+  <p class="intro">دوس على القطعة اللي عايزها، وبعد كده دوس على المكان اللي شكله زيها.</p>
+
+  <p class="status" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <h2 id="pieces-title">القطع</h2>
+  <ul class="tray" id="tray" aria-labelledby="pieces-title">
+
+    <li>
+      <button type="button" class="piece" data-shape="circle" aria-pressed="false" aria-label="قطعة الدائرة">
+        <span class="chip">مختارة</span>
+        <span class="art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+            <circle cx="50" cy="50" r="36" fill="#2b8a7e" stroke="#1c2b33" stroke-width="6"/>
+          </svg>
+        </span>
+        <span class="doneart" aria-hidden="true"><span class="slotbox">اتحطّت</span></span>
+        <span class="lbl">دائرة</span>
+      </button>
+    </li>
+
+    <li>
+      <button type="button" class="piece" data-shape="square" aria-pressed="false" aria-label="قطعة المربع">
+        <span class="chip">مختارة</span>
+        <span class="art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+            <rect x="16" y="16" width="68" height="68" rx="8" fill="#d98428" stroke="#1c2b33" stroke-width="6"/>
+          </svg>
+        </span>
+        <span class="doneart" aria-hidden="true"><span class="slotbox">اتحطّت</span></span>
+        <span class="lbl">مربع</span>
+      </button>
+    </li>
+
+    <li>
+      <button type="button" class="piece" data-shape="triangle" aria-pressed="false" aria-label="قطعة المثلث">
+        <span class="chip">مختارة</span>
+        <span class="art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+            <path d="M50 14 L88 82 H12 Z" fill="#3f6fb5" stroke="#1c2b33" stroke-width="6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="doneart" aria-hidden="true"><span class="slotbox">اتحطّت</span></span>
+        <span class="lbl">مثلث</span>
+      </button>
+    </li>
+
+    <li>
+      <button type="button" class="piece" data-shape="diamond" aria-pressed="false" aria-label="قطعة المعيّن">
+        <span class="chip">مختارة</span>
+        <span class="art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+            <path d="M50 12 L88 50 L50 88 L12 50 Z" fill="#9a5a92" stroke="#1c2b33" stroke-width="6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="doneart" aria-hidden="true"><span class="slotbox">اتحطّت</span></span>
+        <span class="lbl">معيّن</span>
+      </button>
+    </li>
+
+  </ul>
+
+  <h2 id="targets-title">الأماكن</h2>
+  <ul class="tray" id="targets" aria-labelledby="targets-title">
+
+    <li>
+      <button type="button" class="target" data-shape="circle" aria-label="مكان الدائرة">
+        <span class="art-hollow" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+            <circle cx="50" cy="50" r="36" fill="#ece5d6" stroke="#5b6a72" stroke-width="6"/>
+          </svg>
+        </span>
+        <span class="art-filled" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+            <circle cx="50" cy="50" r="36" fill="#2b8a7e" stroke="#1c2b33" stroke-width="6"/>
+          </svg>
+        </span>
+        <span class="lbl">مكان الدائرة</span>
+      </button>
+    </li>
+
+    <li>
+      <button type="button" class="target" data-shape="triangle" aria-label="مكان المثلث">
+        <span class="art-hollow" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+            <path d="M50 14 L88 82 H12 Z" fill="#ece5d6" stroke="#5b6a72" stroke-width="6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="art-filled" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+            <path d="M50 14 L88 82 H12 Z" fill="#3f6fb5" stroke="#1c2b33" stroke-width="6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="lbl">مكان المثلث</span>
+      </button>
+    </li>
+
+    <li>
+      <button type="button" class="target" data-shape="square" aria-label="مكان المربع">
+        <span class="art-hollow" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+            <rect x="16" y="16" width="68" height="68" rx="8" fill="#ece5d6" stroke="#5b6a72" stroke-width="6"/>
+          </svg>
+        </span>
+        <span class="art-filled" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+            <rect x="16" y="16" width="68" height="68" rx="8" fill="#d98428" stroke="#1c2b33" stroke-width="6"/>
+          </svg>
+        </span>
+        <span class="lbl">مكان المربع</span>
+      </button>
+    </li>
+
+    <li>
+      <button type="button" class="target" data-shape="diamond" aria-label="مكان المعيّن">
+        <span class="art-hollow" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+            <path d="M50 12 L88 50 L50 88 L12 50 Z" fill="#ece5d6" stroke="#5b6a72" stroke-width="6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="art-filled" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
+            <path d="M50 12 L88 50 L50 88 L12 50 Z" fill="#9a5a92" stroke="#1c2b33" stroke-width="6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="lbl">مكان المعيّن</span>
+      </button>
+    </li>
+
+  </ul>
+
+  <p><button type="button" class="reset" id="reset">رجّع كل القطع من الأول</button></p>
+  <p class="note">من غير صوت ومن غير وقت. تقدر تجرّب قد ما تحب.</p>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var NAMES = {
+    circle:   { noun: "الدائرة",  spoken: "دايرة",  target: "للدائرة",  fem: true  },
+    square:   { noun: "المربع",   spoken: "مربع",   target: "للمربع",   fem: false },
+    triangle: { noun: "المثلث",   spoken: "مثلث",   target: "للمثلث",   fem: false },
+    diamond:  { noun: "المعيّن",  spoken: "معيّن",  target: "للمعيّن",  fem: false }
+  };
+
+  var PHRASE = {
+    there:   { f: "في مكانها",        m: "في مكانه" },
+    found:   { f: "لقيت مكانها",      m: "لقى مكانه" },
+    settled: { f: "استقرّت في مكانها", m: "استقرّ في مكانه" }
+  };
+
+  var PRAISE = [
+    "برافو! {n} {there}.",
+    "تمام كده! {n} {found}.",
+    "شغل حلو! {n} {settled}."
+  ];
+
+  function praiseLine(shape) {
+    var tpl = PRAISE[praiseIndex % PRAISE.length];
+    var g = NAMES[shape].fem ? "f" : "m";
+    return tpl
+      .replace("{n}", NAMES[shape].noun)
+      .replace("{there}", PHRASE.there[g])
+      .replace("{found}", PHRASE.found[g])
+      .replace("{settled}", PHRASE.settled[g]);
+  }
+
+  var FINAL = "خلصت اللغز كله! كل القطع في مكانها. شغل جميل يا بطل.";
+
+  var statusEl = document.getElementById("status");
+  var trayEl = document.getElementById("tray");
+  var targetsEl = document.getElementById("targets");
+  var resetEl = document.getElementById("reset");
+
+  var selected = null;
+  var placed = {};
+  var praiseIndex = 0;
+  var sayTimer = null;
+
+  function say(text) {
+    if (sayTimer) { clearTimeout(sayTimer); }
+    statusEl.textContent = "";
+    sayTimer = setTimeout(function () {
+      statusEl.textContent = text;
+      sayTimer = null;
+    }, 40);
+  }
+
+  function pieces() {
+    return Array.prototype.slice.call(trayEl.querySelectorAll(".piece"));
+  }
+
+  function targets() {
+    return Array.prototype.slice.call(targetsEl.querySelectorAll(".target"));
+  }
+
+  function countPlaced() {
+    var n = 0;
+    for (var k in placed) { if (placed.hasOwnProperty(k)) { n++; } }
+    return n;
+  }
+
+  function refreshPieces() {
+    pieces().forEach(function (btn) {
+      var shape = btn.getAttribute("data-shape");
+      var isPlaced = !!placed[shape];
+      btn.setAttribute("aria-pressed", selected === shape ? "true" : "false");
+      if (isPlaced) {
+        btn.setAttribute("data-placed", "true");
+        btn.disabled = true;
+        btn.setAttribute("aria-label", "قطعة " + NAMES[shape].noun + "، اتحطّت في مكانها");
+      } else {
+        btn.removeAttribute("data-placed");
+        btn.disabled = false;
+        btn.setAttribute("aria-label", "قطعة " + NAMES[shape].noun);
+      }
+    });
+  }
+
+  function refreshTargets() {
+    targets().forEach(function (btn) {
+      var shape = btn.getAttribute("data-shape");
+      if (placed[shape]) {
+        btn.setAttribute("data-filled", "true");
+        btn.setAttribute("aria-label", "مكان " + NAMES[shape].noun + "، اتحطّت");
+      } else {
+        btn.removeAttribute("data-filled");
+        btn.setAttribute("aria-label", "مكان " + NAMES[shape].noun);
+      }
+    });
+  }
+
+  function selectPiece(btn) {
+    var shape = btn.getAttribute("data-shape");
+    if (selected === shape) {
+      selected = null;
+      refreshPieces();
+      say("شيلنا الاختيار. اختار أي قطعة تحبها.");
+      return;
+    }
+    selected = shape;
+    refreshPieces();
+    say("اخترت " + NAMES[shape].noun + ". دوّر على المكان اللي شكله زيها.");
+  }
+
+  function nudge(btn) {
+    btn.setAttribute("data-nudge", "true");
+    setTimeout(function () { btn.removeAttribute("data-nudge"); }, 1200);
+  }
+
+  function placeInto(btn) {
+    var shape = btn.getAttribute("data-shape");
+
+    if (placed[shape]) {
+      say("المكان ده اتحلّ خلاص. جرّب مكان تاني.");
+      return;
+    }
+    if (!selected) {
+      say("اختار قطعة الأول، وبعد كده دوس على المكان.");
+      return;
+    }
+    if (selected === shape) {
+      placed[shape] = true;
+      selected = null;
+      refreshPieces();
+      refreshTargets();
+      if (countPlaced() === 4) {
+        say(FINAL);
+      } else {
+        say(praiseLine(shape));
+        praiseIndex++;
+      }
+      return;
+    }
+
+    nudge(btn);
+    say("القطعة اللي معاك شكلها " + NAMES[selected].spoken +
+        "، والمكان ده معمول " + NAMES[shape].target +
+        ". جرّب مكان تاني، إنت قريب.");
+  }
+
+  trayEl.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".piece") : null;
+    if (!btn || btn.disabled) { return; }
+    selectPiece(btn);
+  });
+
+  targetsEl.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".target") : null;
+    if (!btn) { return; }
+    placeInto(btn);
+  });
+
+  resetEl.addEventListener("click", function () {
+    selected = null;
+    placed = {};
+    refreshPieces();
+    refreshTargets();
+    targets().forEach(function (t) { t.removeAttribute("data-nudge"); });
+    say("رجّعنا كل القطع. تقدر تلعب من الأول.");
+  });
+
+  refreshPieces();
+  refreshTargets();
+  say("أهلاً بيك! اختار أي قطعة تحبها.");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>مصمم البيت — برنامج واحد: أرض وتقسيم وفرش وDXF وقص</title>
+<meta name="theme-color" content="#0b6b4f">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6b4f'/%3E%3Cpath d='M8 24V13l8-5 8 5v11h-6v-6h-4v6z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  #oneNav{position:sticky;top:0;z-index:40;display:flex;gap:6px;overflow-x:auto;max-width:100vw;padding:7px 10px;background:#fff;border-bottom:2px solid var(--line);-webkit-overflow-scrolling:touch}
+  #oneNav a{flex:0 0 auto;text-decoration:none;font-weight:800;font-size:14px;color:var(--brand);background:#eef6f2;border:2px solid #cfe4db;border-radius:999px;padding:8px 11px}
+  #oneNav a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  a.abtn{display:inline-block;text-decoration:none;font-weight:800;font-size:15px;padding:10px 14px;border-radius:10px;background:var(--brand);color:#fff;border:2px solid var(--brand)}
+  a.abtn.ghost{background:#fff;color:var(--brand)}
+  #plan,#planUpper,#c3d{width:100%;max-width:1000px;height:auto;display:block;margin:0 auto}
+  #roomsTable,#costBox table{width:100%;border-collapse:collapse;font-size:15px}
+  #roomsTable th,#roomsTable td,#costBox th,#costBox td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  #roomsTable th,#costBox th{background:#f0f5f2;font-size:14px;color:var(--muted)}
+  .furn{white-space:nowrap;width:1%}
+  .rrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}
+  .rmain{flex:1 1 auto;min-width:0}
+  .rmain b{font-size:16px}
+  a.abtn.sm{font-size:14px;padding:8px 12px}
+  .rsm{font-size:12px;color:#4a5450;margin-top:2px}
+  .badge{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:#e8f7ea;color:#0b6b4f;border:1px solid #bfe3c8}
+  .badge.set{background:#fff4e0;color:#8a5a00;border-color:#f0d9a8}
+  :root{
+    --ink:#0d0f0e; --muted:#4a5450; --line:#c9d3ce; --bg:#f7faf8; --card:#ffffff;
+    --brand:#0b6b4f; --brand2:#0e8a66; --warn:#b3261e; --soft:#8a5a00; --ok:#0b6b4f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:17px;line-height:1.6}
+  body{padding-bottom:40px}
+  header{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  header h1{font-size:19px;margin:0;font-weight:800}
+  header .sub{font-size:12px;opacity:.9}
+  .wrap{max-width:1100px;margin:0 auto;padding:12px}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .card h2{font-size:18px;margin:0 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:#123}
+  input[type=number],input[type=text],select{width:100%;padding:12px;font-size:18px;font-weight:700;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:3px solid #9fd6c2;border-color:var(--brand)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .chip{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:10px 14px;font-weight:700;font-size:15px;background:#fff;cursor:pointer;user-select:none}
+  .chip input{width:22px;height:22px;accent-color:var(--brand)}
+  .chip.on{border-color:var(--brand);background:#e7f6ef}
+  button{font-family:inherit;font-weight:800;border:none;border-radius:14px;padding:14px 18px;font-size:17px;cursor:pointer;background:var(--brand);color:#fff;min-height:52px}
+  button.ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+  button.small{padding:10px 14px;font-size:15px;min-height:44px}
+  button:active{transform:translateY(1px)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+  .tab{white-space:nowrap;border:2px solid var(--line);background:#fff;color:#123;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}
+  .tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  canvas{width:100%;height:auto;display:block;border:2px solid var(--line);border-radius:12px;background:#fff;touch-action:pan-y}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th{background:#eef5f1;font-size:14px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+  .stat{background:#f1f7f4;border-radius:12px;padding:8px 10px}
+  .stat b{display:block;font-size:20px;color:var(--brand)}
+  .stat span{font-size:12px;color:var(--muted)}
+  ul.warn{margin:6px 0;padding-inline-start:20px}
+  ul.warn li{margin:6px 0;font-size:15px}
+  .warn-hard{color:var(--warn);font-weight:700}
+  .warn-red{color:#8c1d16;background:#fff2f1;border:2px solid #f3b6b1;border-right:6px solid #b3261e;border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:800;font-size:15px;line-height:1.55}
+  .warn-soft{color:var(--soft)}
+  .err{background:#fff2f1;border:2px solid #f3b6b1;color:#7a1a14;border-radius:14px;padding:12px;font-weight:700}
+  .okbox{background:#eaf7f0;border:2px solid #a8d9c2;border-radius:14px;padding:12px}
+  .hint{font-size:13px;color:var(--muted);margin-top:6px}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:8px}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid #999;margin-inline-end:5px;vertical-align:-2px}
+  .hidden{display:none!important}
+  .foot{text-align:center;font-size:12px;color:var(--muted);padding:10px}
+  .stepnum{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:18px;margin-inline-end:8px;vertical-align:-4px}
+  .card h2.big{font-size:21px;display:flex;align-items:center}
+  .bigbtn{width:100%;font-size:22px;min-height:74px;border-radius:18px;box-shadow:0 4px 0 #084a37;margin:0 0 16px}
+  .bigbtn.ghost{box-shadow:0 4px 0 #cfe3d9}
+  details.adv{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:12px;background:#fbfdfc}
+  details.adv>summary{font-weight:800;font-size:15px;cursor:pointer;color:var(--brand);list-style:none}
+  details.adv>summary::-webkit-details-marker{display:none}
+  details.adv>summary:before{content:'▸ ';font-weight:800}
+  details.adv[open]>summary:before{content:'▾ '}
+  .badge{display:inline-block;background:#e7f6ef;border:2px solid #a8d9c2;color:#0b6b4f;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;margin-inline-start:6px}
+  @media(max-width:600px){ body{font-size:16px} header h1{font-size:17px} .bigbtn{font-size:20px;min-height:68px} }
+  @media print{ header,.noprint{display:none!important} .card{border:1px solid #999;box-shadow:none} }
+</style>
+<style>
+  /* الهيدر يتحرك مع الصفحة والناف بار هو اللي يثبت فوق */
+  header{position:relative;top:auto}
+  #oneNav{top:0}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>مصمم البيت</h1>
+    <div class="sub">برنامج واحد: الأرض ← التقسيم ← الفرش ← المقاسات ← DXF/PDF ← التكلفة وقائمة القص</div>
+  </div>
+  <div class="row">
+    <button class="small ghost" id="btnInstall" style="color:#fff;border-color:#fff;background:transparent">تثبيت كتطبيق</button>
+  </div>
+</header>
+<nav id="oneNav">
+  <a href="#sidesBox" class="on">١ الأرض</a>
+  <a href="#results">٢ التقسيم</a>
+  <a href="#roomsCard">٣ الفرش</a>
+  <a href="#costCard">٤ القص</a>
+</nav>
+
+<div class="wrap">
+  <div class="card">
+    <h2 class="big"><span class="stepnum">١</span> أضلاع الأرض</h2>
+    <div id="sidesBox">
+      <div class="hint" style="margin-bottom:8px">اكتب مقاس كل ضلع بالمتر — الرسم بيتعدّل قدامك على طول.</div>
+      <div class="grid">
+        <div><label>الضلع القبلي (ناحية الشارع) — م</label><input id="sideS" type="number" step="0.05" min="1" value="12.50"></div>
+        <div><label>الضلع اليمين (شرق) — م</label><input id="sideE" type="number" step="0.05" min="1" value="12.50"></div>
+        <div><label>الضلع البحري (الخلفي) — م</label><input id="sideN" type="number" step="0.05" min="1" value="12.50"></div>
+        <div><label>الضلع الشمال (غرب) — م</label><input id="sideW" type="number" step="0.05" min="1" value="12.50"></div>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <div><label>الشارع على ضلع</label>
+          <select id="streetSide">
+            <option value="S">القبلي</option>
+            <option value="N">البحري</option>
+            <option value="E">اليمين (شرق)</option>
+            <option value="W">الشمال (غرب)</option>
+          </select>
+        </div>
+      </div>
+      <details class="adv">
+        <summary>ارتدادات الأرض من كل ضلع (لو الأرض ليها ارتداد)</summary>
+        <div class="grid" style="margin-top:10px">
+          <div><label>ارتداد القبلي (م)</label><input id="sbS" type="number" step="0.1" min="0" value="0"></div>
+          <div><label>ارتداد اليمين (م)</label><input id="sbE" type="number" step="0.1" min="0" value="2.0"></div>
+          <div><label>ارتداد البحري (م)</label><input id="sbN" type="number" step="0.1" min="0" value="2.0"></div>
+          <div><label>ارتداد الشمال (م)</label><input id="sbW" type="number" step="0.1" min="0" value="0"></div>
+        </div>
+      </details>
+      <canvas id="sketch" width="900" height="520" style="width:100%;max-width:900px;margin-top:12px;border:2px solid #c9d3ce;border-radius:12px;background:#fff"></canvas>
+      <div class="hint" id="shapeNote"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="small ghost" id="modeQuick">عرض × عمق (إدخال سريع)</button>
+      </div>
+    </div>
+
+    <div id="quickBox" class="hidden">
+      <div class="grid">
+        <div><label>عرض الأرض (م)</label><input id="plotW" type="number" step="0.05" min="1" value="12.50"></div>
+        <div><label>عمق الأرض (م)</label><input id="plotD" type="number" step="0.05" min="1" value="12.50"></div>
+        <div><label>اتجاه الشارع</label>
+          <select id="streetDir">
+            <option value="south">الشارع جنوب (الواجهة القبلية)</option>
+            <option value="north">الشارع شمال (الواجهة البحرية)</option>
+            <option value="east">الشارع شرق</option>
+            <option value="west">الشارع غرب</option>
+            <option value="none">مفيش واجهة على شارع</option>
+          </select>
+        </div>
+        <div><label>ارتداد أمامي (م)</label><input id="setFront" type="number" step="0.1" min="0" value="0"></div>
+        <div><label>ارتداد خلفي (م)</label><input id="setRear" type="number" step="0.1" min="0" value="2.0"></div>
+        <div><label>ارتداد جانبي شمال/غرب (م)</label><input id="setSide1" type="number" step="0.1" min="0" value="0"></div>
+        <div><label>ارتداد جانبي يمين/شرق (م)</label><input id="setSide2" type="number" step="0.1" min="0" value="2.0"></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="small ghost" id="modeSides">رجوع لضلع ضلع</button></div>
+    </div>
+
+    <details class="adv" id="progBox">
+      <summary>البرنامج والإعدادات (الأرقام الافتراضية جاهزة — مش لازم تلمسها)</summary>
+      <div class="grid" style="margin-top:10px">
+        <div><label>عدد غرف النوم</label><input id="beds" type="number" step="1" min="0" max="10" value="3"></div>
+        <div><label>عدد الحمامات</label><input id="baths" type="number" step="1" min="0" max="8" value="2"></div>
+        <div><label>عدد المطابخ</label><input id="kitchens" type="number" step="1" min="0" max="4" value="1"></div>
+        <div><label>عرض الشارع (م)</label><input id="streetWidth" type="number" step="0.5" min="0" value="20"></div>
+        <div><label>أدوار أرضية</label><input id="floorsGround" type="number" step="1" min="0" max="5" value="1"></div>
+        <div><label>أدوار متكررة</label><input id="floorsRepeat" type="number" step="1" min="0" max="10" value="2"></div>
+        <div><label>نوع المدخل</label>
+          <select id="entranceMode">
+            <option value="separate">مدخل منفصل (فويه ببابين)</option>
+            <option value="through-reception">مدخل عبر الريسبشن (مع تحذير)</option>
+          </select>
+        </div>
+        <div><label>نوع الإنشاء</label>
+          <select id="structure">
+            <option value="bearing">سويسي — حوائط حاملة بدون أعمدة</option>
+            <option value="frame">خرسانة مسلحة بأعمدة</option>
+          </select>
+        </div>
+        <div><label>تثبيت الباب والسلّم</label>
+          <select id="pinStairEnd">
+            <option value="none">حر (المحرك يختار)</option>
+            <option value="left">في الطرف الأول (يمين الواجهة)</option>
+            <option value="right">في الطرف الأخير (شمال الواجهة)</option>
+          </select>
+        </div>
+        <div><label>مكان السلّم</label>
+          <select id="stairPos">
+            <option value="inside">جوّه البيت</option>
+            <option value="outside">بره البيت (في فناء/ارتداد)</option>
+          </select>
+        </div>
+        <div><label>قاعدة القرى (≤175 م² بدون ردود)</label><select id="villageRule"><option value="on" selected>مفعّلة</option><option value="off">مطفية</option></select></div>
+        <div><label>مقاسات الكود للأوض (2.50 م)</label><select id="codeMin"><option value="off" selected>المقاس العملي 2.70</option><option value="on">حد الكود 2.50</option></select></div>
+        <div><label>عرض الطرقة (م)</label><input id="corridorW" type="number" step="0.05" min="0.9" max="1.8" value="1.20"></div>
+        <div><label>عرض بئر المصعد (م)</label><input id="elevatorW" type="number" step="0.05" min="1.1" max="2.5" value="1.60"></div>
+        <div><label>عمق بئر المصعد (م)</label><input id="elevatorD" type="number" step="0.05" min="1.2" max="3.0" value="1.80"></div>
+      </div>
+      <div style="margin-top:14px">
+        <label>فراغات إضافية</label>
+        <div class="chips" id="chips">
+          <label class="chip on"><input type="checkbox" id="reception" checked> ريسبشن / صالة</label>
+          <label class="chip on"><input type="checkbox" id="living" checked> معيشة وسفرة</label>
+          <label class="chip on"><input type="checkbox" id="guestWC" checked> حمام ضيوف</label>
+          <label class="chip"><input type="checkbox" id="ensuite"> حمام رئيسي جوه غرفة النوم</label>
+          <label class="chip"><input type="checkbox" id="elevator"> مصعد</label>
+          <label class="chip on"><input type="checkbox" id="stairs" checked> سلم</label>
+          <label class="chip on"><input type="checkbox" id="lightwell" checked> منور</label>
+          <label class="chip on"><input type="checkbox" id="laundry" checked> غسيل</label>
+          <label class="chip on"><input type="checkbox" id="store" checked> مخزن</label>
+          <label class="chip"><input type="checkbox" id="shop"> محل على الشارع</label>
+          <label class="chip"><input type="checkbox" id="parking"> مدخل سيارة</label>
+          <label class="chip"><input type="checkbox" id="corner"> أرض ناصية (شارعين)</label>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="small ghost" id="btnDemo">حالة الاختبار (٩٫١٠×١٥٫١٠)</button></div>
+    </details>
+  </div>
+
+  <button id="btnGo" class="bigbtn">٢) اطلع المقترح</button>
+
+  <div id="msg"></div>
+
+  <div id="results" class="hidden">
+    <button id="btnPDFBig" class="bigbtn ghost">٣) نزّل PDF</button>
+    <div class="card" id="compCard">
+      <h2 class="big"><span class="stepnum">٣</span> المقترح ومطابقة الطلب</h2>
+      <div id="matchStatus" style="font-weight:700;margin-bottom:8px"></div>
+      <div id="gateNote" class="hint"></div>
+      <div id="whyLine" style="font-weight:700;color:#0b6b4f;margin:8px 0;font-size:15px"></div>
+      <div id="upNote" class="hint" style="margin-bottom:8px"></div>
+      <div style="overflow-x:auto"><table id="compTable"></table></div>
+      <div class="hint">كل فراغ مطلوب: هل اتوفر ولا لأ، وكام، وليه محذوف. ممنوع حذف فراغ مطلوب من غير سبب مكتوب هنا.</div>
+    </div>
+    <div class="card">
+      <div class="tabs" id="tabs"></div>
+      <div id="viewPlan">
+        <div id="entWarn" class="hidden" style="background:#fdecea;border:2px solid #b3261e;color:#b3261e;font-weight:bold;padding:10px;border-radius:8px;margin-bottom:8px;text-align:center">⚠ تنبيه: المدخل عبر الريسبشن — أهل البيت يمرون على الضيوف. الأفضل مدخل منفصل بفويه وبابين.</div>
+        <canvas id="plan" width="1000" height="1320"></canvas>
+        <div id="upperWrap" class="hidden" style="margin-top:14px">
+          <div style="font-weight:800;color:#0b6b4f;font-size:17px;margin:8px 0">الدور الأول</div>
+          <div class="hint" id="upperNote"></div>
+          <canvas id="planUpper" width="1000" height="1100"></canvas>
+          <div class="warn-red hidden" id="upperWarn"></div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div id="view3d" class="hidden">
+        <canvas id="c3d" width="1000" height="820"></canvas>
+        <div class="hint">اسحب بالماوس أو بإصبعك لتدوير المنظور. الأزرق شبابيك والبني أبواب بارتفاع ٢٫١٠ م.</div>
+        <div class="row noprint" style="margin:10px 0"><button class="small ghost" id="btnPNG3D">تحميل صورة 3D</button></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="hint" id="defs"></div>
+      <div class="row noprint" style="margin:12px 0">
+        <button class="small" id="btn2d">مسقط 2D</button>
+        <button class="small" id="btn3d">منظور 3D</button>
+        <button class="small ghost" id="btnDXF">تحميل DXF</button>
+        <button class="small ghost" id="btnPDF">تحميل PDF</button>
+        <button class="small ghost" id="btnPNG">تحميل PNG</button>
+        <button class="small ghost" id="btnJSON">مانيفست JSON</button>
+        <button class="small ghost" id="btnMore">اقتراحات إضافية</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>جدول المساحات</h2>
+      <div style="overflow-x:auto"><table id="areaTable"></table></div>
+    </div>
+    <div class="card">
+      <h2>التحذيرات والملاحظات</h2>
+      <ul class="warn" id="warnList"></ul>
+    </div>
+
+    <div class="card" id="roomsCard">
+      <h2 class="big"><span class="stepnum">٤</span> أوض البيت — افرش كل أوضة</h2>
+      <div class="hint">دي أوض المقترح اللي مختاره بمقاساتها. دوس «افرش» على أي أوضة تفتح مرحلة الفرش بالأثاث والمقاسات والـ3D، وأول ما تخلص ترجع القطع هنا للتكلفة والقص.</div>
+      <div id="roomsTable"></div>
+      <div class="row" id="roomsActions" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card" id="costCard">
+      <h2 class="big"><span class="stepnum">٥</span> التكلفة وقائمة القص</h2>
+      <div class="hint">قايمة الأثاث: اللي فرشته بنفسك بياخد أولوية، والباقي بمقاسات الورشة المبدئية. التكلفة تقديرية للخامات — الأرقام النهائية (ألواح وقص وتوزيع) في مرحلة القص.</div>
+      <div id="costBox"></div>
+      <div class="row" id="costActions" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <div class="foot">مصمم المنازل — أداة تصميم مبدئي، مش بديل عن مهندس معتمد أو رخصة.</div>
+</div>
+
+<script src="logo.js"></script>
+<script src="arch-db.js"></script>
+<script src="patterns.js"></script>
+<script src="layout.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+<script src="plot-link.js"></script>
+<script src="plot-draw.js?v=3"></script>
+<script src="cut/engine.js"></script>
+<script src="one.js?v=1"></script>
+</body>
+</html>

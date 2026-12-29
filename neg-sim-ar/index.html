@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محاكي التفاوض</title>
+<meta name="theme-color" content="#0b6b53">
+<meta name="description" content="تدريب على اعتراضات العملاء بالصوت: تسمع الاعتراض، ترد، تشوف الرد النموذجي والتقييم.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <button id="homeBtn" class="iconbtn" aria-label="الرئيسية">🏠</button>
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🎙️</span>
+      <div class="brandtxt">
+        <b>محاكي التفاوض</b>
+        <small id="topSub">اعتراضات عملاء — تسمع، ترد، وتشوف الفرق</small>
+      </div>
+    </div>
+    <button id="installBtn" class="iconbtn" hidden aria-label="ثبّت التطبيق">⬇️</button>
+  </header>
+
+  <main>
+
+    <!-- الرئيسية -->
+    <section id="home" class="screen">
+      <div class="hero card3d">
+        <h1>اتدرّب على الاعتراض قبل ما تسمعه من عميل</h1>
+        <p>هتسمع اعتراض عميل بصوت. ترد عليه بالكتابة أو بصوتك. بعدها يشتغل رد البائع النموذجي، وتشوف إيه اللي جبته وإيه اللي ناقص.</p>
+        <button id="startRun" class="bigbtn primary">ابدأ المحاكاة كاملة <span class="cnt">٦ اعتراضات</span></button>
+        <div class="hint">الافتتاح ← ٦ اعتراضات ← الإغلاق</div>
+      </div>
+
+      <h2 class="secttl">أو تدرّب على اعتراض واحد</h2>
+      <div id="objGrid" class="grid"></div>
+
+      <div class="info card3d">
+        <div class="inforow"><span>🎧</span><div><b>١٤ مقطع صوتي خفيف</b><small>افتتاح، ٦ اعتراضات، ٦ ردود، وإغلاق — أحادي ٤٨ كيلوبت، من غير موسيقى</small></div></div>
+        <div class="inforow"><span>⚡</span><div><b>بيتحمّل وقت الحاجة</b><small>الصوت بينزل مقطع واحد بس لما تشغله، وبيفضل متخزن على الجهاز بعد كده</small></div></div>
+        <div class="inforow"><span>🧮</span><div><b>تقييم بالقواعد</b><small>بيتقيس اللي ردك غطاه من نقاط الرد النموذجي، من غير أي ذكاء اصطناعي</small></div></div>
+      </div>
+    </section>
+
+    <!-- الجلسة -->
+    <section id="session" class="screen" hidden>
+      <div class="sessionbar">
+        <div class="progline"><i id="progFill"></i></div>
+        <div class="controls">
+          <span id="counter" class="counter">اعتراض ١ من ٦</span>
+          <div class="jump">
+            <input id="jumpInput" type="number" min="1" max="6" inputmode="numeric" aria-label="رقم الاعتراض">
+            <button id="jumpBtn" class="chip">اذهب</button>
+          </div>
+          <button id="speedBtn" class="chip" aria-label="سرعة الصوت">×1</button>
+          <button id="quitBtn" class="chip danger">إنهاء</button>
+        </div>
+      </div>
+      <div id="stage" class="stage"></div>
+    </section>
+
+    <!-- الملخص -->
+    <section id="summary" class="screen" hidden>
+      <div id="summaryBody"></div>
+    </section>
+
+  </main>
+</div>
+
+<audio id="player" preload="auto" playsinline></audio>
+<script src="data.js"></script>
+<script src="eval.js"></script>
+<script src="voice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

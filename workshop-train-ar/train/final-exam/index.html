@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تدريب ختامي: طلب واحد من أوله لآخره</title>
+<style>
+:root{
+  --ink:#1f2328; --muted:#5b6470; --line:#d9dee5; --bg:#f4f6f8; --card:#ffffff;
+  --accent:#1d5c96; --ok:#1c7a4a; --okbg:#e9f6ee; --bad:#a3241f; --badbg:#fbeceb;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic","Traditional Arabic",Tahoma,Arial,sans-serif;
+  font-size:17px; line-height:1.95;
+}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+header.page{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:22px 24px; margin:0 0 18px;
+}
+header.page h1{font-size:26px;margin:0 0 6px;line-height:1.5}
+header.page .sub{color:var(--muted);font-size:15px;margin:0}
+.note{
+  background:#eef4fa;border:1px solid #cfe0f0;border-radius:12px;
+  padding:14px 18px;margin:16px 0 0;font-size:15px;color:#26405c;
+}
+.note p{margin:0 0 8px}
+.note p:last-child{margin:0}
+.stage{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:22px 24px;margin:0 0 16px;
+}
+.stage h2{font-size:20px;margin:0 0 4px;line-height:1.5}
+.skill{color:var(--accent);font-size:14px;margin:0 0 14px}
+.stage p.sc{margin:0 0 10px}
+.stage ul.sc{margin:0 0 10px;padding-inline-start:22px}
+.stage ul.sc li{margin:0 0 6px}
+.q{font-weight:700;margin:16px 0 12px}
+.opts{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;border:0}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;
+  border:1px solid var(--line);border-radius:11px;padding:12px 14px;
+  cursor:pointer;background:#fcfdfe;transition:background .12s,border-color .12s;
+}
+.opt:hover{background:#f2f6fa;border-color:#b9c9d8}
+.opt input{appearance:none;-webkit-appearance:none;margin:7px 0 0;width:20px;height:20px;
+  border:2px solid #9aa6b3;border-radius:50%;flex:0 0 20px;position:relative;background:#fff}
+.opt input:checked{border-color:var(--accent)}
+.opt input:checked::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+.opt .lbl{font-weight:700;color:var(--muted);flex:0 0 auto;min-width:56px}
+.opt .txt{flex:1 1 auto}
+.opt.sel{background:#eef4fa;border-color:#a9c4dc}
+.reviewed .opt{cursor:default}
+.reviewed .opt:hover{background:#fcfdfe;border-color:var(--line)}
+.reviewed .opt.sel:hover{background:#eef4fa;border-color:#a9c4dc}
+.opt.correct,.reviewed .opt.correct:hover{background:var(--okbg);border-color:#9fd0b4}
+.opt.chosen-wrong,.reviewed .opt.chosen-wrong:hover{background:var(--badbg);border-color:#e3b3af}
+.opt.correct input:checked{border-color:var(--ok)}
+.opt.correct input:checked::after{background:var(--ok)}
+.opt.chosen-wrong input:checked{border-color:var(--bad)}
+.opt.chosen-wrong input:checked::after{background:var(--bad)}
+.result{margin-top:14px;border-radius:11px;padding:14px 16px;font-size:15.5px;display:none}
+.result.show{display:block}
+.result.ok{background:var(--okbg);border:1px solid #bfe0cd}
+.result.bad{background:var(--badbg);border:1px solid #ecc9c5}
+.result .head{font-weight:700;margin:0 0 6px}
+.result .head.ok{color:var(--ok)}
+.result .head.bad{color:var(--bad)}
+.result p{margin:0 0 6px}
+.result p:last-child{margin:0}
+.result .ex{font-weight:700}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+.summary{font-size:18px;font-weight:700;margin:0;border-radius:10px}
+.summary:not(:empty){margin:0 0 14px}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:700;border-radius:11px;padding:12px 26px;cursor:pointer;border:1px solid transparent}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:#174c7d}
+button.ghost{background:#fff;color:var(--accent);border-color:#b9c9d8}
+button.ghost:hover{background:#f2f6fa}
+button[hidden]{display:none}
+:focus-visible{outline:3px solid #0b3d63;outline-offset:2px}
+.opt:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,92,150,.28)}
+.reviewed .opt:focus-within{box-shadow:none}
+.mark{margin-inline-start:auto;padding-inline-start:10px;font-weight:700;flex:0 0 auto}
+.opt.correct .mark{color:var(--ok)}
+.opt.chosen-wrong .mark{color:var(--bad)}
+.hint{margin:0;color:var(--bad);font-size:15px}
+.hint:not(:empty){margin:12px 0 0}
+.progress{color:var(--muted);font-size:14px;margin:0 0 0 auto}
+footer.end{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
+@media print{ .controls{display:none} body{background:#fff} .stage{break-inside:avoid} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="page">
+  <h1 id="pageTitle" tabindex="-1">تدريب ختامي: طلب واحد من أوله لآخره</h1>
+  <p class="sub">خمس مراحل، وسؤال واحد في كل مرحلة</p>
+  <div class="note">
+    <p>ده تدريب. الطلب اللي في الملف ده مخترع، وكل موقف فيه مخترع كمان. مفيش عميل حقيقي ولا قطعة حقيقية ولا مكان حقيقي.</p>
+    <p>جاوب الخمس مراحل كلهم الأول، وبعد كده اضغط «راجع إجاباتي» عشان تشوف النتيجة والسبب والتمرين اللي ترجع له لو الإجابة غلط.</p>
+  </div>
+</header>
+<main id="stages"></main>
+<div class="controls">
+  <p class="summary" id="summary" role="status" aria-live="polite" tabindex="-1"></p>
+  <div class="btnrow">
+    <button class="primary" id="reviewBtn" type="button">راجع إجاباتي</button>
+    <button class="ghost" id="resetBtn" type="button" hidden>محاولة جديدة</button>
+    <span class="progress" id="progress">0 من 5</span>
+  </div>
+  <p class="hint" id="hint" role="status" aria-live="polite"></p>
+</div>
+<footer class="end">تدريب داخلي — للإجابة والمراجعة بس</footer>
+</div>
+<noscript><div style="max-width:860px;margin:24px auto;padding:18px 24px;background:#fff;border:1px solid #d9dee5;border-radius:12px;font-family:Tahoma,Arial,sans-serif" dir="rtl">الملف ده محتاج JavaScript شغال في المتصفح عشان يعرض المراحل والأسئلة.</div></noscript>
+<script>
+(function () {
+  "use strict";
+
+  var STAGES = [
+    {
+      n: 1,
+      title: "المرحلة الأولى: كلام العميل أول مرة",
+      skill: "المهارة اللي بتتمرن عليها: فرز كلام العميل.",
+      body: [
+        { p: "العميل جه المصنع أول مرة، ومعه كلام عن أوضة نوم. الأوضة صغيرة، وفيها شباك على ناحية. الدولاب هيتحط على الحيطة اللي قصاد الباب، من الحيطة للحيطة، وجنبه وحدة أدراج." },
+        { p: "وفي آخر اللقاء قال: «الرفوف اللي جوه هيتحط عليها البطاطين والأغراض التقيلة، والباقي مش فارق معايا، إنتو أعرف باللي يخليها تستحمل.»" }
+      ],
+      q: "كلام العميل الأخير ده يتفرز على أنه إيه؟",
+      opts: [
+        "حاجة ثابتة.",
+        "تفضيل قابل للتفاوض.",
+        "قرار فني مش بيتاخد قبل المراجعة."
+      ],
+      correct: 2,
+      why: "العميل قرر إيه اللي هيتحط على الرفوف، وساب اللي يخليها تستحمل. القرار ده مش قراره ومش قرار البائع، وبيتاخد في مراجعة فنية جوه المصنع قبل التنفيذ.",
+      exercise: "تدريب فرز كلام العميل قبل تسعير الأثاث"
+    },
+    {
+      n: 2,
+      title: "المرحلة الثانية: حدود العرض المكتوب",
+      skill: "المهارة اللي بتتمرن عليها: كتابة حدود الاتفاق في العرض.",
+      body: [
+        { p: "بعد اللقاء، البائع كتب ورقة العرض للطلب ده: الدولاب من الحيطة للحيطة، ووحدة الأدراج جنبه، والتقسيم الداخلي مكتوب بالنص." },
+        { p: "وفضل حاجتين لسه ما اتكتبوش في الورقة:" },
+        { ul: [
+          "العميل عنده دولاب قديم في الأوضة وعايز يتفك ويتشال. المصنع مش بيعمل الشغل ده، والعميل والبائع اتفقوا إنه يبقى بره العرض.",
+          "قضيب التعليق جوه الدولاب: العميل لسه ما قررش عايزه ولا لأ."
+        ] }
+      ],
+      q: "الحاجتين دول يتكتبوا في ورقة العرض إزاي؟",
+      opts: [
+        "فك الدولاب القديم يتكتب في الورقة بالنص إنه بره حدود العرض، وقضيب التعليق يتساب في قوسين فاضيين لحد ما يتقرر.",
+        "فك الدولاب القديم يتساب من غير سطر خالص، وقضيب التعليق يتكتب جوّه العرض عشان ما يتنسيش.",
+        "الاتنين يتكتبوا جوّه العرض، والتفاصيل تتظبط وقت الشغل."
+      ],
+      correct: 0,
+      why: "اللي بره العرض لازم يتكتب بره بالاسم، والسكوت عنه بيسيبه يتحسب جوّه من غير ما حد قرر. والقضيب لسه ما اتقررش، فمكانه قوسين فاضيين، ومش داخل لحد ما يتكتب.",
+      exercise: "تدريب كتابة حدود الاتفاق في عرض السعر"
+    },
+    {
+      n: 3,
+      title: "المرحلة الثالثة: عرضين لنفس الطلب",
+      skill: "المهارة اللي بتتمرن عليها: مقارنة عرضين بعد ما يتوقفوا على أرض واحدة.",
+      body: [
+        { p: "العميل رجع للمصنع ومعاه عرضين وصله لنفس الطلب ده." },
+        { p: "العرض الأول: الدولاب مكتوب على المقاس اللي اتقاس في الأوضة، والخامة والدهان والمقابض مكتوبين بالنص، والتقسيم الداخلي مكتوب جوّه العرض." },
+        { p: "العرض التاني: مكتوب «على المقاس» من غير المقاس اللي اتبنى عليه، والخامة مكتوبة بكلام عام، ومكتوب بالنص إن الرفوف والأدراج الداخلية مش داخلة في العرض." },
+        { p: "وسطر السعر مكتوب في الاتنين، وواحد فيهم أعلى من التاني، والفرق مش مفسر في أي سطر." }
+      ],
+      q: "قبل ما تقارن سطر السعر في العرضين، تعمل إيه؟",
+      opts: [
+        "تقارن السطرين على طول، لأن الاتنين لنفس الطلب.",
+        "تطلب من الاتنين عرض على نفس المقاس ونفس المحتويات، وبعد كده تقارن.",
+        "تاخد العرض اللي سطره أقل، لأن الأقل هو الأوفر."
+      ],
+      correct: 1,
+      why: "العرضين مش واقفين على أرض واحدة. واحد فيهم التقسيم الداخلي والخامة مكتوبين، والتاني شايل الرفوف والأدراج الداخلية بره العرض. والسعر لوحده مش بيقول حاجة قبل ما المقاس والخامة واللي جوّه يبقوا واحد في الاتنين.",
+      exercise: "تدريب مقارنة عرضين لنفس القطعة"
+    },
+    {
+      n: 4,
+      title: "المرحلة الرابعة: الرسمة على الطلب المكتوب",
+      skill: "المهارة اللي بتتمرن عليها: مراجعة الرسمة على الطلب قبل الشغل.",
+      body: [
+        { p: "الطلب المكتوب اتحول لرسمة واجهة. في الطلب مكتوب إن وحدة الأدراج واقفة جنب الدولاب على ناحية الباب، بعيد عن الشباك." },
+        { p: "الرسمة بتبيّن وحدة الأدراج على ناحية الشباك، والدولاب نفسه مرسوم زي ما هو في الطلب." },
+        { p: "الرسمة والطلب قدامك سوا على نفس الورقة." }
+      ],
+      q: "الفرق ده تعمل فيه إيه؟",
+      opts: [
+        "الشغل يمشي، والفرق يتظبط في المصنع من غير ما يتكتب في حاجة.",
+        "نمشي على الرسمة، لأنها الأحدث.",
+        "المكان يتحدد في نسخة واحدة، ويتكتب فيه نفس الكلام في الطلب وفي الرسمة، والرسمة تتظبط على اللي اتحدد، والشغل يستنى لحد ما ده يحصل."
+      ],
+      correct: 2,
+      why: "الفرق في مكان وحدة الأدراج بيتحدد في نسخة واحدة، وتتكتب فيه نفس الكلام في الطلب وفي الرسمة. والشغل ما يبدأش على نسختين بيقولوا حاجتين مختلفين.",
+      exercise: "تدريب مراجعة الرسمة على الطلب المكتوب"
+    },
+    {
+      n: 5,
+      title: "المرحلة الخامسة: الفحص وقت القبول",
+      skill: "المهارة اللي بتتمرن عليها: فحص القطعة بعد ما تخلص، وتسليم الورقة للفني.",
+      body: [
+        { p: "الدولاب ووحدة الأدراج خلصوا، وواقفين في مكان التجميع جوه المصنع. معاك ورقة الطلب، ومطلوب منك تبص على القطعتين وتكتب اللي شفته." },
+        { p: "بتبص على القطعة وهي واقفة في مكانها، وبعد كده بتفتح درج من أدراج الوحدة فتحة عادية واحدة، زي أي حد بيفتحه. الدرج بيحتاج زقّة خفيفة عشان يتحرك، والباب اللي جنبه بيحك من تحت شوية، وجانب من القطعة باين إنه مش واقف على الأرض زي باقي القطعة." }
+      ],
+      q: "تعمل إيه بعد كده؟",
+      opts: [
+        "تزق الدرج وتشد الباب شوية لحد ما يتحركوا عادي، وتظبط الجانب اللي مش على الأرض، وبعد كده تكتب إن القطعة خلصت.",
+        "توقف الاستعمال، وتكتب اللي شفته بالعين زي ما هو، من غير سبب ومن غير حكم، وتسلم الورقة للفني.",
+        "تحط حاجة تقيلة في الدرج وتشوف هيستحمل ولا لأ، وتقرر لوحدك."
+      ],
+      correct: 1,
+      why: "إنت بتشوف، وبتكتب، وبتسلم. الدرج اللي بيحتاج زقة، والباب اللي بيحك، والجانب اللي مش على الأرض، دول حاجات الفني هو اللي يحكم فيها. والاستعمال يقف عندك، وما فيش زق ولا شد ولا تحميل ولا تظبيط.",
+      exercise: "تدريب فحص القطعة بعد ما تخلص"
+    }
+  ];
+
+  var LABELS = ["الأول", "التاني", "التالت"];
+
+  var stagesEl = document.getElementById("stages");
+  var reviewBtn = document.getElementById("reviewBtn");
+  var resetBtn = document.getElementById("resetBtn");
+  var summary = document.getElementById("summary");
+  var hint = document.getElementById("hint");
+  var progress = document.getElementById("progress");
+  var controls = document.querySelector(".controls");
+  var pageTitle = document.getElementById("pageTitle");
+  var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  function motion() {
+    return (reduceMotion && reduceMotion.matches) ? "auto" : "smooth";
+  }
+
+  STAGES.forEach(function (st) {
+    var sec = document.createElement("section");
+    sec.className = "stage";
+    sec.id = "stage-" + st.n;
+
+    var h = document.createElement("h2");
+    h.id = "stage-" + st.n + "-title";
+    h.textContent = st.title;
+    sec.appendChild(h);
+
+    var sk = document.createElement("p");
+    sk.className = "skill";
+    sk.textContent = st.skill;
+    sec.appendChild(sk);
+
+    st.body.forEach(function (b) {
+      if (b.p) {
+        var p = document.createElement("p");
+        p.className = "sc";
+        p.textContent = b.p;
+        sec.appendChild(p);
+      }
+      if (b.ul) {
+        var ul = document.createElement("ul");
+        ul.className = "sc";
+        b.ul.forEach(function (t) {
+          var li = document.createElement("li");
+          li.textContent = t;
+          ul.appendChild(li);
+        });
+        sec.appendChild(ul);
+      }
+    });
+
+    var q = document.createElement("p");
+    q.className = "q";
+    q.id = "stage-" + st.n + "-q";
+    q.textContent = st.q;
+    sec.appendChild(q);
+
+    var opts = document.createElement("div");
+    opts.className = "opts";
+    opts.setAttribute("role", "radiogroup");
+    opts.setAttribute("aria-labelledby",
+      "stage-" + st.n + "-title stage-" + st.n + "-q");
+
+    st.opts.forEach(function (text, i) {
+      var lab = document.createElement("label");
+      lab.className = "opt";
+      lab.setAttribute("data-opt", String(i));
+
+      var input = document.createElement("input");
+      input.type = "radio";
+      input.name = "stage-" + st.n;
+      input.value = String(i);
+
+      var lbl = document.createElement("span");
+      lbl.className = "lbl";
+      lbl.textContent = LABELS[i];
+
+      var txt = document.createElement("span");
+      txt.className = "txt";
+      txt.textContent = text;
+
+      lab.appendChild(input);
+      lab.appendChild(lbl);
+      lab.appendChild(txt);
+      opts.appendChild(lab);
+    });
+
+    sec.appendChild(opts);
+
+    var res = document.createElement("div");
+    res.className = "result";
+    res.id = "result-" + st.n;
+    sec.appendChild(res);
+
+    stagesEl.appendChild(sec);
+  });
+
+  function answers() {
+    return STAGES.map(function (st) {
+      var el = document.querySelector('input[name="stage-' + st.n + '"]:checked');
+      return el ? Number(el.value) : null;
+    });
+  }
+
+  function updateProgress() {
+    var a = answers();
+    var done = a.filter(function (v) { return v !== null; }).length;
+    progress.textContent = done + " من " + STAGES.length;
+  }
+
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.type === "radio") {
+      var group = document.querySelectorAll('input[name="' + e.target.name + '"]');
+      Array.prototype.forEach.call(group, function (inp) {
+        inp.closest(".opt").classList.toggle("sel", inp.checked);
+      });
+      hint.textContent = "";
+      hint.classList.remove("show");
+      updateProgress();
+    }
+  });
+
+  function review() {
+    var a = answers();
+    var firstMissing = a.indexOf(null);
+
+    if (firstMissing !== -1) {
+      var missing = [];
+      a.forEach(function (v, i) { if (v === null) { missing.push(STAGES[i].title); } });
+      hint.textContent = "جاوب الخمس مراحل الأول عشان تشوف النتيجة. لسه فاضل: " + missing.join("، ") + ".";
+      hint.classList.add("show");
+      var target = document.getElementById("stage-" + STAGES[firstMissing].n);
+      var firstInput = document.querySelector('input[name="stage-' + STAGES[firstMissing].n + '"]');
+      if (target) { target.scrollIntoView({ behavior: motion(), block: "start" }); }
+      if (firstInput) { firstInput.focus({ preventScroll: true }); }
+      return;
+    }
+
+    hint.textContent = "";
+    hint.classList.remove("show");
+
+    var score = 0;
+
+    STAGES.forEach(function (st, i) {
+      var chosen = a[i];
+      var ok = chosen === st.correct;
+      if (ok) { score++; }
+
+      var res = document.getElementById("result-" + st.n);
+      res.textContent = "";
+      res.className = "result show " + (ok ? "ok" : "bad");
+
+      var head = document.createElement("p");
+      head.className = "head " + (ok ? "ok" : "bad");
+      head.textContent = ok ? "إجابة صحيحة." : "إجابة غلط. الإجابة الصح هي " + LABELS[st.correct] + ".";
+      res.appendChild(head);
+
+      var why = document.createElement("p");
+      why.className = "why";
+      why.textContent = "ليه: " + st.why;
+      res.appendChild(why);
+
+      if (!ok) {
+        var ex = document.createElement("p");
+        ex.className = "ex";
+        ex.textContent = "ترجع لـ: " + st.exercise;
+        res.appendChild(ex);
+      }
+
+      var inputs = document.querySelectorAll('input[name="stage-' + st.n + '"]');
+      Array.prototype.forEach.call(inputs, function (inp) {
+        var lab = inp.closest(".opt");
+        var idx = Number(inp.value);
+        lab.classList.toggle("correct", idx === st.correct);
+        lab.classList.toggle("chosen-wrong", !ok && idx === chosen);
+        var old = lab.querySelector(".mark");
+        if (old) { old.parentNode.removeChild(old); }
+        if (idx === st.correct || (!ok && idx === chosen)) {
+          var mark = document.createElement("span");
+          mark.className = "mark";
+          mark.setAttribute("aria-hidden", "true");
+          mark.textContent = idx === st.correct ? "\u2713" : "\u2717";
+          lab.appendChild(mark);
+        }
+        inp.disabled = true;
+      });
+
+      document.getElementById("stage-" + st.n).classList.add("reviewed");
+    });
+
+    summary.textContent = "نتيجتك: " + score + " من " + STAGES.length +
+      (score === STAGES.length ? " — كل الإجابات صح." : ".");
+    summary.classList.add("show");
+
+    reviewBtn.hidden = true;
+    resetBtn.hidden = false;
+
+    summary.focus({ preventScroll: true });
+    if (controls) { controls.scrollIntoView({ behavior: motion(), block: "start" }); }
+  }
+
+  function reset() {
+    STAGES.forEach(function (st) {
+      var res = document.getElementById("result-" + st.n);
+      res.textContent = "";
+      res.className = "result";
+
+      var inputs = document.querySelectorAll('input[name="stage-' + st.n + '"]');
+      Array.prototype.forEach.call(inputs, function (inp) {
+        inp.checked = false;
+        inp.disabled = false;
+        var lab = inp.closest(".opt");
+        lab.classList.remove("correct", "chosen-wrong", "sel");
+        var old = lab.querySelector(".mark");
+        if (old) { old.parentNode.removeChild(old); }
+      });
+
+      document.getElementById("stage-" + st.n).classList.remove("reviewed");
+    });
+
+    summary.textContent = "";
+    summary.classList.remove("show");
+    hint.textContent = "";
+    hint.classList.remove("show");
+
+    reviewBtn.hidden = false;
+    resetBtn.hidden = true;
+
+    updateProgress();
+    if (pageTitle) { pageTitle.focus({ preventScroll: true }); }
+    window.scrollTo({ top: 0, behavior: motion() });
+  }
+
+  reviewBtn.addEventListener("click", review);
+  resetBtn.addEventListener("click", reset);
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>

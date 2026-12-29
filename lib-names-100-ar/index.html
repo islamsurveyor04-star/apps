@@ -1,0 +1,17 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>١٠٠ اسم أطفال</title><meta name="theme-color" content="#0b6b5c"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b5c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="١٠٠ اسم"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body><div id="root"></div><script src="app.js"></script><script>(function(){
+  var KEY='sim-pos-names100';
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({y:window.scrollY||0,ts:Date.now()}))}catch(e){}}
+  function restore(){var s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!s)return;
+    setTimeout(function(){try{window.scrollTo(0,s.y||0)}catch(e){}},700);
+    setTimeout(function(){try{window.scrollTo(0,s.y||0)}catch(e){}},1600);}
+  window.addEventListener('scroll',function(){clearTimeout(window.__st);window.__st=setTimeout(save,250)},{passive:true});
+  window.addEventListener('load',function(){setTimeout(function(){
+    restore();
+    if(document.getElementById('simReset'))return;
+    var b=document.createElement('button');b.id='simReset';b.type='button';b.textContent='\u21ba \u0645\u0646 \u0627\u0644\u0623\u0648\u0644';
+    b.style.cssText='position:fixed;bottom:16px;left:14px;z-index:99999;padding:12px 16px;border-radius:16px;border:0;background:#1d6a60;color:#fff;font-family:inherit;font-size:16px;font-weight:700;box-shadow:0 4px 14px #0f3d3a55';
+    b.onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};
+    document.body.appendChild(b);
+  },300);});
+})();</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script></body></html>

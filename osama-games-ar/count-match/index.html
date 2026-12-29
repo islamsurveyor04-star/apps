@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اقرأ العدد واختار الكمية</title>
+<style>
+  :root{
+    --ink:#11161c; --muted:#4c5763; --line:#c9d2dc; --bg:#ffffff;
+    --ok:#1b6b3a; --okbg:#eaf6ee; --dot:#123; --focus:#0b4f9c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:19px; line-height:1.7;
+    padding:18px 16px 40px; max-width:640px; margin:0 auto;
+  }
+  h1{font-size:23px; margin:0 0 6px}
+  .lead{color:var(--muted); font-size:16.5px; margin:0 0 14px}
+  .bar{
+    font-size:16px; color:var(--muted);
+    border-bottom:1px solid var(--line);
+    padding-bottom:8px; margin-bottom:12px;
+  }
+  .bar b{color:var(--ink)}
+  .target{
+    border:2px solid var(--line); border-radius:14px;
+    padding:10px 14px; margin:0 0 8px; text-align:center;
+  }
+  .targetlabel{margin:0; font-size:15px; color:var(--muted)}
+  .number{font-size:56px; font-weight:700; margin:0; line-height:1.15}
+  .hintline{font-size:16px; color:var(--muted); margin:8px 0 14px}
+  .choices{display:grid; gap:14px}
+  .opt{
+    border:2px solid var(--line); border-radius:14px;
+    padding:12px; background:#fff;
+  }
+  .opt.ok{border-color:var(--ok); background:var(--okbg)}
+  .opt.tried{border-style:dashed; background:#f2f5f9}
+  .dots{
+    margin:0 0 10px; padding:0;
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
+  }
+  .dotcell{display:block}
+  .dot{
+    display:block; width:26px; height:26px; border-radius:50%;
+    background:var(--dot);
+  }
+  .pick{
+    display:block; width:100%; min-height:60px; padding:10px 16px;
+    font:inherit; font-size:19px; font-weight:700; text-align:center;
+    color:#fff; background:#123; border:2px solid #123; border-radius:12px; cursor:pointer;
+  }
+  .pick:hover{background:#1d2b3a}
+  .pick:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .pick[aria-disabled="true"]{cursor:default; opacity:.75}
+  .opt.ok .pick{background:var(--ok); border-color:var(--ok)}
+  .state{margin:8px 0 0; min-height:22px; font-size:16px; font-weight:600; text-align:center}
+  .opt.ok .state{color:var(--ok)}
+  .opt.tried .state{color:var(--muted)}
+  .fb{
+    margin:14px 0 0; padding:12px 14px; border-radius:12px; min-height:26px;
+    font-size:17px; border:1px solid transparent;
+  }
+  .fb:empty{display:none}
+  .fb.hint{background:#f2f5f9; border-color:var(--line)}
+  .fb.good{background:var(--okbg); border-color:var(--ok)}
+  .fb.reveal{background:#f7f9fb; border-color:var(--line)}
+  .fb .why{display:block; margin-top:6px; color:var(--muted); font-size:16.5px}
+  .actions{margin:16px 0 0; display:grid; gap:10px}
+  .btn{
+    min-height:60px; padding:12px 18px; font:inherit; font-size:20px; font-weight:700;
+    border-radius:12px; border:2px solid #123; background:#123; color:#fff; cursor:pointer;
+  }
+  .btn:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .btn.ghost{background:#fff; color:#123; border-color:#123}
+  .btn[hidden]{display:none}
+  .foot{margin:24px 0 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:14.5px}
+  .sr{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+</style>
+</head>
+<body>
+
+<h1>اقرأ العدد واختار الكمية</h1>
+<p class="lead">شوف العدد فوق، وبعدين اختار الشكل اللي فيه نفس عدد الدوائر.</p>
+
+<div class="bar" id="roundlbl">الجولة <b>١</b> من <b>٣</b></div>
+
+<div class="target">
+  <p class="targetlabel">العدد</p>
+  <p class="number" id="number" aria-live="polite">—</p>
+</div>
+
+<p class="hintline" id="hintline">عدّ الدوائر في كل شكل، واختار اللي فيه نفس العدد.</p>
+
+<div class="choices" id="choices"></div>
+
+<div class="fb" id="fb" role="status" aria-live="polite"></div>
+
+<div class="actions">
+  <button class="btn" id="next" type="button" hidden>الجولة اللي بعدها</button>
+  <button class="btn" id="again" type="button" hidden>العب تاني</button>
+</div>
+
+<p class="foot">الصفحة دي شغالة لوحدها على جهازك: مفيش صور، ولا صوت، ولا وقت، ولا إنترنت، ومفيش حاجة بتتسجل.</p>
+
+<script>
+(function(){
+  "use strict";
+
+  var ARABIC = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  var ORD = ["الأول","التاني","التالت"];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARABIC[+d]; }); }
+
+  function dots(n){ return n === 2 ? "دائرتين" : ar(n) + " دوائر"; }
+
+  function shuffled(a){
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
+
+  var el = {
+    roundlbl: document.getElementById("roundlbl"),
+    number: document.getElementById("number"),
+    hintline: document.getElementById("hintline"),
+    choices: document.getElementById("choices"),
+    fb: document.getElementById("fb"),
+    next: document.getElementById("next"),
+    again: document.getElementById("again")
+  };
+
+  var rounds = [], idx = 0, wrongHere = 0, answered = false;
+
+  function setFeedback(kind, main, why){
+    el.fb.className = "fb " + kind;
+    el.fb.textContent = main;
+    if (why){
+      var s = document.createElement("span");
+      s.className = "why";
+      s.textContent = why;
+      el.fb.appendChild(s);
+    }
+  }
+  function clearFeedback(){ el.fb.className = "fb"; el.fb.textContent = ""; }
+
+  // three distinct targets out of ٢..٦ for this play
+  function newRounds(){
+    var pool = shuffled([2,3,4,5,6]).slice(0,3);
+    return pool.map(function(target){
+      var others = shuffled([2,3,4,5,6].filter(function(n){ return n !== target; })).slice(0,2);
+      return { target: target, counts: shuffled([target].concat(others)) };
+    });
+  }
+
+  function render(){
+    var r = rounds[idx];
+    answered = false; wrongHere = 0;
+    clearFeedback();
+    el.next.hidden = true; el.again.hidden = true;
+    el.hintline.hidden = false;
+    el.next.textContent = (idx === rounds.length - 1) ? "خلصنا" : "الجولة اللي بعدها";
+    el.roundlbl.innerHTML = "الجولة <b>" + ar(idx + 1) + "</b> من <b>" + ar(rounds.length) + "</b>";
+    el.number.textContent = ar(r.target);
+
+    el.choices.textContent = "";
+    r.counts.forEach(function(count, i){
+      var opt = document.createElement("div");
+      opt.className = "opt";
+      opt.setAttribute("data-i", String(i));
+
+      var group = document.createElement("div");
+      group.className = "dots";
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", "الشكل " + ORD[i]);
+      for (var k = 0; k < count; k++){
+        var cell = document.createElement("span");
+        cell.className = "dotcell";
+        var dot = document.createElement("span");
+        dot.className = "dot";
+        dot.setAttribute("aria-hidden", "true");
+        var word = document.createElement("span");
+        word.className = "sr";
+        word.textContent = "دائرة";
+        cell.appendChild(dot);
+        cell.appendChild(word);
+        group.appendChild(cell);
+      }
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pick";
+      btn.setAttribute("data-count", String(count));
+      btn.setAttribute("data-i", String(i));
+      btn.textContent = "اختار الشكل " + ORD[i];
+      btn.addEventListener("click", function(){ pick(opt, btn, r); });
+
+      var state = document.createElement("p");
+      state.className = "state";
+
+      opt.appendChild(group);
+      opt.appendChild(btn);
+      opt.appendChild(state);
+      el.choices.appendChild(opt);
+    });
+
+    var first = el.choices.querySelector(".pick");
+    if (first) first.focus();
+  }
+
+  function optName(i){ return "الشكل " + ORD[i]; }
+
+  function pick(opt, btn, r){
+    if (answered || btn.getAttribute("aria-disabled") === "true") return;
+    var count = +btn.getAttribute("data-count");
+
+    if (count === r.target){
+      answered = true;
+      opt.classList.add("ok");
+      opt.querySelector(".state").textContent = "✓ صح";
+      lockAll();
+      setFeedback("good", "صح ✓ العدد " + ar(r.target) + "، و" + optName(+opt.getAttribute("data-i")) + " فيه " + dots(count) + ".",
+        "عدّيت الدوائر ولقيت نفس العدد اللي فوق.");
+      el.next.hidden = false;
+      el.next.focus();
+      return;
+    }
+
+    wrongHere++;
+    opt.classList.add("tried");
+    btn.setAttribute("aria-disabled", "true");
+    opt.querySelector(".state").textContent = "جرّب تاني";
+
+    if (wrongHere === 1){
+      setFeedback("hint", "مش ده. عدّ الدوائر في كل شكل بالراحة، وشوف أنهي شكل فيه " + dots(r.target) + " بالظبط.");
+      var firstLeft = el.choices.querySelector('.pick:not([aria-disabled="true"])');
+      if (firstLeft) firstLeft.focus();
+      return;
+    }
+
+    answered = true;
+    Array.prototype.forEach.call(el.choices.querySelectorAll(".opt"), function(o){
+      var b = o.querySelector(".pick");
+      if (+b.getAttribute("data-count") === r.target){
+        o.classList.add("ok");
+        o.querySelector(".state").textContent = "✓ صح";
+      }
+    });
+    lockAll();
+    setFeedback("reveal", "الشكل الصح هو اللي فيه " + dots(r.target) + ".", "عدّ الدوائر في الشكل الأخضر: هتلاقي " + dots(r.target) + ".");
+    el.next.hidden = false;
+    el.next.focus();
+  }
+
+  function lockAll(){
+    Array.prototype.forEach.call(el.choices.querySelectorAll(".pick"), function(b){
+      b.setAttribute("aria-disabled", "true");
+    });
+  }
+
+  el.next.addEventListener("click", function(){
+    if (idx < rounds.length - 1){
+      idx++;
+      render();
+      return;
+    }
+    el.choices.textContent = "";
+    el.number.textContent = "خلصت ✓";
+    el.hintline.hidden = true;
+    el.roundlbl.textContent = "التلات جولات خلصوا";
+    setFeedback("good", "برافو، خلصت التلات جولات.", "لو حبيت تلعب تاني، الأعداد والترتيب بيتغيّروا كل مرة.");
+    el.next.hidden = true;
+    el.again.hidden = false;
+    el.again.focus();
+  });
+
+  el.again.addEventListener("click", function(){
+    rounds = newRounds();
+    idx = 0;
+    render();
+  });
+
+  rounds = newRounds();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قاعدة البيانات — المصفوفة</title>
+<meta name="theme-color" content="#eefaf3">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{color-scheme:only light;
+ --bg1:#eefaf3; --bg2:#dcf5e8; --card:#ffffff; --card2:#f2fdf7;
+ --line:rgba(6,60,42,.12); --txt:#07281d; --muted:#3f6f5c;
+ --accent:#0f9d58; --accent2:#0b7c45; --gold:#b8860b; --red:#c0392b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{color-scheme:only light;background:#eefaf3}
+body{font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif;
+ background:radial-gradient(1200px 700px at 50% -10%, var(--bg2), var(--bg1) 70%);
+ color:var(--txt);min-height:100vh;padding:14px 12px calc(24px + env(safe-area-inset-bottom));line-height:1.6}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:20px;margin:0 0 2px}
+.sub{color:var(--muted);font-size:12px;margin:0}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+ border-radius:16px;padding:14px;box-shadow:0 14px 30px rgba(6,60,42,.18)}
+.gate{max-width:420px;margin:12vh auto 0;text-align:center}
+.gate .logo{font-size:22px;font-weight:700;margin-bottom:6px}
+.gate p{color:var(--muted);font-size:13px;margin:0 0 14px}
+input[type=password],input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);
+ background:rgba(6,60,42,.05);color:var(--txt);font-size:16px;font-family:inherit;text-align:center}
+input:focus{outline:none;border-color:var(--accent)}
+button{font-family:inherit;font-size:15px;border:0;border-radius:12px;padding:12px 16px;cursor:pointer}
+.big{width:100%;margin-top:12px;background:var(--accent);color:#ffffff;font-weight:700}
+.big:active{background:var(--accent2)}
+.rem{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:12px;color:var(--muted);font-size:12px}
+.err{color:var(--red);font-size:13px;margin-top:10px;min-height:18px}
+.hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hdr .grow{flex:1}
+.lock{background:rgba(6,60,42,.05);color:var(--muted);border:1px solid var(--line);font-size:12px;padding:8px 12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;background:rgba(6,60,42,.045);border:1px solid var(--line);color:var(--muted);
+ padding:8px 14px;border-radius:999px;font-size:13px}
+.tab.on{background:var(--accent);color:#ffffff;border-color:var(--accent);font-weight:700}
+.sec{margin:0 0 10px}
+.sec h2{font-size:14px;color:var(--gold);margin:0 0 8px;font-weight:700}
+.ent{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ent:last-child{border-bottom:0}
+.et{color:var(--accent);font-size:12px;min-width:44px;text-align:left;padding-top:2px;font-variant-numeric:tabular-nums}
+.eb{flex:1;min-width:0}
+.etx{font-size:14px;white-space:pre-wrap;word-break:break-word}
+.ech{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:3px}
+.chip{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(15,157,88,.12);color:var(--accent);border:1px solid rgba(15,157,88,.25)}
+.chip.ph{background:rgba(255,209,102,.12);color:var(--gold);border-color:rgba(255,209,102,.3)}
+.chip.kd{background:rgba(6,60,42,.05);color:var(--muted);border-color:var(--line)}
+.day{margin:14px 0 4px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.ac{background:rgba(6,60,42,.045);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.ac .t{font-size:14px;font-weight:700;margin-bottom:2px}
+.ac .m{font-size:11px;color:var(--muted)}
+.ac .l{font-size:12px;color:var(--txt);opacity:.85;margin-top:6px;white-space:pre-wrap;word-break:break-word}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-start:6px;vertical-align:middle}
+.ok{background:var(--accent)} .warn{background:var(--gold)} .bad{background:var(--red)}
+.warnline{background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.3);color:var(--gold);
+ border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.cm{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.cm:last-child{border-bottom:0}
+.cm .box{width:18px;height:18px;border-radius:5px;border:2px solid var(--accent);flex:0 0 auto;margin-top:3px}
+.cm.closed .box{background:var(--accent)}
+.cm.closed .txt{color:var(--muted);text-decoration:line-through}
+.cm .txt{font-size:14px}
+.cm .meta{font-size:11px;color:var(--muted);margin-top:2px}
+.kv{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--gold);min-width:96px;flex:0 0 auto;font-size:12px}
+.kv .v{white-space:pre-wrap;word-break:break-word}
+.search{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(6,60,42,.05);
+ color:var(--txt);font-size:14px;font-family:inherit;margin-bottom:10px;text-align:right}
+.foot{color:var(--muted);font-size:11px;text-align:center;margin-top:16px;opacity:.75}
+/* HARD-LIGHT */
+html,body{background-color:#eefaf3;color:#07281d}
+.card{background-color:#ffffff}
+input{background-color:#f7fbf9;color:#07281d}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="app">
+  <div class="hdr">
+    <div class="grow">
+      <h1>قاعدة البيانات</h1>
+      <p class="sub" id="built"></p>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+  <div class="foot">قاعدة البيانات بتتحدث لوحدها من سجل المصفوفة · مفتوحة على طول من غير كلمة سر</div>
+</div>
+
+</div>
+
+<script type="application/json" id="p">{"v":1,"built":"2026-12-19T20:06:54+02:00","today":"2026-12-19","raw":[{"id":"r00013","ts":"2026-12-19T20:06:53.965858+02:00","logged_at":"2026-12-19T20:06:53.965881+02:00","text":"سؤال المسا ١٩ ديسمبر: مفيش سؤال منفصل — اتحول لبند في تقرير ٦ الصبح (آخر تسجيل في الشغل والفلوس ٧ ديسمبر).","areas":["none"],"source":"main","phone":false,"kind":"note"},{"id":"r00012","ts":"2026-12-18T20:06:05.579737+02:00","logged_at":"2026-12-18T20:06:05.579758+02:00","text":"سؤال المسا ١٨ ديسمبر: اتخطى عن قصد — إسلام كان شغال في المخطط وردود العملاء، وعنده ٤ أسئلة مرقّمة مفتوحة. السؤال اتحول لبند في تقرير ٦ الصبح.","areas":["none"],"source":"main","phone":false,"kind":"note"},{"id":"r00011","ts":"2026-12-17T20:06:52.801309+02:00","logged_at":"2026-12-17T20:06:52.801328+02:00","text":"سؤال المسا ١٧ ديسمبر: اتخطى عن قصد — إسلام عنده ٥ أسئلة مفتوحة من العصر مردش على ولا واحد، وآخر رسالة منه ٤:٤٣م، وفي ضغط فلوس. السؤال وقتها كان هيبقى ضغط مش متابعة.","areas":["none"],"source":"main","phone":false,"kind":"note"},{"id":"r00010","ts":"2026-12-08T11:46:00+02:00","logged_at":"2026-12-08T11:47:11.346198+02:00","text":"تحديث ورقة «أفضل نسخة من حياتي»:\n- الدين: ٠ من ٥\n- العمل والفلوس: ٠ من ٥\n- الصحة: ٠ من ٥\n- الحالة النفسية: ٠ من ٥\n- العلاقات الاجتماعية: ٠ من ٥\n- الثقافة: ٠ من ٥\n- المظهر: ٠ من ٥\n\nالإجمالي: ٠ من ٣٥.\nالمطلوب: ١) سجّل اللي خلصته في قاعدة بيانات المصفوفة. ٢) حدّث الورقة على أساسه. ٣) ضيف مهمة في المهمات لأي خطوة جاية محتاجة متابعة. ٤) اربط التحديث بالمصفوفة.","areas":["none"],"source":"main","phone":true,"kind":"button_snapshot"},{"id":"r00009","ts":"2026-12-08T11:33:27.738967+02:00","logged_at":"2026-12-08T11:33:27.739091+02:00","text":"تعديل: تحديث الزرار (button_snapshot) بيتسجل على none كخط أساس، مش نشاط في المجالات، عشان تحذيرات الفجوات تفضل حقيقية.","areas":["none"],"source":"main","phone":false,"kind":"correction"},{"id":"r00008","ts":"2026-12-08T11:32:00+02:00","logged_at":"2026-12-08T11:32:54.326356+02:00","text":"تحديث ورقة «أفضل نسخة من حياتي»:\n- الدين: ٠ من ٥\n- العمل والفلوس: ٠ من ٥\n- الصحة: ٠ من ٥\n- الحالة النفسية: ٠ من ٥\n- العلاقات الاجتماعية: ٠ من ٥\n- الثقافة: ٠ من ٥\n- المظهر: ٠ من ٥\n\nالإجمالي: ٠ من ٣٥.\nالمطلوب: ١) سجّل اللي خلصته في قاعدة بيانات المصفوفة. ٢) حدّث الورقة على أساسه. ٣) ضيف مهمة في المهمات لأي خطوة جاية محتاجة متابعة. ٤) اربط التحديث بالمصفوفة.","areas":["din","shoghl","sihha","nafsi","social","thaqafa","shakl"],"source":"main","phone":true,"kind":"button_snapshot"},{"id":"r00007","ts":"2026-12-07T10:25:00+02:00","logged_at":"2026-12-07T10:25:34.956815+02:00","text":"تعديل جدول النهاردة: يوم ميداني في مركز دير مواس، مش مكتب","areas":["shoghl"],"source":"main","phone":false,"kind":"schedule"},{"id":"r00006","ts":"2026-12-07T10:25:00+02:00","logged_at":"2026-12-07T10:25:34.933024+02:00","text":"لا لا النهارده طلعت شغل دير مواس مركز دير مواس رحت الشركه في الاول الصبح وقعدت شويه وبعد كده حاليا في الطريق رايح مركز دير مواس","areas":["shoghl"],"source":"main","phone":true,"kind":"voice_note"},{"id":"r00005","ts":"2026-12-07T08:19:00+02:00","logged_at":"2026-12-07T08:19:13.476683+02:00","text":"نص قرص فيتامين دي3 وكي2 (القرص ٤٠٠٠ دي3 و١٠٠ كي2) يعني ٢٠٠٠ دي3 و٥٠ كي2 مع معلقة دهن بقري الصبح، وبعدين شربنا القهوة وطلعت","areas":["sihha"],"source":"main","phone":true,"kind":"voice_note_gist"},{"id":"r00004","ts":"2026-12-07T08:13:00+02:00","logged_at":"2026-12-07T08:17:57.716186+02:00","text":"في الشغل لحد ٥ العصر","areas":["shoghl"],"source":"main","phone":false,"kind":"schedule"},{"id":"r00003","ts":"2026-12-07T07:55:00+02:00","logged_at":"2026-12-07T08:17:57.320346+02:00","text":"وصل بالأتوبيس ٧:٥٥ ص (رواح الشغل)","areas":["shoghl"],"source":"main","phone":false,"kind":"statement"},{"id":"r00002","ts":"2026-12-06T21:25:00+02:00","logged_at":"2026-12-07T08:17:56.897466+02:00","text":"نام وسايب التليفون (بداية النوم ٩:٢٥ م)","areas":["sihha"],"source":"checkin","phone":false,"kind":"sleep"},{"id":"r00001","ts":"2026-12-06T21:22:00+02:00","logged_at":"2026-12-07T08:17:56.458352+02:00","text":"لسه قمت من على التليفون، بعمل حاجة","areas":["none"],"source":"checkin","phone":true,"kind":"statement"}],"areas":{"din":[],"shoghl":[{"id":"r00003","ts":"2026-12-07T07:55:00+02:00","logged_at":"2026-12-07T08:17:57.320346+02:00","text":"وصل بالأتوبيس ٧:٥٥ ص (رواح الشغل)","areas":["shoghl"],"source":"main","phone":false,"kind":"statement"},{"id":"r00004","ts":"2026-12-07T08:13:00+02:00","logged_at":"2026-12-07T08:17:57.716186+02:00","text":"في الشغل لحد ٥ العصر","areas":["shoghl"],"source":"main","phone":false,"kind":"schedule"},{"id":"r00006","ts":"2026-12-07T10:25:00+02:00","logged_at":"2026-12-07T10:25:34.933024+02:00","text":"لا لا النهارده طلعت شغل دير مواس مركز دير مواس رحت الشركه في الاول الصبح وقعدت شويه وبعد كده حاليا في الطريق رايح مركز دير مواس","areas":["shoghl"],"source":"main","phone":true,"kind":"voice_note"},{"id":"r00007","ts":"2026-12-07T10:25:00+02:00","logged_at":"2026-12-07T10:25:34.956815+02:00","text":"تعديل جدول النهاردة: يوم ميداني في مركز دير مواس، مش مكتب","areas":["shoghl"],"source":"main","phone":false,"kind":"schedule"}],"social":[],"sihha":[{"id":"r00002","ts":"2026-12-06T21:25:00+02:00","logged_at":"2026-12-07T08:17:56.897466+02:00","text":"نام وسايب التليفون (بداية النوم ٩:٢٥ م)","areas":["sihha"],"source":"checkin","phone":false,"kind":"sleep"},{"id":"r00005","ts":"2026-12-07T08:19:00+02:00","logged_at":"2026-12-07T08:19:13.476683+02:00","text":"نص قرص فيتامين دي3 وكي2 (القرص ٤٠٠٠ دي3 و١٠٠ كي2) يعني ٢٠٠٠ دي3 و٥٠ كي2 مع معلقة دهن بقري الصبح، وبعدين شربنا القهوة وطلعت","areas":["sihha"],"source":"main","phone":true,"kind":"voice_note_gist"}],"shakl":[],"thaqafa":[],"nafsi":[],"none":[{"id":"r00001","ts":"2026-12-06T21:22:00+02:00","logged_at":"2026-12-07T08:17:56.458352+02:00","text":"لسه قمت من على التليفون، بعمل حاجة","areas":["none"],"source":"checkin","phone":true,"kind":"statement"},{"id":"r00008","ts":"2026-12-08T11:32:00+02:00","logged_at":"2026-12-08T11:32:54.326356+02:00","text":"تحديث ورقة «أفضل نسخة من حياتي»:\n- الدين: ٠ من ٥\n- العمل والفلوس: ٠ من ٥\n- الصحة: ٠ من ٥\n- الحالة النفسية: ٠ من ٥\n- العلاقات الاجتماعية: ٠ من ٥\n- الثقافة: ٠ من ٥\n- المظهر: ٠ من ٥\n\nالإجمالي: ٠ من ٣٥.\nالمطلوب: ١) سجّل اللي خلصته في قاعدة بيانات المصفوفة. ٢) حدّث الورقة على أساسه. ٣) ضيف مهمة في المهمات لأي خطوة جاية محتاجة متابعة. ٤) اربط التحديث بالمصفوفة.","areas":["din","shoghl","sihha","nafsi","social","thaqafa","shakl"],"source":"main","phone":true,"kind":"button_snapshot"},{"id":"r00009","ts":"2026-12-08T11:33:27.738967+02:00","logged_at":"2026-12-08T11:33:27.739091+02:00","text":"تعديل: تحديث الزرار (button_snapshot) بيتسجل على none كخط أساس، مش نشاط في المجالات، عشان تحذيرات الفجوات تفضل حقيقية.","areas":["none"],"source":"main","phone":false,"kind":"correction"},{"id":"r00010","ts":"2026-12-08T11:46:00+02:00","logged_at":"2026-12-08T11:47:11.346198+02:00","text":"تحديث ورقة «أفضل نسخة من حياتي»:\n- الدين: ٠ من ٥\n- العمل والفلوس: ٠ من ٥\n- الصحة: ٠ من ٥\n- الحالة النفسية: ٠ من ٥\n- العلاقات الاجتماعية: ٠ من ٥\n- الثقافة: ٠ من ٥\n- المظهر: ٠ من ٥\n\nالإجمالي: ٠ من ٣٥.\nالمطلوب: ١) سجّل اللي خلصته في قاعدة بيانات المصفوفة. ٢) حدّث الورقة على أساسه. ٣) ضيف مهمة في المهمات لأي خطوة جاية محتاجة متابعة. ٤) اربط التحديث بالمصفوفة.","areas":["none"],"source":"main","phone":true,"kind":"button_snapshot"},{"id":"r00011","ts":"2026-12-17T20:06:52.801309+02:00","logged_at":"2026-12-17T20:06:52.801328+02:00","text":"سؤال المسا ١٧ ديسمبر: اتخطى عن قصد — إسلام عنده ٥ أسئلة مفتوحة من العصر مردش على ولا واحد، وآخر رسالة منه ٤:٤٣م، وفي ضغط فلوس. السؤال وقتها كان هيبقى ضغط مش متابعة.","areas":["none"],"source":"main","phone":false,"kind":"note"},{"id":"r00012","ts":"2026-12-18T20:06:05.579737+02:00","logged_at":"2026-12-18T20:06:05.579758+02:00","text":"سؤال المسا ١٨ ديسمبر: اتخطى عن قصد — إسلام كان شغال في المخطط وردود العملاء، وعنده ٤ أسئلة مرقّمة مفتوحة. السؤال اتحول لبند في تقرير ٦ الصبح.","areas":["none"],"source":"main","phone":false,"kind":"note"},{"id":"r00013","ts":"2026-12-19T20:06:53.965858+02:00","logged_at":"2026-12-19T20:06:53.965881+02:00","text":"سؤال المسا ١٩ ديسمبر: مفيش سؤال منفصل — اتحول لبند في تقرير ٦ الصبح (آخر تسجيل في الشغل والفلوس ٧ ديسمبر).","areas":["none"],"source":"main","phone":false,"kind":"note"}]},"since":{"din":null,"shoghl":12,"social":null,"sihha":12,"shakl":null,"thaqafa":null,"nafsi":null,"none":0},"commitments":{"open":[{"id":"c001","text":"ساعة على التشطيبات أو الورشة النهاردة","area":"shoghl","due":"2026-12-07","status":"open","ts":"2026-12-07T08:17:58.123737+02:00"},{"id":"c002","text":"الفروض الخمسة في وقتها + ورد قرآن ٥ دقايق","area":"din","due":"2026-12-07","status":"open","ts":"2026-12-07T08:17:58.506814+02:00"},{"id":"c003","text":"٣ ردود حقيقية على أصحابه","area":"social","due":"2026-12-07","status":"open","ts":"2026-12-07T08:17:58.526648+02:00"},{"id":"c004","text":"تمرين ٣ مرات في الأسبوع (آخر العصر بعد الشغل)","area":"sihha","due":null,"status":"open","ts":"2026-12-07T08:17:58.847717+02:00"}],"closed":[{"id":"c005","text":"مكملات D3 2000 + K2 50 النهاردة (اتاخدت ٨:١٩ص)","area":"sihha","due":"2026-12-07","status":"closed","ts":"2026-12-07T08:19:13.499422+02:00","closed_at":"2026-12-07T08:19:13.521883+02:00"}]},"schedule":{"source":"memory: diet-and-health.md + islam.md + main's Dec 7 message; not invented","work":{"days":"دوام","hours":"07:00-17:00","note":"مفيش أكل برة البيت أثناء الشغل"},"diet":{"fasting":"صيام متقطع ١٢-٢٠ ساعة","phase_rule":"مراحل النظام بتتحدد بمحيط الوسط مش بمدد ثابتة (حاليًا ~٩٦ سم، الهدف ٨٢)","morning":"سمن أو زيت زيتون مع صمغ عربي منقوع، قهوة سادة بعد ٢-٣ ساعات، إلكترولايت مصنوع في البيت أثناء الصيام","evening":"أرز أبيض مسلوق، بطاطس، لحمة مفرومة مسلوقة، خل أبيض","excluded":["سكر أبيض","دبس","دقيق أبيض","مخبوزات","سردين","بيض","فراخ"]},"training":{"per_week":3,"when":"آخر العصر أو أول المساء بعد الشغل","type":"مقاومة لكل الجسم"},"supplements_daily":"D3 2000 + K2 50 mcg (مع حوالي ١٠ جم دهون)، وباقي المكملات حسب الذاكرة","morning":"دش مية باردة الصبح في الشتاء","checkin":"سؤال «إنت بتعمل إيه دلوقتي؟» كل نص ساعة من ٥ الفجر لـ ١٢:٣٠ بالليل. المصدر الوحيد للبيانات."},"gaps":{"never":["الدين","الاجتماعي","الشكل","الثقافة","النفسي"],"stale":[{"name":"الشغل والفلوس","days":12.4},{"name":"الصحة","days":12.5}],"line":"مجالات لسه من غير أي تسجيل: الدين، الاجتماعي، الشكل، الثقافة، النفسي — مجالات آخر تسجيل فيها: الشغل والفلوس ١٢ يوم، الصحة ١٢ يوم"}}</script>
+<script>
+(function(){
+"use strict";
+var P=JSON.parse(document.getElementById("p").textContent);
+var LBL={din:"الدين",sihha:"الصحة",shoghl:"الشغل والفلوس",social:"الاجتماعي",shakl:"الشكل",thaqafa:"الثقافة",nafsi:"النفسي",none:"غير مصنّف"};
+var ORDER=["din","shoghl","social","sihha","shakl","thaqafa","nafsi","none"];
+var KIND={voice_note:"فويس",voice_note_gist:"ملخص فويس",sleep:"نوم",schedule:"جدول",note:"ملاحظة",checkin:"متابعة"};
+var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]});}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
+function pp(iso){var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso||""));if(!m)return null;
+ return {y:+m[1],mo:+m[2],d:+m[3],h:+m[4],mi:+m[5]};}
+function wd(p){var dt=new Date(Date.UTC(p.y,p.mo-1,p.d));return DAYS[dt.getUTCDay()];}
+function t2(n){return ar(String(n).padStart(2,"0"));}
+function fmtTime(iso){var p=pp(iso);return p?t2(p.h)+":"+t2(p.mi):"";}
+function fmtDay(iso){var p=pp(iso);return p?wd(p)+" "+ar(p.d)+" "+MONTHS[p.mo-1]+" "+ar(p.y):"";}
+function dueAr(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||""));if(!m)return esc(s);
+ var y=+m[1],mo=+m[2],d=+m[3];var now=pp(D&&D.built)||{y:y};
+ return ar(d)+" "+MONTHS[mo-1]+(y!==now.y?" "+ar(y):"");}
+function dayKey(iso){var p=pp(iso);return p?p.y+"-"+String(p.mo).padStart(2,"0")+"-"+String(p.d).padStart(2,"0"):"";}
+var D=null, TAB="today", Q="";
+
+function chip(a){return '<span class="chip">'+esc(LBL[a]||a)+"</span>";}
+function ent(e){
+ var ch=(e.areas||[]).map(chip).join("");
+ if(e.phone)ch+='<span class="chip ph">تليفون</span>';
+ if(e.kind&&e.kind!=="statement")ch+='<span class="chip kd">'+esc(KIND[e.kind]||e.kind)+"</span>";
+ return '<div class="ent"><div class="et">'+fmtTime(e.ts)+'</div><div class="eb">'+
+  '<div class="ech">'+ch+'</div><div class="etx">'+esc(e.text)+"</div></div></div>";
+}
+function groupByDay(list){
+ var out=[],cur=null;
+ list.forEach(function(e){var k=dayKey(e.ts);
+  if(!cur||cur.k!==k){cur={k:k,ts:e.ts,items:[]};out.push(cur);}
+  cur.items.push(e);});
+ return out;
+}
+function viewToday(){
+ var t=D.today, list=(D.raw||[]).filter(function(e){return dayKey(e.ts)===t;});
+ var last=D.raw&&D.raw[0];
+ var h='<div class="sec"><h2>'+esc(fmtDay(t+"T00:00"))+'</h2>';
+ h+='<div class="card">'+(list.length?list.map(ent).join(""):'<div class="empty">مفيش تسجيل النهاردة لسه</div>')+"</div></div>";
+ if(last&&dayKey(last.ts)!==t)h+='<div class="sec"><h2>آخر نشاط قبل النهاردة</h2><div class="card">'+ent(last)+"</div></div>";
+ h+='<div class="sec"><h2>الفجوات</h2><div class="card"><div style="font-size:13px">'+esc(D.gaps.line)+"</div></div></div>";
+ return h;
+}
+function viewLog(){
+ var list=(D.raw||[]).slice();
+ if(Q){var q=Q.trim();
+  list=list.filter(function(e){return (e.text||"").indexOf(q)>=0||(e.areas||[]).some(function(a){return (LBL[a]||a).indexOf(q)>=0;});});}
+ var h='<input class="search" id="q" placeholder="دوّر في السجل" value="'+esc(Q)+'">';
+ if(!list.length){return h+'<div class="card"><div class="empty">مفيش نتايج</div></div>';}
+ var g=groupByDay(list);
+ h+=g.map(function(gr){
+  return '<div class="sec"><div class="day"><span>'+esc(fmtDay(gr.ts))+'</span><span>'+ar(gr.items.length)+"</span></div>"+
+   '<div class="card">'+gr.items.map(ent).join("")+"</div></div>";
+ }).join("");
+ return h+'<div class="foot">إجمالي '+ar((D.raw||[]).length)+" مدخل</div>";
+}
+function viewAreas(){
+ var A=D.areas||{}, out=[];
+ ORDER.forEach(function(k){
+  var st=(D.gaps.never||[]).indexOf(LBL[k])>=0?"bad":
+         ((D.gaps.stale||[]).some(function(s){return s.name===LBL[k]})?"warn":"ok");
+  var recs=A[k]||[], last=recs[recs.length-1];
+  var since=(D.since||{})[k];
+  var when = recs.length? (since===0?"النهاردة":(since===1?"من يوم":"من "+ar(since)+" يوم")) : "لسه مفيش تسجيل";
+  out.push('<div class="ac"><div class="t">'+esc(LBL[k])+'<span class="dot '+st+'"></span></div>'+
+   '<div class="m">'+ar(recs.length)+" مدخل · "+esc(when)+"</div>"+
+   (last?'<div class="l">'+esc(last.text)+"</div>":"")+"</div>");
+ });
+ return '<div class="grid">'+out.join("")+"</div>";
+}
+function viewCommitments(){
+ var C=D.commitments||{open:[],closed:[]};
+ function row(c,closed){
+  var meta=[];
+  if(c.area&&c.area!=="none")meta.push(LBL[c.area]||c.area);
+  if(c.due)meta.push("لحد "+dueAr(c.due));
+  if(closed&&c.closed_at)meta.push("اتقفل "+fmtDay(c.closed_at));
+  return '<div class="cm'+(closed?" closed":"")+'"><div class="box"></div><div>'+
+   '<div class="txt">'+esc(c.text)+'</div><div class="meta">'+meta.join(" · ")+"</div></div></div>";
+ }
+ var h='<div class="sec"><h2>مفتوح ('+ar((C.open||[]).length)+')</h2><div class="card">'+
+  ((C.open||[]).length?C.open.map(function(c){return row(c,false)}).join(""):'<div class="empty">مفيش حاجة مفتوحة</div>')+"</div></div>";
+ if((C.closed||[]).length)h+='<div class="sec"><h2>اتقفل</h2><div class="card">'+
+  C.closed.slice(-20).reverse().map(function(c){return row(c,true)}).join("")+"</div></div>";
+ return h;
+}
+function viewSchedule(){
+ var S=D.schedule||{}, rows=[];
+ var map={work:"الشغل",diet:"الأكل والصيام",training:"التمرين",supplements_daily:"المكملات",morning:"الصبح",checkin:"سؤال المتابعة"};
+ Object.keys(S).forEach(function(k){
+  if(k==="source")return;
+  var v=S[k], val;
+  if(v&&typeof v==="object"){val=Object.keys(v).map(function(kk){return v[kk]}).filter(Boolean).join(" · ");}
+  else val=String(v);
+  rows.push('<div class="kv"><div class="k">'+esc(map[k]||k)+'</div><div class="v">'+esc(val)+"</div></div>");
+ });
+ return '<div class="card">'+(rows.join("")||'<div class="empty">مفيش جدول</div>')+"</div>";
+}
+function viewGaps(){
+ var G=D.gaps||{}, h='<div class="warnline">'+esc(G.line)+"</div>";
+ h+='<div class="sec"><h2>لسه من غير أي تسجيل</h2><div class="card">'+
+  ((G.never||[]).length?G.never.map(function(n){return '<div class="kv"><div class="k">'+esc(n)+'</div><div class="v">مفيش ولا مدخل</div></div>'}).join(""):'<div class="empty">كله اتسجل</div>')+"</div></div>";
+ h+='<div class="sec"><h2>قديم</h2><div class="card">'+
+  ((G.stale||[]).length?G.stale.map(function(s){return '<div class="kv"><div class="k">'+esc(s.name)+'</div><div class="v">آخر تسجيل من '+ar(Math.floor(s.days))+" يوم</div></div>"}).join(""):'<div class="empty">كله قريب</div>')+"</div></div>";
+ return h;
+}
+var TABS=[["today","اليوم"],["log","السجل"],["areas","المجالات"],["commit","الالتزامات"],["sched","الجدول"],["gaps","الفجوات"]];
+function renderTabs(){
+ document.getElementById("tabs").innerHTML=TABS.map(function(t){
+  return '<button class="tab'+(TAB===t[0]?" on":"")+'" data-t="'+t[0]+'">'+t[1]+"</button>";
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){
+  b.onclick=function(){TAB=b.getAttribute("data-t");render();};
+ });
+}
+function render(){
+ renderTabs();
+ var v={today:viewToday,log:viewLog,areas:viewAreas,commit:viewCommitments,sched:viewSchedule,gaps:viewGaps}[TAB];
+ document.getElementById("view").innerHTML=v();
+ var q=document.getElementById("q");
+ if(q){q.oninput=function(){Q=q.value;var pos=q.selectionStart;
+   document.getElementById("view").innerHTML=viewLog();
+   var n=document.getElementById("q");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};}
+}
+function show(data){
+ D=data;
+ document.getElementById("built").textContent="آخر تحديث: "+fmtDay(D.built)+" "+fmtTime(D.built)+" · "+ar((D.raw||[]).length)+" مدخل";
+ render();
+}
+show(P);
+(function(){
+ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+})();
+})();
+</script>
+</body>
+</html>

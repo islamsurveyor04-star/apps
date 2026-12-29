@@ -1,0 +1,13 @@
+{
+  "name": "لوحة أدوات الذكاء الاصطناعي",
+  "short_name": "أدوات AI",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eef3fa",
+  "theme_color": "#1a5fd0",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

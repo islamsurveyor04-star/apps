@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#fff7e7"><title>الجناح الناقص</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#fdf8ef;color:#1b2733;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;font-size:20px;line-height:1.55}
+.wrap{max-width:460px;margin:0 auto;padding:12px 12px 26px;text-align:right}
+a.back{display:inline-block;background:#fff;border:2px solid #c9d6e6;border-radius:14px;padding:10px 16px;color:#17335c;font-weight:700;text-decoration:none;font-size:18px;margin-bottom:8px}
+h1{font-size:27px;margin:6px 0 4px;color:#12305a;line-height:1.3}
+.lead{font-size:20px;margin:0 0 10px;color:#33465e}
+.example{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #dbe6f3;border-radius:18px;padding:10px 12px;margin-bottom:12px}
+.example svg{flex:0 0 auto}
+.cap{margin:0;font-size:18px;color:#33465e}
+#stage{display:block;margin:0 auto;max-width:360px;width:100%}
+#stage svg{display:block;width:100%;height:auto}
+.progress{text-align:center;font-size:18px;color:#5a6b80;margin:8px 0 6px;font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.choices.n3{grid-template-columns:1fr 1fr 1fr}
+.choice{background:#fff;border:3px solid #c9d6e6;border-radius:20px;min-height:150px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;color:inherit;cursor:pointer}
+.choice svg{width:96px;height:96px}
+.choices.n3 .choice{min-height:132px}
+.choices.n3 .choice svg{width:74px;height:74px}
+.clabel{font-size:19px;font-weight:800;color:#12305a;text-align:center}
+.choice:active{transform:scale(.98)}
+.choice.no{border-color:#e2564a;background:#fff1ef}
+.choices.dim{opacity:.4;pointer-events:none}
+.fb{min-height:32px;text-align:center;font-size:20px;font-weight:800;margin:10px 0 4px}
+.fb.good{color:#0f7a3d}
+.fb.bad{color:#b3261e}
+#banner{background:#e9f1ff;border-right:7px solid #2463eb;border-radius:12px;padding:10px 12px;font-size:19px;margin:10px 0}
+#banner b{color:#12305a}
+#teach{width:100%;min-height:66px;border-radius:18px;border:3px solid #d99b06;background:#ffd166;color:#3a2a00;font-size:22px;font-weight:900;margin-top:8px;cursor:pointer}
+#next{width:100%;min-height:66px;border-radius:18px;border:3px solid #1b4fc4;background:#2463eb;color:#fff;font-size:22px;font-weight:900;margin-top:8px;cursor:pointer}
+.end{text-align:center;padding:22px 8px}
+.end h2{font-size:26px;color:#12305a;margin:6px 0}
+.starbig{font-size:64px;line-height:1}
+.end .again{min-height:64px;border-radius:18px;border:3px solid #1b4fc4;background:#2463eb;color:#fff;font-size:22px;font-weight:900;padding:0 26px;margin-top:10px;cursor:pointer}
+.hintline{font-size:17px;color:#5a6b80;text-align:center;margin:2px 0 0}
+</style></head>
+<body><div class="wrap">
+<a class="back" href="../">→ كل الألعاب</a>
+<h1>الجناح الناقص</h1>
+<p class="lead">اختار القطعة اللي تكمّل الجناح التاني زي المراية.</p>
+<div class="example" id="example"></div>
+<div id="stage"></div>
+<p class="progress" id="progress"></p>
+<div class="choices" id="choices"></div>
+<div id="banner" hidden></div>
+<p class="fb" id="fb" role="status" aria-live="polite"></p>
+<button id="teach" type="button" hidden>علّمني خطوة خطوة</button>
+<button id="next" type="button" hidden></button>
+</div>
+<script>window.GAME = (function(){
+  "use strict";
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  var FIGS=[
+    [[0,-70],[-50,-40],[-72,0],[-46,36],[0,60]],
+    [[0,-62],[-42,-32],[-62,8],[-30,42],[0,42]],
+    [[0,-66],[-56,-18],[-40,42],[0,56]],
+    [[0,-70],[-46,0],[-22,46],[0,50]],
+    [[0,-58],[-60,-12],[-52,30],[-18,54],[0,34]]
+  ];
+  function pts(list, sx, sy, flip, dx, dy){
+    var s="";
+    for(var i=0;i<list.length;i++){
+      var x=list[i][0]*(flip?-1:1), y=list[i][1];
+      s += (i?"L":"M") + (sx + x + (dx||0)).toFixed(1) + " " + (sy + y + (dy||0)).toFixed(1);
+    }
+    return s+"Z";
+  }
+  var KINDS=["mirror","copy","rot"];
+  var ROUNDS=(function(){
+    var out=[], i, order;
+    for(i=0;i<36;i++){
+      var fig=i%FIGS.length;
+      var shift=i%3;
+      var opts=KINDS.slice(shift).concat(KINDS.slice(0,shift));
+      out.push({fig:fig, opts:opts});
+    }
+    return out;
+  })();
+  function stageSVG(fig){
+    var f=FIGS[fig], cx=170, cy=165;
+    return '<svg viewBox="0 0 340 340" role="img" aria-label="شكل له نص شمال ونص يمين بخط مراية في النص">'+
+      '<line x1="170" y1="12" x2="170" y2="318" stroke="#e2564a" stroke-width="4" stroke-dasharray="10 8"/>'+
+      '<path d="'+pts(f,cx,cy,false)+'" fill="#cfe3ff" stroke="#2463eb" stroke-width="4" stroke-linejoin="round"/>'+
+      '<path d="'+pts(f,cx,cy,true)+'" fill="none" stroke="#9fb3cc" stroke-width="4" stroke-dasharray="8 7" stroke-linejoin="round"/>'+
+      '</svg>';
+  }
+  function thumb(kind, fig){
+    var f=FIGS[fig], i, xs=[], ys=[], flip=(kind!=="copy"), rot=(kind==="rot");
+    for(i=0;i<f.length;i++){ xs.push(flip? -f[i][0] : f[i][0]); ys.push(rot? -f[i][1] : f[i][1]); }
+    var minX=Math.min.apply(null,xs), maxX=Math.max.apply(null,xs);
+    var minY=Math.min.apply(null,ys), maxY=Math.max.apply(null,ys);
+    var dx=50-(minX+maxX)/2, dy=50-(minY+maxY)/2;
+    var p="", j;
+    for(j=0;j<f.length;j++){
+      var x=(flip? -f[j][0] : f[j][0]) + dx, y=(rot? -f[j][1] : f[j][1]) + dy;
+      p += (j?"L":"M") + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    p += "Z";
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+p+'" fill="#cfe3ff" stroke="#2463eb" stroke-width="3.5" stroke-linejoin="round"/></svg>';
+  }
+  function name(kind){ return kind==="mirror" ? "القطعة المتماثلة" : (kind==="copy" ? "نفس الشكل منقول" : "الشكل مقلوب"); }
+  return {
+    rounds: ROUNDS,
+    example: function(el){
+      el.innerHTML='<svg width="66" height="54" viewBox="0 0 66 54" aria-hidden="true"><line x1="33" y1="4" x2="33" y2="50" stroke="#e2564a" stroke-width="2.5" stroke-dasharray="5 4"/><path d="'+pts([[0,-20],[-18,-10],[-22,6],[0,18]],33,27,true)+'" fill="#cfe3ff" stroke="#2463eb" stroke-width="2.5"/><path d="'+pts([[0,-20],[-18,-10],[-22,6],[0,18]],33,27,false)+'" fill="#cfe3ff" stroke="#2463eb" stroke-width="2.5"/></svg><p class="cap">النص التاني زي صورة النص الأول في المراية — مش منقول جنبه.</p>';
+    },
+    build: function(r, el){ el.innerHTML = stageSVG(r.fig); },
+    choices: function(r){ return r.opts.map(function(k,i){ return {html: thumb(k, r.fig), label: "القطعة " + ar(i+1)}; }); },
+    correct: function(i, r){ return r.opts[i]==="mirror"; },
+    animate: function(i, r, stage, cb){
+      var f=FIGS[r.fig];
+      var p=stage.querySelector("path[stroke-dasharray]");
+      if(p){ p.setAttribute("stroke","#2463eb"); p.setAttribute("fill","#cfe3ff"); p.removeAttribute("stroke-dasharray"); }
+      setTimeout(cb, 480);
+    },
+    teach: function(r){
+      var f=FIGS[r.fig], ans=r.opts.indexOf("mirror");
+      return [
+        {text:"الخط الأحمر المتقطّع في النص هو المراية.",
+         run:function(s){ var l=s.querySelector("line"); if(l){ l.setAttribute("stroke-width","8"); } }},
+        {text:"كل خط في النص الشمال ليه خط شبهه في النص اليمين، وبنفس البعد من المراية.",
+         run:function(s){ var p=s.querySelectorAll("path"); if(p[1]){ p[1].setAttribute("stroke","#2463eb"); p[1].setAttribute("fill","#e9f1ff"); } }},
+        {text:"يبقى القطعة اللي تكمّل هي المتماثلة — مش المنقولة زي ما هي ولا المقلوبة.",
+         run:function(s){ var b=document.querySelectorAll(".choice"); if(b[ans]){ b[ans].style.borderColor="#0f7a3d"; b[ans].style.borderWidth="6px"; } }}
+      ];
+    }
+  };
+})();
+
+/* محرّك ألعاب أسامة — جولات، تلميح، حل مشروح خطوة خطوة، نجوم */
+(function(){
+  "use strict";
+  var G = window.GAME;
+  var elStage = document.getElementById("stage");
+  var elChoices = document.getElementById("choices");
+  var elFb = document.getElementById("fb");
+  var elTeach = document.getElementById("teach");
+  var elNext = document.getElementById("next");
+  var elProgress = document.getElementById("progress");
+  var elExample = document.getElementById("example");
+  var elBanner = document.getElementById("banner");
+  var idx = 0, stars = 0, wrong = 0, locked = false, teaching = false, idle = null, teachTimer = null;
+
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function clearTimers(){ clearTimeout(idle); clearTimeout(teachTimer); }
+
+  function startIdle(){
+    clearTimeout(idle);
+    idle = setTimeout(function(){ if(!locked && !teaching && wrong === 0) showTeach("واقف ليه يا بطل؟ دوس «علّمني» وأنا أوريك الحل خطوة خطوة."); }, 25000);
+  }
+  function showTeach(msg){
+    elTeach.hidden = false;
+    if (msg) elFb.textContent = msg;
+  }
+
+  function render(){
+    var r = G.rounds[idx];
+    locked = false; wrong = 0; teaching = false;
+    elFb.textContent = ""; elFb.className = "fb";
+    elNext.hidden = true; elTeach.hidden = true; elBanner.hidden = true;
+    elProgress.textContent = "جولة " + ar(idx + 1) + " من " + ar(G.rounds.length);
+    G.build(r, elStage);
+    var ch = G.choices(r), i;
+    elChoices.innerHTML = "";
+    elChoices.className = "choices n" + Math.min(ch.length, 3);
+    for (i = 0; i < ch.length; i++){
+      (function(i){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "choice"; b.setAttribute("data-i", i);
+        b.innerHTML = ch[i].html + '<span class="clabel">' + ch[i].label + "</span>";
+        b.addEventListener("click", function(){ pick(i, b); });
+        elChoices.appendChild(b);
+      })(i);
+    }
+    startIdle();
+  }
+
+  function pick(i, btn){
+    if (locked || teaching) return;
+    clearTimers();
+    var r = G.rounds[idx];
+    var ok = G.correct(i, r);
+    if (ok){
+      locked = true;
+      stars++;
+      elFb.textContent = G.praise ? G.praise(idx) : "برافو يا أسامة";
+      elFb.className = "fb good";
+      G.animate(i, r, elStage, function(){
+        elNext.hidden = false;
+        elNext.textContent = (idx === G.rounds.length - 1) ? "خلصنا" : "التالي";
+        elNext.focus({preventScroll:true});
+      });
+    } else {
+      wrong++;
+      btn.classList.add("no");
+      elFb.textContent = wrong >= 2 ? "مش دي. دوس «علّمني» وأنا أوريك واحدة واحدة." : "مش دي، جرّب تاني.";
+      elFb.className = "fb bad";
+      if (wrong >= 2) showTeach();
+      else startIdle();
+    }
+  }
+
+  function teach(){
+    if (teaching) return;
+    clearTimers();
+    teaching = true; locked = true;
+    elChoices.classList.add("dim");
+    var steps = G.teach(G.rounds[idx]), i = 0;
+    elBanner.hidden = false;
+    function step(){
+      if (i >= steps.length){
+        elBanner.hidden = true;
+        elChoices.classList.remove("dim");
+        G.build(G.rounds[idx], elStage);
+        teaching = false; locked = false; wrong = 0;
+        elFb.textContent = "دورك دلوقتي";
+        elFb.className = "fb";
+        elTeach.hidden = true;
+        startIdle();
+        return;
+      }
+      elBanner.innerHTML = '<b>خطوة ' + ar(i + 1) + ":</b> " + steps[i].text;
+      steps[i].run(elStage);
+      i++;
+      teachTimer = setTimeout(step, 2600);
+    }
+    step();
+  }
+
+  function next(){
+    if (idx >= G.rounds.length - 1) return finish();
+    idx++; render();
+  }
+
+  function finish(){
+    clearTimers();
+    elChoices.innerHTML = ""; elNext.hidden = true; elTeach.hidden = true; elBanner.hidden = true;
+    elStage.innerHTML = "";
+    elProgress.textContent = "";
+    elFb.textContent = "";
+    var box = document.createElement("div");
+    box.className = "end";
+    box.innerHTML = '<div class="starbig">⭐</div><h2>خلصنا يا أسامة</h2>' +
+      '<p>جبت <b>' + ar(stars) + '</b> من <b>' + ar(G.rounds.length) + '</b> صح.</p>' +
+      '<button type="button" class="again" id="again">العب تاني</button>';
+    elStage.appendChild(box);
+    document.getElementById("again").addEventListener("click", function(){
+      idx = 0; stars = 0; render();
+    });
+  }
+
+  elNext.addEventListener("click", next);
+  elTeach.addEventListener("click", teach);
+
+  if (elExample && G.example) G.example(elExample);
+  render();
+})();
+</script>
+</body></html>

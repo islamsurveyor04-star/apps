@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كمّل السلسلة</title>
+<style>
+  :root{
+    --bg:#fdf7ee; --card:#fffdf9; --ink:#2c2a26; --soft:#6b6357;
+    --line:#e2cba9; --accent:#c9762b; --focus:#1b5fa8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+    min-height:100vh; display:flex; justify-content:center;
+    padding:14px 12px 26px;
+  }
+  .game{width:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;gap:12px}
+  h1{font-size:clamp(21px,6vw,27px);margin:0;text-align:center}
+  .round{font-size:clamp(14px,4vw,17px);color:var(--soft);text-align:center;margin:0}
+  .caption{
+    font-size:clamp(14px,4vw,17px);text-align:center;margin:0;line-height:1.65;
+    background:#fff3e2;border:2px solid var(--line);border-radius:14px;padding:7px 10px;
+  }
+  .run{
+    display:flex;flex-direction:row;align-items:center;justify-content:center;
+    gap:2px;direction:rtl;flex-wrap:nowrap;padding:4px 0;
+  }
+  .slot{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    width:clamp(40px,12.4vw,56px);height:clamp(46px,14vw,62px);
+    border-radius:14px;font-size:clamp(25px,8vw,34px);font-weight:700;
+    background:var(--card);border:3px solid var(--line);
+  }
+  .slot.blank{border-style:dashed;border-color:#b3a08a;color:#a2907a;background:#fffdf6}
+  .slot.filled{border-color:#7fa86a;background:#f1f8ea}
+  .arrow{flex:0 0 auto;display:block;width:clamp(11px,3.6vw,17px);height:clamp(11px,3.6vw,17px)}
+  .arrow svg{display:block;width:100%;height:100%}
+  .choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:2px}
+  .choice{
+    font-family:inherit;font-weight:700;color:var(--ink);cursor:pointer;
+    min-width:clamp(62px,20vw,84px);height:clamp(56px,17vw,68px);
+    font-size:clamp(26px,8.5vw,34px);
+    background:#fff;border:3px solid #d9a35b;border-radius:16px;
+    box-shadow:0 3px 0 #e3c39a;padding:0 10px;
+  }
+  .choice:hover{background:#fff8ec}
+  .choice:active{transform:translateY(1px);box-shadow:0 2px 0 #e3c39a}
+  .choice.correct{border-color:#7fa86a;background:#f1f8ea;box-shadow:0 3px 0 #cfe3c2}
+  .choice .tick{font-size:.7em;margin-inline-start:6px;color:#4d7a35}
+  .choice:disabled{cursor:default;opacity:.75}
+  .choice.correct:disabled{opacity:1}
+  button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .feedback{
+    font-size:clamp(15px,4.3vw,18px);line-height:1.75;text-align:center;
+    min-height:3.6em;padding:2px 4px;
+  }
+  .nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .nav button{
+    font-family:inherit;font-size:clamp(16px,4.4vw,18px);font-weight:700;
+    color:#fff;background:var(--accent);border:3px solid #a85f1c;border-radius:16px;
+    padding:12px 20px;min-height:52px;cursor:pointer;box-shadow:0 3px 0 #8f4f16;
+  }
+  .nav button:hover{background:#b96a24}
+  .nav button:active{transform:translateY(1px);box-shadow:0 2px 0 #8f4f16}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main class="game">
+  <h1>كمّل السلسلة</h1>
+  <p class="round" id="roundLabel">جولة ١ من ٣</p>
+  <p class="caption">الأرقام بتكبر من اليمين للشمال، واحدة ورا التانية. اختار الرقم الناقص في المكان الفاضي.</p>
+  <div class="run" id="run" role="img" aria-label="السلسلة"></div>
+  <div class="choices" id="choices"></div>
+  <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+  <div class="nav">
+    <button type="button" id="nextBtn" hidden>الجولة اللي جاية</button>
+    <button type="button" id="replayBtn" hidden>العب من الأول</button>
+  </div>
+</main>
+<script>
+(function(){
+  "use strict";
+  var AR = ['٠','١','٢','٣','٤','٥'];
+
+  var ROUNDS = {
+    first: {
+      missing: 1,
+      choices: [1,2,3],
+      praise: 'إيه الشطارة دي! السلسلة بقت ١، ٢، ٣، ٤، ٥. الناقص كان ١، وهو أول رقم فيها.',
+      hint: 'قربت خالص! فكر شوية: السلسلة بتبدأ من أنهي رقم؟ عد من أول رقم لآخر رقم، وجرّب تاني.',
+      reveal: 'خلاص، هقولك: «١». السلسلة لازم تبدأ بـ ١، وبعده ٢ و٣ و٤ و٥.'
+    },
+    middle: {
+      missing: 3,
+      choices: [2,3,4],
+      praise: 'إيه الشطارة دي! السلسلة بقت ١، ٢، ٣، ٤، ٥. الناقص كان ٣، وهو اللي بين ٢ و٤.',
+      hint: 'قربت خالص! فكر شوية: إيه الرقم اللي بييجي بعد ٢ وقبل ٤؟',
+      reveal: 'خلاص، هقولك: «٣». بين ٢ و٤ لازم يبقى ٣، عشان العد يمشي ورا بعضه.'
+    },
+    last: {
+      missing: 5,
+      choices: [3,4,5],
+      praise: 'إيه الشطارة دي! السلسلة بقت ١، ٢، ٣، ٤، ٥. الناقص كان ٥، وهو آخر رقم فيها.',
+      hint: 'قربت خالص! فكر شوية: بعد ٤ بييجي إيه؟ كمّل العد لآخر السلسلة، وجرّب تاني.',
+      reveal: 'خلاص، هقولك: «٥». بعد ٤ بييجي ٥، وبكده السلسلة تخلص.'
+    }
+  };
+
+  var CLOSING = 'خلصت التلات سلاسل كلها! إنت شاطر خالص. تحب تلعب من الأول؟';
+
+  var runEl = document.getElementById('run');
+  var choicesEl = document.getElementById('choices');
+  var feedbackEl = document.getElementById('feedback');
+  var roundLabel = document.getElementById('roundLabel');
+  var nextBtn = document.getElementById('nextBtn');
+  var replayBtn = document.getElementById('replayBtn');
+
+  var state = { order: [], idx: 0, attempts: 0, solved: false, prevKey: '' };
+
+  function shuffle(list){
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function shuffleDifferent(list, prevKey){
+    var a = shuffle(list), key = a.join('|'), tries = 0;
+    while (key === prevKey && tries < 30) { a = shuffle(list); key = a.join('|'); tries++; }
+    return a;
+  }
+
+  function makeArrow(){
+    var span = document.createElement('span');
+    span.className = 'arrow';
+    span.setAttribute('aria-hidden', 'true');
+    span.innerHTML = '<svg viewBox="0 0 20 20" focusable="false" aria-hidden="true">' +
+      '<path d="M14.5 3.5 L6 10 L14.5 16.5" fill="none" stroke="#c9762b" ' +
+      'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+    return span;
+  }
+
+  function updateRunLabel(round){
+    var parts = [];
+    for (var v = 1; v <= 5; v++) {
+      if (v === round.missing && !state.solved) parts.push('مكان فاضي');
+      else parts.push(AR[v]);
+    }
+    runEl.setAttribute('aria-label', 'السلسلة من اليمين للشمال: ' + parts.join('، '));
+  }
+
+  function renderRun(round){
+    runEl.innerHTML = '';
+    for (var v = 1; v <= 5; v++) {
+      if (v > 1) runEl.appendChild(makeArrow());
+      var slot = document.createElement('div');
+      slot.className = 'slot';
+      slot.setAttribute('aria-hidden', 'true');
+      if (v === round.missing && !state.solved) {
+        slot.className += ' blank';
+        slot.textContent = '؟';
+      } else {
+        if (v === round.missing) slot.className += ' filled';
+        slot.textContent = AR[v];
+      }
+      runEl.appendChild(slot);
+    }
+    updateRunLabel(round);
+  }
+
+  function renderChoices(round){
+    choicesEl.innerHTML = '';
+    var order = shuffle(round.choices);
+    order.forEach(function(value){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice';
+      b.dataset.value = String(value);
+      b.setAttribute('aria-label', 'الرقم ' + AR[value]);
+      b.textContent = AR[value];
+      b.addEventListener('click', function(){ choose(b, round); });
+      choicesEl.appendChild(b);
+    });
+  }
+
+  function finishRound(round, correctBtn, text){
+    state.solved = true;
+    renderRun(round);
+    Array.prototype.forEach.call(choicesEl.children, function(b){
+      if (b === correctBtn) {
+        b.classList.add('correct');
+        b.setAttribute('aria-label', 'الرقم ' + AR[round.missing] + '، صح');
+        var tick = document.createElement('span');
+        tick.className = 'tick';
+        tick.setAttribute('aria-hidden', 'true');
+        tick.textContent = '✓';
+        b.appendChild(tick);
+      }
+      b.disabled = true;
+    });
+    if (state.idx === state.order.length - 1) {
+      feedbackEl.textContent = text + ' ' + CLOSING;
+      nextBtn.hidden = true;
+      replayBtn.hidden = false;
+      replayBtn.focus();
+    } else {
+      feedbackEl.textContent = text;
+      replayBtn.hidden = true;
+      nextBtn.hidden = false;
+      nextBtn.focus();
+    }
+  }
+
+  function choose(btn, round){
+    if (state.solved) return;
+    var value = Number(btn.dataset.value);
+    if (value === round.missing) {
+      finishRound(round, btn, round.praise);
+      return;
+    }
+    state.attempts++;
+    if (state.attempts === 1) {
+      feedbackEl.textContent = round.hint;
+    } else {
+      var correctBtn = choicesEl.querySelector('[data-value="' + round.missing + '"]');
+      finishRound(round, correctBtn, round.reveal);
+    }
+  }
+
+  function renderRound(){
+    var round = ROUNDS[state.order[state.idx]];
+    state.attempts = 0;
+    state.solved = false;
+    roundLabel.textContent = 'جولة ' + AR[state.idx + 1] + ' من ' + AR[state.order.length];
+    feedbackEl.textContent = '';
+    nextBtn.hidden = true;
+    replayBtn.hidden = true;
+    renderRun(round);
+    renderChoices(round);
+  }
+
+  function start(){
+    state.order = shuffleDifferent(['first','middle','last'], state.prevKey);
+    state.prevKey = state.order.join('|');
+    state.idx = 0;
+    renderRound();
+  }
+
+  nextBtn.addEventListener('click', function(){
+    if (state.idx < state.order.length - 1) {
+      state.idx++;
+      renderRound();
+    }
+  });
+
+  replayBtn.addEventListener('click', function(){ start(); });
+
+  start();
+})();
+</script>
+</body>
+</html>

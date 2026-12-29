@@ -1,0 +1,27 @@
+{
+ "name": "مصمم البيت — برنامج واحد",
+ "short_name": "مصمم البيت",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#f7faf8",
+ "theme_color": "#0b6b4f",
+ "icons": [
+  {
+   "src": "./icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ],
+ "description": "أرض وتقسيم وفرش ومقاسات وDXF وPDF وتكلفة وقائمة قص في برنامج واحد"
+}

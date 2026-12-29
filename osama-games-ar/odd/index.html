@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مين المختلف؟</title>
+<style>
+  :root{
+    --bg:#fffdf7;
+    --ink:#1b2330;
+    --line:#c3ccd8;
+    --btn:#eef3fa;
+    --accent:#1f5fa8;
+    --good:#0f6b3d;
+    --goodbg:#e4f6ea;
+    --focus:#b3490a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:18px;
+    line-height:1.55;
+    padding:16px;
+    display:flex;
+    justify-content:center;
+  }
+  main{width:100%;max-width:640px}
+  h1{font-size:clamp(24px,7vw,34px);margin:0 0 4px;text-align:center}
+  .sub{margin:0 0 12px;text-align:center;font-size:clamp(15px,4.4vw,20px)}
+  .bar{display:flex;justify-content:center;margin:0 0 12px}
+  .chip{background:#edf2f9;border:2px solid var(--line);border-radius:999px;padding:3px 16px;font-size:17px;font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .word{
+    min-height:96px;
+    min-width:0;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    font-family:inherit;
+    font-size:clamp(24px,8vw,38px);
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    background:var(--btn);
+    border:3px solid var(--line);
+    border-radius:18px;
+    padding:8px 6px;
+    cursor:pointer;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+  .word:hover{background:#e5edf8}
+  .word:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+  .word:disabled{cursor:default;opacity:1}
+  .word.correct{background:var(--goodbg);border-color:var(--good)}
+  .badge{font-size:.58em;font-weight:700;color:var(--good);border:2px solid var(--good);border-radius:999px;padding:0 8px;white-space:nowrap}
+  .feedback{
+    min-height:5.4em;
+    margin:16px 0 0;
+    padding:12px 14px;
+    background:#fff;
+    border:2px solid var(--line);
+    border-radius:14px;
+    font-size:clamp(15px,4.5vw,19px);
+  }
+  .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  .btn{
+    font-family:inherit;
+    font-size:clamp(17px,4.8vw,21px);
+    font-weight:700;
+    min-height:60px;
+    padding:8px 22px;
+    border-radius:16px;
+    border:3px solid var(--accent);
+    background:var(--accent);
+    color:#fff;
+    cursor:pointer;
+  }
+  .btn.ghost{background:#fff;color:var(--accent)}
+  .btn:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+  <h1>مين المختلف؟</h1>
+  <p class="sub">دوس على الكلمة اللي مش زي الباقي.</p>
+  <div class="bar"><span class="chip" id="progress" aria-hidden="true">جولة ١ من ٣</span></div>
+  <div class="grid" id="grid" role="group" aria-label="كلمات الجولة"></div>
+  <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+  <div class="actions">
+    <button type="button" class="btn" id="next" hidden>الجولة اللي جاية</button>
+    <button type="button" class="btn ghost" id="restart">العب من الأول</button>
+  </div>
+</main>
+<script>
+(function(){
+  "use strict";
+
+  var AR = ["١","٢","٣"];
+  var CLOSING = "خلصت التلات جولات! تحفة. تحب نلعب من الأول؟";
+
+  var ROUNDS = [
+    {
+      words: ["عيش","تفاحة","موز","مفتاح"],
+      odd: "مفتاح",
+      praise: "إيه الشطارة دي! عيش وتفاحة وموز كلهم أكل. لكن «مفتاح» مش أكل، هو حاجة بنستخدمها في البيت.",
+      nudge: "قربت خالص! تلاتة من الكلمات دول كلهم أكل. دور على الكلمة اللي مش أكل وجرّب تاني.",
+      reveal: "خلاص، هقولك: «مفتاح» هو اللي مش أكل. الباقي كله أكل."
+    },
+    {
+      words: ["قطة","كلب","عصفور","جزمة"],
+      odd: "جزمة",
+      praise: "إيه الشطارة دي! قطة وكلب وعصفور كلهم حيوانات. لكن «جزمة» مش حيوان، هي حاجة بنلبسها في رجلينا.",
+      nudge: "قربت خالص! تلاتة من الكلمات دول كلهم حيوانات. دور على الكلمة اللي مش حيوان وجرّب تاني.",
+      reveal: "خلاص، هقولك: «جزمة» هي اللي مش حيوان. الباقي كله حيوانات."
+    },
+    {
+      words: ["لبن","عصير","مية","فستان"],
+      odd: "فستان",
+      praise: "إيه الشطارة دي! لبن وعصير ومية كلهم بنشربهم. لكن «فستان» مش بنشربه، هو حاجة بنلبسها.",
+      nudge: "قربت خالص! تلاتة من الكلمات دول كلهم بنشربهم. دور على الكلمة اللي مش بنشربها وجرّب تاني.",
+      reveal: "خلاص، هقولك: «فستان» هو اللي مش بنشربه. الباقي كله بنشربه."
+    }
+  ];
+
+  var grid = document.getElementById("grid");
+  var feedback = document.getElementById("feedback");
+  var progress = document.getElementById("progress");
+  var nextBtn = document.getElementById("next");
+  var restartBtn = document.getElementById("restart");
+
+  var roundIndex = 0;
+  var misses = 0;
+  var locked = false;
+
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function firstWord(){
+    var b = grid.querySelector(".word");
+    if (b) { b.focus(); }
+  }
+
+  function render(moveFocus){
+    var r = ROUNDS[roundIndex];
+    misses = 0;
+    locked = false;
+    progress.textContent = "جولة " + AR[roundIndex] + " من ٣";
+    nextBtn.hidden = true;
+    grid.textContent = "";
+    shuffle([0,1,2,3]).forEach(function(i){
+      var w = r.words[i];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "word";
+      b.textContent = w;
+      b.setAttribute("data-word", w);
+      if (w === r.odd) { b.setAttribute("data-odd", "1"); }
+      b.addEventListener("click", function(){ pick(b, w, r); });
+      grid.appendChild(b);
+    });
+    feedback.textContent = "جولة " + AR[roundIndex] + " من ٣. دوس على الكلمة اللي مش زي الباقي.";
+    if (moveFocus) { firstWord(); }
+  }
+
+  function pick(btn, word, r){
+    if (locked) { return; }
+    if (word === r.odd){
+      locked = true;
+      var all = grid.querySelectorAll(".word");
+      for (var i = 0; i < all.length; i++){ all[i].disabled = true; }
+      btn.classList.add("correct");
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = "صح ✓";
+      badge.setAttribute("aria-hidden", "true");
+      btn.appendChild(badge);
+      btn.setAttribute("aria-label", word + "، صح");
+      var last = (roundIndex === ROUNDS.length - 1);
+      feedback.textContent = last ? (r.praise + " " + CLOSING) : r.praise;
+      if (last){
+        restartBtn.focus();
+      } else {
+        nextBtn.hidden = false;
+        nextBtn.focus();
+      }
+      return;
+    }
+    misses++;
+    feedback.textContent = (misses === 1) ? r.nudge : r.reveal;
+  }
+
+  nextBtn.addEventListener("click", function(){
+    if (roundIndex < ROUNDS.length - 1){
+      roundIndex++;
+      render(true);
+    }
+  });
+
+  restartBtn.addEventListener("click", function(){
+    roundIndex = 0;
+    render(true);
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>

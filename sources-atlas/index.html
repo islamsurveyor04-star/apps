@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>أطلس المصادر</title>
+<link rel="canonical" href="https://sources-atlas.pages.dev/" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>" />
+  <script type="module" crossorigin src="./assets/index-qxgeziZc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BPnu36Zu.css">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1d6a60"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="أطلس المصادر"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head>
+<body>
+<div id="root"></div>
+<script>window.__HOOKED='v1';
+(function(){
+  var KEY='sim-pos-atlas';
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({y:window.scrollY||0,hash:location.hash||'',ts:Date.now()}))}catch(e){}}
+  function restore(){var s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!s)return;
+    if(s.hash&&!location.hash){try{location.hash=s.hash}catch(e){}}
+    setTimeout(function(){try{window.scrollTo(0,s.y||0)}catch(e){}},700);
+    setTimeout(function(){try{window.scrollTo(0,s.y||0)}catch(e){}},1600);}
+  window.addEventListener('scroll',function(){clearTimeout(window.__st);window.__st=setTimeout(save,250)},{passive:true});
+  window.addEventListener('load',function(){setTimeout(function(){
+    restore();
+    if(document.getElementById('simReset'))return;
+    var b=document.createElement('button'); b.id='simReset'; b.textContent='\u21ba \u0645\u0646 \u0627\u0644\u0623\u0648\u0644';
+    b.style.cssText='position:fixed;bottom:14px;left:12px;z-index:99999;padding:9px 13px;border-radius:12px;border:0;background:#1d6a60;color:#fff;font-family:inherit;font-size:14px;box-shadow:0 2px 8px #0004';
+    b.onclick=function(){try{localStorage.removeItem(KEY)}catch(e){} try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};
+    document.body.appendChild(b);
+  },300);});
+})();
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script></body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نفس المحيط؟</title>
+<style>
+  :root{
+    --ink:#11161c; --muted:#4c5763; --line:#c9d2dc; --bg:#ffffff;
+    --ok:#1b6b3a; --okbg:#eaf6ee; --focus:#0b4f9c; --soft:#f7f9fb;
+    --u:clamp(30px, calc((100vw - 100px) / 4), 80px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:19px; line-height:1.7;
+    padding:18px 16px 40px; max-width:640px; margin:0 auto;
+  }
+  h1{font-size:23px; margin:0 0 6px}
+  .lead{color:var(--muted); font-size:16.5px; margin:0 0 14px}
+  .bar{font-size:16px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:12px}
+  .bar b{color:var(--ink)}
+  .qline{font-size:19px; font-weight:700; margin:0 0 10px}
+
+  .board{border:2px solid var(--line); border-radius:14px; padding:16px 14px; margin:0 0 8px; display:grid; gap:22px}
+  .group{display:grid; gap:10px; justify-items:start}
+  .glbl{font-size:15px; font-weight:700; color:var(--muted); margin:0}
+  .rect{position:relative; display:grid; gap:2px; background:#fff; border:2px solid #123; border-radius:4px; width:fit-content}
+  .cell{width:var(--u); height:var(--u); background:#fff; border:2px solid #b8c2cd; border-radius:2px}
+  .rail{position:absolute; display:flex; gap:2px}
+  .rail span{flex:1 1 0; background:#123; border-radius:1px}
+  .rail.top{left:0; right:0; top:-8px; height:5px; direction:rtl}
+  .rail.bottom{left:0; right:0; bottom:-8px; height:5px; direction:rtl}
+  .rail.right{top:0; bottom:0; right:-8px; width:5px; flex-direction:column}
+  .rail.left{top:0; bottom:0; left:-8px; width:5px; flex-direction:column}
+  .rect.ok{border-color:var(--ok)}
+  .rect.ok .cell{border-color:#8fbfa2; background:var(--okbg)}
+  .rect.ok .rail span{background:var(--ok)}
+
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 4px}
+  .pick{
+    min-height:86px; padding:12px 8px; font:inherit; font-size:19px; font-weight:700;
+    color:#fff; background:#123; border:2px solid #123; border-radius:12px; cursor:pointer;
+  }
+  .pick:hover{background:#1d2b3a}
+  .pick:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .pick[aria-disabled="true"]{cursor:default; opacity:.7}
+  .pick.ok{background:var(--ok); border-color:var(--ok); opacity:1}
+  .pick.tried{background:#8c96a1; border-color:#8c96a1}
+
+  .fb{margin:14px 0 0; padding:12px 14px; border-radius:12px; font-size:17px; border:1px solid transparent}
+  .fb:empty{display:none}
+  .fb.hint{background:#f2f5f9; border-color:var(--line)}
+  .fb.good{background:var(--okbg); border-color:var(--ok)}
+  .fb.reveal{background:var(--soft); border-color:var(--line)}
+  .fb .why{display:block; margin-top:6px; color:var(--muted); font-size:16.5px}
+
+  .actions{margin:16px 0 0; display:grid; gap:10px}
+  .btn{min-height:60px; padding:12px 18px; font:inherit; font-size:20px; font-weight:700; border-radius:12px; border:2px solid #123; background:#123; color:#fff; cursor:pointer}
+  .btn:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .btn[hidden]{display:none}
+  .foot{margin:24px 0 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:14.5px}
+</style>
+</head>
+<body>
+
+<h1>نفس المحيط؟</h1>
+<p class="lead">حوالين كل مستطيل حافة متقسّمة لأجزاء، كل جزء بطول مربع واحد. عد أجزاء الحافة بتاعة كل مستطيل، وقارن، وبعدين اختار الإجابة.</p>
+
+<div class="bar" id="roundlbl">الجولة <b>١</b> من <b>٣</b></div>
+
+<p class="qline" id="qline">—</p>
+
+<div class="board">
+  <div class="group">
+    <p class="glbl">المستطيل الأول</p>
+    <div class="rect" id="r1"></div>
+  </div>
+  <div class="group">
+    <p class="glbl">المستطيل التاني</p>
+    <div class="rect" id="r2"></div>
+  </div>
+</div>
+
+<div class="opts" id="opts"></div>
+
+<div class="fb" id="fb" role="status" aria-live="polite"></div>
+
+<div class="actions">
+  <button class="btn" id="next" type="button" hidden>الجولة اللي بعدها</button>
+  <button class="btn" id="again" type="button" hidden>العب تاني</button>
+</div>
+
+<p class="foot">الصفحة دي شغالة لوحدها على جهازك: مفيش صور، ولا صوت، ولا وقت، ولا إنترنت، ومفيش حاجة بتتسجل.</p>
+
+<script>
+(function(){
+  "use strict";
+
+  var ARABIC = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARABIC[+d]; }); }
+  function shuffled(a){
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
+
+  // rows x cols; perimeter is 2 * (rows + cols)
+  var PAIRS = [
+    [[1, 4], [2, 3]],   // 10 and 10, different shapes
+    [[2, 4], [3, 3]],   // 12 and 12, different shapes
+    [[3, 4], [2, 3]]    // 14 and 10, not equal
+  ];
+
+  var el = {
+    roundlbl: document.getElementById("roundlbl"),
+    qline: document.getElementById("qline"),
+    r1: document.getElementById("r1"),
+    r2: document.getElementById("r2"),
+    opts: document.getElementById("opts"),
+    fb: document.getElementById("fb"),
+    next: document.getElementById("next"),
+    again: document.getElementById("again")
+  };
+
+  var rounds = [], idx = 0, wrongHere = 0, answered = false;
+
+  function makeRound(pair){
+    var a = { rows: pair[0][0], cols: pair[0][1] }, b = { rows: pair[1][0], cols: pair[1][1] };
+    a.perimeter = 2 * (a.rows + a.cols); b.perimeter = 2 * (b.rows + b.cols);
+    return { a: a, b: b, equal: a.perimeter === b.perimeter };
+  }
+  function buildRounds(){ return shuffled(PAIRS).map(makeRound); }
+
+  function setFeedback(kind, main, why){
+    el.fb.className = "fb " + kind;
+    el.fb.textContent = main;
+    if (why){
+      var s = document.createElement("span");
+      s.className = "why";
+      s.textContent = why;
+      el.fb.appendChild(s);
+    }
+  }
+  function clearFeedback(){ el.fb.className = "fb"; el.fb.textContent = ""; }
+
+  function rail(cls, count){
+    var r = document.createElement("div");
+    r.className = "rail " + cls;
+    r.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < count; i++) r.appendChild(document.createElement("span"));
+    return r;
+  }
+
+  function buildRect(host, shape, name){
+    host.textContent = "";
+    host.className = "rect";
+    host.style.gridTemplateColumns = "repeat(" + shape.cols + ", var(--u))";
+    for (var i = 0; i < shape.rows; i++){
+      for (var j = 0; j < shape.cols; j++){
+        var c = document.createElement("div");
+        c.className = "cell";
+        host.appendChild(c);
+      }
+    }
+    host.appendChild(rail("top", shape.cols));
+    host.appendChild(rail("bottom", shape.cols));
+    host.appendChild(rail("right", shape.rows));
+    host.appendChild(rail("left", shape.rows));
+    host.setAttribute("role", "img");
+    host.setAttribute("aria-label", name + ": " + ar(shape.rows) + " صفوف و" + ar(shape.cols) +
+      " أعمدة، والحافة حواليه متقسّمة: " + ar(shape.cols) + " أجزاء فوق، و" + ar(shape.cols) +
+      " تحت، و" + ar(shape.rows) + " على كل جانب.");
+  }
+
+  function render(){
+    var r = rounds[idx];
+    answered = false; wrongHere = 0;
+    clearFeedback();
+    el.next.hidden = true; el.again.hidden = true;
+    el.next.textContent = (idx === rounds.length - 1) ? "خلصنا" : "الجولة اللي بعدها";
+    el.roundlbl.innerHTML = "الجولة <b>" + ar(idx + 1) + "</b> من <b>" + ar(rounds.length) + "</b>";
+    el.qline.textContent = "محيط المستطيلين زي بعض، ولا لأ؟";
+    buildRect(el.r1, r.a, "المستطيل الأول");
+    buildRect(el.r2, r.b, "المستطيل التاني");
+
+    el.opts.textContent = "";
+    [["yes", "آه، نفس المحيط"], ["no", "لأ، مش نفس المحيط"]].forEach(function(p){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pick";
+      b.setAttribute("data-answer", p[0]);
+      b.setAttribute("aria-label", p[1]);
+      b.textContent = p[1];
+      b.addEventListener("click", function(){ pick(b, p[0], r); });
+      el.opts.appendChild(b);
+    });
+
+    var first = el.opts.querySelector(".pick");
+    if (first) first.focus();
+  }
+
+  function lockAll(){
+    Array.prototype.forEach.call(el.opts.querySelectorAll(".pick"), function(b){
+      b.setAttribute("aria-disabled", "true");
+    });
+  }
+  function markOk(key){
+    var b = el.opts.querySelector('.pick[data-answer="' + key + '"]');
+    if (b) b.classList.add("ok");
+    el.r1.className = "rect ok";
+    el.r2.className = "rect ok";
+  }
+
+  function sideLine(shape){
+    return ar(shape.cols) + " + " + ar(shape.cols) + " + " + ar(shape.rows) + " + " + ar(shape.rows) + " = " + ar(shape.perimeter);
+  }
+
+  function explain(r){
+    var main = r.equal ? "صح ✓ محيط المستطيلين زي بعض." : "صح ✓ محيط المستطيلين مش زي بعض.";
+    var why = "المستطيل الأول حواليه " + ar(r.a.perimeter) + " وحدة (" + sideLine(r.a) + ")، والتاني حواليه " +
+      ar(r.b.perimeter) + " وحدة (" + sideLine(r.b) + "). إحنا بنعد أجزاء الحافة اللي حوالين المستطيل، مش المربعات اللي جوّاه.";
+    return { main: main, why: why };
+  }
+
+  function hintFor(){
+    return "مش ده. عد أجزاء الحافة بس: فوق كام جزء، وتحت كام، وعلى كل جانب كام، واجمعهم لكل مستطيل لوحده. المربعات اللي جوّه مش من الحافة.";
+  }
+
+  function pick(btn, key, r){
+    if (answered || btn.getAttribute("aria-disabled") === "true") return;
+    var correct = r.equal ? "yes" : "no";
+
+    if (key === correct){
+      answered = true;
+      markOk(key);
+      lockAll();
+      var e = explain(r);
+      setFeedback("good", e.main, e.why);
+      el.next.hidden = false;
+      el.next.focus();
+      return;
+    }
+
+    wrongHere++;
+    btn.classList.add("tried");
+    btn.setAttribute("aria-disabled", "true");
+
+    if (wrongHere === 1){
+      setFeedback("hint", hintFor());
+      var left = el.opts.querySelector('.pick:not([aria-disabled="true"])');
+      if (left) left.focus();
+      return;
+    }
+
+    answered = true;
+    markOk(correct);
+    lockAll();
+    var e2 = explain(r);
+    setFeedback("reveal", "الإجابة هي: " + (r.equal ? "آه، نفس المحيط." : "لأ، مش نفس المحيط."), e2.why);
+    el.next.hidden = false;
+    el.next.focus();
+  }
+
+  el.next.addEventListener("click", function(){
+    if (idx < rounds.length - 1){
+      idx++;
+      render();
+      return;
+    }
+    el.r1.textContent = ""; el.r2.textContent = "";
+    el.opts.textContent = "";
+    el.qline.textContent = "ثلاث جولات: مرة المحيطين زي بعض، ومرة لأ.";
+    el.roundlbl.textContent = "التلات جولات خلصوا";
+    setFeedback("good", "برافو، خلصت التلات جولات.", "لو حبيت تلعب تاني، ترتيب الجولات بيتغيّر كل مرة.");
+    el.next.hidden = true;
+    el.again.hidden = false;
+    el.again.focus();
+  });
+
+  el.again.addEventListener("click", function(){
+    rounds = buildRounds();
+    idx = 0;
+    render();
+  });
+
+  rounds = buildRounds();
+  render();
+})();
+</script>
+</body>
+</html>

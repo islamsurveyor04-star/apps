@@ -1,0 +1,50 @@
+{
+ "id": "./?app=board",
+ "name": "لوحة إسلام",
+ "short_name": "اللوحة",
+ "description": "لوحة المهام اليومية",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./?app=board",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "portrait",
+ "background_color": "#f7f7f5",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "./icon-board-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-board-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-board-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "الداشبورد",
+   "short_name": "داشبورد",
+   "url": "./dashboard.html"
+  },
+  {
+   "name": "نبض الأوامر",
+   "short_name": "النبض",
+   "url": "./pulse.html"
+  }
+ ]
+}

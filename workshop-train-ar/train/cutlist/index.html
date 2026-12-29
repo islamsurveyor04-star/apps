@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>مراجعة قايمة القطع على الرسمة قبل طلب الخامات</title>
+<style>
+:root{--ink:#1d1d1a;--muted:#5a5a53;--line:#d8d5cc;--paper:#fbfaf5;--bg:#f2f0e9;--accent:#0d5c52;--soft:#e8efec;--ok:#1f6b3c;--bad:#8a2f1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.9;font-size:17px}
+.wrap{max-width:44rem;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:23px;line-height:1.6;margin:0 0 8px}
+h2{font-size:19px;line-height:1.6;margin:0 0 6px}
+h3{font-size:15px;color:var(--muted);margin:16px 0 6px;font-weight:700}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.note{border-right:4px solid var(--accent);background:var(--soft);padding:8px 12px;margin:14px 0}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 26px}
+button{font:inherit;cursor:pointer;background:#fff;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:7px 16px}
+button:hover{background:var(--soft)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;top:-60px;right:16px;background:#fff;border:1px solid var(--accent);padding:6px 12px;border-radius:4px;color:var(--accent);text-decoration:none}
+.skip:focus{top:12px}
+.case{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin:0 0 26px}
+.sheet{background:var(--paper);border:1px dashed var(--line);border-radius:6px;padding:12px 14px;margin:8px 0 14px}
+.sheet ul{margin:6px 0 8px;padding-inline-start:26px}
+.sheet p:last-child,.sheet ul:last-child{margin-bottom:0}
+.readings{margin:6px 0 10px;padding-inline-start:24px}
+.readings li{margin-bottom:6px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;margin-bottom:8px;padding:0}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin-bottom:8px;cursor:pointer;background:#fff}
+.opt:hover{background:#f8f7f1}
+.opt:focus-within{border-color:var(--accent);background:var(--soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opt.chosen{border-color:var(--accent);background:var(--soft)}
+.opt input{flex:0 0 auto;width:18px;height:18px;margin:7px 0 0;accent-color:var(--accent)}
+.feedback{display:none;margin:12px 0 0;padding:12px 14px;border-radius:6px;border:1px solid var(--line);background:var(--paper)}
+.feedback.show{display:block}
+.feedback.ok{border-color:#9cc3a9;background:#eef6f0}
+.feedback.bad{border-color:#d8b1a6;background:#fbf0ed}
+.feedback strong{display:block;margin-bottom:4px}
+.feedback.ok strong{color:var(--ok)}
+.feedback.bad strong{color:var(--bad)}
+.feedback p:last-child{margin-bottom:0}
+.foot{border-top:1px solid var(--line);margin-top:10px;padding-top:14px;font-size:15px}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطي للنص الأساسي</a>
+<div class="wrap">
+<header>
+<h1>مراجعة قايمة القطع على الرسمة قبل طلب الخامات</h1>
+<p class="muted">تلات حالات من التدريب: الورقة اللي قدامك، وقراءتين قصيرتين ليها، وبعدين اختيار واحد.</p>
+<p class="muted">الحالات هنا هي التانية والتالتة والرابعة من تدريب قايمة القطع. حالة الجناب يمين وشمال مش في النسخة دي، وعشان كده الترقيم بيبدأ من التانية.</p>
+<div class="note">
+<p>القايمة والرسمة لازم يقولوا نفس الحاجة قبل ما أي خامات تتطلب. اللي مش مكتوب ما يتخمنش: مش تخمن وحدة، ومش تخمن ناحية، ومش تخمن مراجعة.</p>
+<p>الحالات هنا مخترعة، والرسمات موصوفة بالكلام، ومفيش فيها مقاسات ولا أسعار.</p>
+</div>
+</header>
+<div class="toolbar">
+<button type="button" id="reset">محاولة جديدة</button>
+<span class="muted" id="progress">ولا حالة متجاوبة</span>
+</div>
+<p id="announce" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+<main id="main">
+<section class="case" aria-labelledby="h2-case">
+<h2 id="h2-case">الحالة التانية: قطعة مكتوبة مرتين</h2>
+<h3>الورقة اللي قدامك</h3>
+<div class="sheet">
+<p>قايمة قطع لوحدة رفوف، وفيها تلات سطور:</p>
+<ul>
+<li>لوح رف، كود ر-١٢، العدد ٣</li>
+<li>لوح رف، كود ر-١٢، العدد ٢</li>
+<li>قايم، كود ق-٤، العدد ٢</li>
+</ul>
+<p>والرسمة: وصف للوحدة من الجنب، والرفوف مرسومة في الوصف، ومكتوب جنبها إن الرفوف كلها من نفس نوع اللوح. الرسمة مش بتعدّ الرفوف بالكلام، ومفيش فيها رقم للعدد.</p>
+</div>
+<h3>قراءتين قصيرتين للورقة</h3>
+<ol class="readings">
+<li><strong>قراءة أولى:</strong> السطرين اللي بكود ر-١٢ قطعة واحدة اتقسمت على سطرين.</li>
+<li><strong>قراءة تانية:</strong> السطرين قطعتين مختلفتين خدوا نفس الكود بالغلط.</li>
+</ol>
+<p class="muted">الورقة ما بتحسمهوش: القايمة مش بتقول أنهي القراءتين، والرسمة مش بتعدّ الرفوف، فالحسم مش منها.</p>
+<fieldset class="choices">
+<legend>إيه اللي يتوقف، وإيه اللي يتأكد؟</legend>
+<label class="opt"><input type="radio" name="c2" value="a" data-verdict="bad" data-text="الجمع على طول تخمين: القايمة مش بتقول إن السطرين قطعة واحدة، فمجموعهم مش متأكد."><span>نجمع العددين: ٣ + ٢ = ٥، ونكمل على الأساس ده.</span></label>
+<label class="opt"><input type="radio" name="c2" value="b" data-verdict="bad" data-text="شيل سطر من غير تأكيد تخمين برضه: القايمة مش بتقول إن السطر التاني زيادة."><span>نشيل السطر اللي عدده أقل، ونكمل بالسطر التاني.</span></label>
+<label class="opt"><input type="radio" name="c2" value="c" data-verdict="ok" data-text="طلب الخامات يقف عند السطرين دول لحد ما اللي كاتب القايمة يحسم. لو قطعة واحدة، السطرين يتلموا في سطر واحد بالعدد اللي يتأكد منه، مش بالجمع على طول. ولو قطعتين مختلفتين، كل واحدة تاخد كودها. ما يتجمعوش على بعض من غير تأكيد، وما يتشالش واحد منهم من غير تأكيد."><span>طلب الخامات يقف عند السطرين، والحسم يجي من اللي كاتب القايمة ويتكتب في القايمة نفسها.</span></label>
+</fieldset>
+<div class="feedback"></div>
+</section>
+
+<section class="case" aria-labelledby="h3-case">
+<h2 id="h3-case">الحالة التالتة: عدد من غير وحدة</h2>
+<h3>الورقة اللي قدامك</h3>
+<div class="sheet">
+<p>قايمة قطع لوحدة أدراج، وفيها تلات سطور:</p>
+<ul>
+<li>لوح درج، العدد ٤</li>
+<li>قايم، العدد ٢ قطعة</li>
+<li>مفصلات، العدد ٣ أزواج</li>
+</ul>
+<p>والرسمة: وصف للوحدة من فوق، والأدراج مرسومة، ومكتوب في الوصف إن الأدراج من نفس نوع اللوح.</p>
+</div>
+<h3>قراءتين قصيرتين للورقة</h3>
+<ol class="readings">
+<li><strong>قراءة أولى:</strong> الـ٤ عدد قطع، زي السطرين اللي جانبهم مكتوب فيهم الوحدة صريحة.</li>
+<li><strong>قراءة تانية:</strong> الـ٤ طول أو حاجة تانية، مش عدد قطع.</li>
+</ol>
+<p class="muted">الورقة ما بتحسمهوش: سطر لوح الدرج هو الوحيد الناقص الوحدة، والرسمة موصوفة بالكلام، ومفيش فيها ولا في القايمة حاجة تحسم الوحدة.</p>
+<fieldset class="choices">
+<legend>إيه اللي يتوقف، وإيه اللي يتأكد؟</legend>
+<label class="opt"><input type="radio" name="c3" value="a" data-verdict="bad" data-text="الوحدة من السطر اللي جنبه تخمين: القايمة مش بتقول إن لوح الدرج بيتعدّ زي السطرين التانيين، والوحدة الغلط بتغيّر قراءة السطر كله."><span>ناخد الوحدة من السطر اللي جنبه، ونكتب «٤ قطع».</span></label>
+<label class="opt"><input type="radio" name="c3" value="b" data-verdict="bad" data-text="العدد من غير وحدة مش كفاية للطلب: مفيش وحدة تتخمن من العدد نفسه ولا من الرسمة."><span>نكمل بالعدد ٤ زي ما هو، والوحدة تتحدد وقت الطلب.</span></label>
+<label class="opt"><input type="radio" name="c3" value="c" data-verdict="ok" data-text="الوحدة تتكتب في القايمة بكلام صريح من اللي كاتب القايمة، وتتأكد إنها هي المقصودة. طلب الخامات بيقف عند السطر ده لحد ما الوحدة تتكتب وتتأكد. وبعد ما تتكتب، السطر يتقابل مع الرسمة من تاني، لأن الوحدة الغلط بتغيّر قراءة السطر كله."><span>طلب الخامات يقف عند سطر لوح الدرج لحد ما الوحدة تتكتب بكلام صريح من كاتب القايمة وتتأكد، وبعدها السطر يتقابل مع الرسمة من تاني.</span></label>
+</fieldset>
+<div class="feedback"></div>
+</section>
+<section class="case" aria-labelledby="h4-case">
+<h2 id="h4-case">الحالة الرابعة: مراجعة مش متطابقة</h2>
+<h3>الورقة اللي قدامك</h3>
+<div class="sheet">
+<p>قايمة قطع لوحدة مكتب، وفوق القايمة في راسها مكتوب: «حسب الرسمة، مراجعة ب».</p>
+<p>والرسمة اللي في الإيد: في ركنها مكتوب «مراجعة ج»، وتحتها سجل تعديلات صغير فيه سطرين، واحد لمراجعة ب وواحد لمراجعة ج. ومفيش في الورقة أي كلام يقول أنهي مراجعة هي السارية، ولا مين اللي يعتمدها.</p>
+</div>
+<h3>قراءتين قصيرتين للورقة</h3>
+<ol class="readings">
+<li><strong>قراءة أولى:</strong> الرسمة الأحدث (مراجعة ج) هي اللي القايمة تتقابل معاها.</li>
+<li><strong>قراءة تانية:</strong> القايمة مكتوبة على مراجعة ب، فهي اللي ماشية.</li>
+</ol>
+<p class="muted">الورقة ما بتحسمهوش: الرقمين مش واحد، ومفيش حاجة في الورقة تحسم أنهي واحدة القايمة اتعملت عليها ولا أنهي واحدة السارية.</p>
+<fieldset class="choices">
+<legend>إيه اللي يتوقف، وإيه اللي يتأكد؟</legend>
+<label class="opt"><input type="radio" name="c4" value="a" data-verdict="bad" data-text="الرسمة الأحدث مش بالضرورة هي اللي القايمة ماشية عليها، ومفيش في الورقة حاجة تقول إن مراجعة ج هي السارية."><span>نمشي على الرسمة الأحدث، مراجعة ج، ونظبط القايمة عليها.</span></label>
+<label class="opt"><input type="radio" name="c4" value="b" data-verdict="bad" data-text="القايمة مش بالضرورة صح لمجرد إنها مكتوبة ومختومة، والرقم اللي في راسها مش متأكد إنه هو الساري."><span>القايمة مكتوبة ومختومة، فنكمل عليها زي ما هي.</span></label>
+<label class="opt"><input type="radio" name="c4" value="c" data-verdict="ok" data-text="المراجعة السارية تتأكد من اللي بيعتمد الرسمة، وتتكتب في راس القايمة وفي ركن الرسمة بنفس الرقم. ولو السارية هي ج، القايمة تتظبط عليها الأول. وقبل ما المراجعة تتأكد، طلب الخامات بيقف كله، مش سطر واحد: القايمة كلها مبنية على مراجعة مش معروفة."><span>طلب الخامات كله يقف لحد ما المراجعة السارية تتأكد من اللي بيعتمد الرسمة، وتتكتب بنفس الرقم في راس القايمة وفي ركن الرسمة.</span></label>
+</fieldset>
+<div class="feedback"></div>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  "use strict";
+  var announce = document.getElementById('announce');
+  var progress = document.getElementById('progress');
+  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
+  var resetBtn = document.getElementById('reset');
+
+  function opts(section){ return Array.prototype.slice.call(section.querySelectorAll('.opt')); }
+
+  function updateProgress(){
+    var n = 0;
+    cases.forEach(function(c){ if(c.querySelector('input:checked')){ n++; } });
+    if(n === 0){ progress.textContent = 'لسه ما اتجاوبتش ولا حالة'; }
+    else if(n === cases.length){ progress.textContent = 'التلات حالات اتجاوبت'; }
+    else { progress.textContent = 'اتجاوبت ' + n + ' من ' + cases.length; }
+  }
+
+  function onChoose(e){
+    var input = e.target;
+    if(!input || input.type !== 'radio'){ return; }
+    var section = input.closest('.case');
+    var box = section.querySelector('.feedback');
+    var ok = input.getAttribute('data-verdict') === 'ok';
+    var body = input.getAttribute('data-text');
+    var title = ok ? 'مقبول' : 'مش مقبول';
+
+    box.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+    box.textContent = '';
+    var head = document.createElement('strong');
+    head.textContent = title;
+    box.appendChild(head);
+    var p1 = document.createElement('p');
+    p1.textContent = body;
+    box.appendChild(p1);
+
+    var extra = '';
+    if(!ok){
+      var right = section.querySelector('input[data-verdict="ok"]');
+      extra = right.getAttribute('data-text');
+      var p2 = document.createElement('p');
+      p2.textContent = 'الصح: ' + extra;
+      box.appendChild(p2);
+    }
+
+    opts(section).forEach(function(l){ l.classList.remove('chosen'); });
+    var label = input.closest('.opt');
+    if(label){ label.classList.add('chosen'); }
+
+    var caseName = section.querySelector('h2').textContent;
+    var msg = caseName + '. ' + title + '. ' + body;
+    if(extra){ msg += ' الصح: ' + extra; }
+    announce.textContent = msg;
+
+    updateProgress();
+  }
+
+  cases.forEach(function(c){
+    c.addEventListener('change', onChoose);
+    var box = c.querySelector('.feedback');
+    if(box && !box.id){ box.id = 'fb-' + (c.querySelector('input').name); }
+    var fs = c.querySelector('fieldset');
+    if(fs && box){ fs.setAttribute('aria-describedby', box.id); }
+  });
+
+  resetBtn.addEventListener('click', function(){
+    cases.forEach(function(c){
+      Array.prototype.slice.call(c.querySelectorAll('input')).forEach(function(i){ i.checked = false; });
+      opts(c).forEach(function(l){ l.classList.remove('chosen'); });
+      var box = c.querySelector('.feedback');
+      if(box){ box.className = 'feedback'; box.textContent = ''; }
+    });
+    updateProgress();
+    announce.textContent = 'اتمسحت الاختيارات كلها، والملاحظات اتشالت. ابدأ من الأول.';
+  });
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>

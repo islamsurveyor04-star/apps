@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>مساعدين المصنع</title>
+<style>
+  :root{
+    --walnut:#4a2a12; --page:#e6e9ee; --ink:#14181f; --muted:#3d4654;
+    --blue:#0a4fc4; --green:#0b6b2c; --green-bg:#d8f1df;
+    --line:#b9c0ca; --track:#d3d8df;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--page);color:var(--ink);
+    font:17px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;
+    overflow-wrap:break-word;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:8px 10px 14px}
+
+  header{background:var(--walnut);color:#fff;border-radius:12px;padding:8px}
+  .title{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  h1{font-size:21px}
+  h2{font-size:21px}
+
+  .btn{
+    display:inline-flex;align-items:center;flex:none;height:32px;padding:0 12px;
+    border:2px solid currentColor;border-radius:8px;
+    font-size:15px;font-weight:700;text-decoration:none;
+  }
+  header .btn{color:#fff}
+
+
+  .summary{
+    background:#fff;color:var(--ink);border-radius:8px;padding:6px;
+    text-align:center;font-size:clamp(14px,4.3vw,17px);font-weight:600;
+  }
+  .summary span{white-space:nowrap}
+  .summary b{font-size:1.12em}
+  .summary .work{color:var(--blue)}
+  .summary .fin{color:var(--green)}
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:6px 12px;margin-top:8px;
+  }
+
+  summary{display:flex;align-items:center;gap:10px;min-height:36px;list-style:none;cursor:pointer}
+  summary::-webkit-details-marker{display:none}
+  summary .btn{color:var(--blue)}
+  summary .btn::after{content:"عرض"}
+  details[open] summary .btn::after{content:"إخفاء"}
+  :focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+
+  ul{list-style:none}
+  li{border-top:1px solid var(--track);padding:4px 0 3px}
+  li p{font-weight:600}
+
+  .progress{--c:var(--blue);display:flex;align-items:center;gap:10px}
+  .progress i{
+    flex:1;height:8px;border-radius:4px;
+    background:
+      linear-gradient(var(--c),var(--c)) right / var(--p) 100% no-repeat,
+      repeating-linear-gradient(to left,transparent 0 calc(10% - 1px),#8b95a3 calc(10% - 1px) 10%),
+
+      var(--track);
+  }
+  .progress b{min-width:3em;text-align:left;font-size:16px}
+  .progress.done{--c:var(--green)}
+  .progress.done b{color:var(--green)}
+
+  .idle{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:48px}
+  .ready{background:var(--green-bg);color:var(--green);border-radius:6px;padding:1px 10px;font-weight:700;font-size:16px}
+  .note{color:var(--muted);font-size:16px;white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <div class="title">
+      <h1>مساعدين المصنع</h1>
+      <a class="btn" href="">تحديث</a>
+    </div>
+    <p class="summary">
+      <span>إجمالي البنود <b>١٥٧</b></span> ·
+      <span>شغال <b class="work">٣٢</b></span> ·
+      <span>خلص <b class="fin">١١</b></span>
+    </p>
+  </header>
+
+  <section class="card">
+    <details open>
+      <summary><h2>010</h2><span class="btn"></span></summary>
+      <ul>
+        <li>
+          <p>مصاريف الورشة وتقارير الفترة</p>
+
+          <div class="progress" style="--p:0%"><i></i><b>٠٪</b></div>
+        </li>
+        <li>
+          <p>واجهة طلب تعديل المقاسات</p>
+          <div class="progress" style="--p:0%"><i></i><b>٠٪</b></div>
+        </li>
+        <li>
+          <p>واجهة رفع الصور المقترحة</p>
+          <div class="progress" style="--p:0%"><i></i><b>٠٪</b></div>
+        </li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card">
+    <details open>
+      <summary><h2>011</h2><span class="btn"></span></summary>
+      <ul>
+        <li>
+          <p><bdi>Civil&nbsp;3D</bdi> قراءة نموذج تصريف بالجاذبية</p>
+          <div class="progress" style="--p:0%"><i></i><b>٠٪</b></div>
+        </li>
+        <li>
+          <p><bdi>Civil&nbsp;3D</bdi> قراءة نموذج مياه مضغوطة</p>
+          <div class="progress" style="--p:0%"><i></i><b>٠٪</b></div>
+        </li>
+        <li>
+          <p><bdi>GIS</bdi> مصفوفة الأدوار</p>
+          <div class="progress done" style="--p:100%"><i></i><b>١٠٠٪</b></div>
+        </li>
+      </ul>
+    </details>
+
+  </section>
+
+  <section class="card idle">
+    <h2><bdi>ChatGPT</bdi></h2>
+    <span class="ready">جاهز</span>
+    <span class="note">مفيش مهمة شغالة</span>
+  </section>
+
+  <section class="card idle">
+    <h2><bdi>Gemini</bdi></h2>
+    <span class="ready">جاهز</span>
+    <span class="note">مفيش مهمة شغالة</span>
+  </section>
+
+  <section class="card idle">
+    <h2><bdi>Muse</bdi></h2>
+    <span class="ready">جاهز</span>
+    <span class="note">مفيش مهمة شغالة</span>
+  </section>
+
+</main>
+</body>
+</html>

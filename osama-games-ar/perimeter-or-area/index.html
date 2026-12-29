@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محيط ولا مساحة؟</title>
+<style>
+  :root{
+    --ink:#11161c; --muted:#4c5763; --line:#c9d2dc; --bg:#ffffff;
+    --ok:#1b6b3a; --okbg:#eaf6ee; --focus:#0b4f9c; --soft:#f7f9fb;
+    --u:clamp(28px, calc((100vw - 120px) / 4), 64px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:19px; line-height:1.7;
+    padding:18px 16px 40px; max-width:640px; margin:0 auto;
+  }
+  h1{font-size:23px; margin:0 0 6px}
+  .lead{color:var(--muted); font-size:16.5px; margin:0 0 14px}
+  .bar{font-size:16px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:12px}
+  .bar b{color:var(--ink)}
+  .scenario{font-size:20px; font-weight:700; margin:0 0 12px}
+  .qline{font-size:19px; font-weight:700; margin:0 0 10px; color:var(--muted)}
+
+  .board{border:2px solid var(--line); border-radius:14px; padding:20px 16px 22px; margin:0 0 6px; display:grid; justify-items:center; gap:10px}
+  .glbl{font-size:15px; font-weight:700; color:var(--muted); margin:0}
+  .rect{position:relative; display:grid; gap:2px; background:#fff; border:2px solid #123; border-radius:4px; width:fit-content}
+  .cell{width:var(--u); height:var(--u); background:#fff; border:2px solid #b8c2cd; border-radius:2px}
+  .rail{position:absolute; display:flex; gap:2px}
+  .rail span{flex:1 1 0; background:#123; border-radius:1px}
+  .rail.top{left:0; right:0; top:-9px; height:5px}
+  .rail.bottom{left:0; right:0; bottom:-9px; height:5px}
+  .rail.right{top:0; bottom:0; right:-9px; width:5px; flex-direction:column}
+  .rail.left{top:0; bottom:0; left:-9px; width:5px; flex-direction:column}
+  .rect.ok{border-color:var(--ok)}
+  .rect.ok .cell{border-color:#8fbfa2; background:var(--okbg)}
+  .rect.ok .rail span{background:var(--ok)}
+
+  .opts{display:grid; gap:10px; margin:18px 0 4px}
+  .pick{
+    min-height:78px; padding:12px 14px; font:inherit; font-size:19px; font-weight:700;
+    color:#fff; background:#123; border:2px solid #123; border-radius:12px; cursor:pointer; text-align:center;
+  }
+  .pick:hover{background:#1d2b3a}
+  .pick:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .pick[aria-disabled="true"]{cursor:default; opacity:.7}
+  .pick.ok{background:var(--ok); border-color:var(--ok); opacity:1}
+  .pick.tried{background:#8c96a1; border-color:#8c96a1}
+
+  .fb{margin:14px 0 0; padding:12px 14px; border-radius:12px; font-size:17px; border:1px solid transparent}
+  .fb:empty{display:none}
+  .fb.hint{background:#f2f5f9; border-color:var(--line); color:var(--muted)}
+  .fb.good{background:var(--okbg); border-color:var(--ok)}
+  .fb.reveal{background:var(--soft); border-color:var(--line)}
+  .fb .why{display:block; margin-top:6px; color:var(--muted); font-size:16.5px}
+
+  .actions{margin:16px 0 0; display:grid; gap:10px}
+  .btn{min-height:60px; padding:12px 18px; font:inherit; font-size:20px; font-weight:700; border-radius:12px; border:2px solid #123; background:#123; color:#fff; cursor:pointer}
+  .btn:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .btn[hidden]{display:none}
+  .board[hidden],.qline[hidden]{display:none}
+  .foot{margin:24px 0 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:14.5px}
+</style>
+</head>
+<body>
+
+<h1>محيط ولا مساحة؟</h1>
+<p class="lead">في كل جولة هتشوف أرضية على شكل مستطيل، وحوالينها أجزاء الحافة. المطلوب مرة تغطية الأرضية بالبلاط، ومرة لفّ شريط حوالينها. اختار الطريقة اللي تناسب المطلوب.</p>
+
+<div class="bar" id="roundlbl">الجولة <b>١</b> من <b>٣</b></div>
+
+<p class="scenario" id="scenario">—</p>
+
+<div class="board" id="board">
+  <p class="glbl">الأرضية</p>
+  <div class="rect" id="rect"></div>
+</div>
+
+<p class="qline" id="qline">نعدّ إيه؟</p>
+
+<div class="opts" id="opts"></div>
+
+<div class="fb" id="fb" role="status" aria-live="polite"></div>
+
+<div class="actions">
+  <button class="btn" id="next" type="button" hidden>الجولة اللي بعدها</button>
+  <button class="btn" id="again" type="button" hidden>العب تاني</button>
+</div>
+
+<p class="foot">الصفحة دي شغالة لوحدها على جهازك: مفيش صور، ولا صوت، ولا وقت، ولا إنترنت، ومفيش حاجة بتتسجل.</p>
+
+<script>
+(function(){
+  "use strict";
+
+  var ARABIC = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARABIC[+d]; }); }
+
+  // Arabic counted-noun agreement: 1, 2 (dual), 3-10 (plural), 11+ (singular)
+  var NOUNS = {
+    unit:   { one:"وحدة واحدة", two:"وحدتين", few:"وحدات", many:"وحدة" },
+    square: { one:"مربع واحد", two:"مربعين", few:"مربعات", many:"مربع" },
+    row:    { one:"صف واحد", two:"صفّين", few:"صفوف", many:"صف" },
+    col:    { one:"عمود واحد", two:"عمودين", few:"أعمدة", many:"عمود" },
+    part:   { one:"جزء واحد", two:"جزأين", few:"أجزاء", many:"جزء" }
+  };
+  function cnt(n, kind){
+    var f = NOUNS[kind];
+    if (n === 1) return f.one;
+    if (n === 2) return f.two;
+    if (n >= 3 && n <= 10) return ar(n) + " " + f.few;
+    return ar(n) + " " + f.many;
+  }
+
+  // fixed order so the two scenario types alternate: cover, strip, cover
+  var ROUNDS = [
+    { type:"area",      rows:2, cols:3 },   // 6 squares around, 10 edge units
+    { type:"perimeter", rows:2, cols:4 },   // 8 squares, 12 edge units
+    { type:"area",      rows:1, cols:3 }    // 3 squares, 8 edge units
+  ];
+
+  var el = {
+    roundlbl: document.getElementById("roundlbl"),
+    scenario: document.getElementById("scenario"),
+    rect: document.getElementById("rect"),
+    board: document.getElementById("board"),
+    qline: document.getElementById("qline"),
+    opts: document.getElementById("opts"),
+    fb: document.getElementById("fb"),
+    next: document.getElementById("next"),
+    again: document.getElementById("again")
+  };
+
+  var idx = 0, wrongHere = 0, answered = false;
+
+  function scenarioText(t){
+    return t === "area"
+      ? "عايزين نغطّي الأرضية كلها بالبلاط."
+      : "عايزين نلفّ شريط حوالين الأرضية كلها.";
+  }
+  function methodLabel(m){
+    return m === "inside"
+      ? "نعدّ المربعات اللي جوّه المستطيل"
+      : "نعدّ أجزاء الحافة اللي حوالين المستطيل";
+  }
+
+  function setFeedback(kind, main, why){
+    el.fb.className = "fb " + kind;
+    el.fb.textContent = main;
+    if (why){
+      var s = document.createElement("span");
+      s.className = "why";
+      s.textContent = why;
+      el.fb.appendChild(s);
+    }
+  }
+  function clearFeedback(){ el.fb.className = "fb"; el.fb.textContent = ""; }
+
+  function rail(cls, count){
+    var r = document.createElement("div");
+    r.className = "rail " + cls;
+    r.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < count; i++) r.appendChild(document.createElement("span"));
+    return r;
+  }
+
+  function buildRect(shape){
+    el.rect.textContent = "";
+    el.rect.className = "rect";
+    el.rect.style.gridTemplateColumns = "repeat(" + shape.cols + ", var(--u))";
+    for (var i = 0; i < shape.rows; i++){
+      for (var j = 0; j < shape.cols; j++){
+        var c = document.createElement("div");
+        c.className = "cell";
+        el.rect.appendChild(c);
+      }
+    }
+    el.rect.appendChild(rail("top", shape.cols));
+    el.rect.appendChild(rail("bottom", shape.cols));
+    el.rect.appendChild(rail("right", shape.rows));
+    el.rect.appendChild(rail("left", shape.rows));
+    el.rect.setAttribute("role", "img");
+    el.rect.setAttribute("aria-label",
+      "أرضية على شكل مستطيل: " + cnt(shape.rows, "row") + " و" + cnt(shape.cols, "col") +
+      "، والحافة حواليه متقسّمة: " + cnt(shape.cols, "part") + " فوق، و" + cnt(shape.cols, "part") +
+      " تحت، و" + cnt(shape.rows, "part") + " على كل جانب.");
+  }
+
+  function render(){
+    var r = ROUNDS[idx];
+    answered = false; wrongHere = 0;
+    clearFeedback();
+    el.next.hidden = true; el.again.hidden = true;
+    el.next.textContent = (idx === ROUNDS.length - 1) ? "خلصنا" : "الجولة اللي بعدها";
+    el.roundlbl.innerHTML = "الجولة <b>" + ar(idx + 1) + "</b> من <b>" + ar(ROUNDS.length) + "</b>";
+    el.scenario.textContent = scenarioText(r.type);
+    el.board.hidden = false;
+    el.qline.hidden = false;
+    buildRect(r);
+
+    el.opts.textContent = "";
+    ["inside", "edge"].forEach(function(m){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pick";
+      b.setAttribute("data-method", m);
+      b.textContent = methodLabel(m);
+      b.setAttribute("aria-label", "اختيار: " + methodLabel(m));
+      b.addEventListener("click", function(){ pick(b, m, r); });
+      el.opts.appendChild(b);
+    });
+
+    var first = el.opts.querySelector(".pick");
+    if (first) first.focus();
+  }
+
+  function lockAll(){
+    Array.prototype.forEach.call(el.opts.querySelectorAll(".pick"), function(b){
+      b.setAttribute("aria-disabled", "true");
+    });
+  }
+
+  function numbers(r){
+    var squares = r.rows * r.cols;
+    var units = 2 * (r.rows + r.cols);
+    var sum = ar(r.cols) + " + " + ar(r.cols) + " + " + ar(r.rows) + " + " + ar(r.rows) + " = " + ar(units);
+    return { squares: squares, units: units, sum: sum };
+  }
+
+  function explain(r){
+    var n = numbers(r);
+    if (r.type === "area"){
+      return {
+        main: "صح ✓ المطلوب تغطية الأرضية بالبلاط، فبنعدّ المربعات اللي جوّه.",
+        why: "الأرضية فيها " + cnt(r.rows, "row") + " و" + cnt(r.cols, "col") +
+          "، يعني " + cnt(n.squares, "square") + ". ولو كان المطلوب شريط حوالين الأرضية، كنا هنعدّ أجزاء الحافة، وهي " +
+          cnt(n.units, "unit") + " (" + n.sum + ")."
+      };
+    }
+    return {
+      main: "صح ✓ المطلوب شريط حوالين الأرضية، فبنعدّ أجزاء الحافة.",
+      why: "الحافة حوالين الأرضية متقسّمة لأجزاء بطول مربع واحد: " + cnt(r.cols, "part") + " فوق، و" +
+        cnt(r.cols, "part") + " تحت، و" + cnt(r.rows, "part") + " على كل جانب، يعني " + cnt(n.units, "unit") +
+        " (" + n.sum + "). ولو كان المطلوب تغطية الأرضية بالبلاط، كنا هنعدّ المربعات اللي جوّه، وهي " +
+        cnt(n.squares, "square") + "."
+    };
+  }
+
+  function hintFor(r){
+    return r.type === "area"
+      ? "مش ده. فكّر: البلاط بيتحطّ جوّه الأرضية ولا حوالينها؟ عدّ اللي المطلوب بس."
+      : "مش ده. فكّر: الشريط بيلفّ حوالين الأرضية ولا بيتحطّ جوّاها؟ عدّ اللي المطلوب بس.";
+  }
+
+  function pick(btn, method, r){
+    if (answered || btn.getAttribute("aria-disabled") === "true") return;
+    var correct = (r.type === "area") ? "inside" : "edge";
+
+    if (method === correct){
+      answered = true;
+      btn.classList.add("ok");
+      el.rect.className = "rect ok";
+      lockAll();
+      var e = explain(r);
+      setFeedback("good", e.main, e.why);
+      el.next.hidden = false;
+      el.next.focus();
+      return;
+    }
+
+    wrongHere++;
+    btn.classList.add("tried");
+    btn.setAttribute("aria-disabled", "true");
+
+    if (wrongHere === 1){
+      setFeedback("hint", hintFor(r));
+      var left = el.opts.querySelector('.pick:not([aria-disabled="true"])');
+      if (left) left.focus();
+      return;
+    }
+
+    answered = true;
+    var okBtn = el.opts.querySelector('.pick[data-method="' + correct + '"]');
+    if (okBtn) okBtn.classList.add("ok");
+    el.rect.className = "rect ok";
+    lockAll();
+    var e2 = explain(r);
+    setFeedback("reveal", "الإجابة هي: " + methodLabel(correct) + ".", e2.why);
+    el.next.hidden = false;
+    el.next.focus();
+  }
+
+  el.next.addEventListener("click", function(){
+    if (idx < ROUNDS.length - 1){
+      idx++;
+      render();
+      return;
+    }
+    el.rect.textContent = "";
+    el.rect.className = "rect";
+    el.rect.removeAttribute("style");
+    el.rect.removeAttribute("role");
+    el.rect.removeAttribute("aria-label");
+    el.board.hidden = true;
+    el.qline.hidden = true;
+    el.opts.textContent = "";
+    el.scenario.textContent = "ثلاث جولات: مرة تغطية بالبلاط، ومرة شريط حوالين الأرضية.";
+    el.roundlbl.textContent = "التلات جولات خلصوا";
+    setFeedback("good", "برافو، خلصت التلات جولات.", "لو حبيت تلعب تاني، اضغط «العب تاني».");
+    el.next.hidden = true;
+    el.again.hidden = false;
+    el.again.focus();
+  });
+
+  el.again.addEventListener("click", function(){
+    idx = 0;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

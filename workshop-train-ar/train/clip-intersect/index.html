@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاكي تعليمي: Clip و Intersect و Spatial Join</title>
+<style>
+  :root{
+    --ink:#1c1c1e; --muted:#5b5b60; --line:#d9d9de; --bg:#f6f6f8; --card:#fff;
+    --ok:#0f6b3d; --okbg:#e8f5ee; --okline:#b9dcc8;
+    --bad:#8f2323; --badbg:#fbeceb; --badline:#e8c3c0;
+    --pick:#1c4f8f; --warn:#6b4a00; --warnbg:#fdf6e3; --warnline:#e6d7a8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.9;}
+  main{max-width:680px;margin:0 auto}
+  h1{font-size:1.18rem;line-height:1.6;margin:0 0 6px}
+  h2{font-size:1rem;margin:0 0 8px;line-height:1.6}
+  h3{font-size:.98rem;margin:12px 0 8px;line-height:1.7}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+  .bar{display:flex;justify-content:space-between;gap:10px;align-items:center;
+       font-size:.9rem;color:var(--muted);margin:0 0 12px;flex-wrap:wrap}
+  .warn{background:var(--warnbg);border:1px solid var(--warnline);color:var(--warn);
+        border-radius:12px;padding:11px;margin:0 0 14px;font-size:.93rem;line-height:1.85}
+  .mapbox{background:#fbfbfc;border:1px solid var(--line);border-radius:10px;padding:8px;margin:0 0 8px}
+  svg.map{display:block;width:100%;height:auto}
+  .legend{font-size:.86rem;color:var(--muted);line-height:1.9;margin:6px 0 0}
+  .opts{display:grid;gap:8px;margin:0}
+  button.opt{display:block;width:100%;text-align:right;font:inherit;font-size:.96rem;line-height:1.8;
+    background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:11px;
+    padding:10px 13px;min-height:46px;cursor:pointer;}
+  button.opt:hover:not(:disabled){border-color:#b9b9c2}
+  button.opt[aria-pressed="true"]{border-color:var(--pick);box-shadow:0 0 0 2px rgba(28,79,143,.15)}
+  button.opt.ok{border-color:var(--ok);background:var(--okbg)}
+  button.opt.bad{border-color:var(--bad);background:var(--badbg)}
+  button.opt:disabled{cursor:default;opacity:1}
+  button.opt:focus-visible,button.act:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+  .fb{margin:10px 0 0;padding:10px 12px;border-radius:10px;font-size:.94rem;line-height:1.9}
+  .fb.good{background:var(--okbg);border:1px solid var(--okline)}
+  .fb.bad{background:var(--badbg);border:1px solid var(--badline)}
+  .fb b{display:block;margin-bottom:2px}
+  .fb .lbl{font-weight:600;margin-top:6px;display:block}
+  .hidden{display:none}
+  .act{font:inherit;min-height:48px;padding:11px 18px;border-radius:12px;cursor:pointer;
+       border:1.5px solid var(--pick);background:var(--pick);color:#fff}
+  .act.ghost{background:#fff;color:var(--pick)}
+  .note{color:var(--muted);font-size:.85rem;line-height:1.8;margin:12px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>محاكي تعليمي: Clip و Intersect و Spatial Join</h1>
+  <p class="sub">خريطة وهمية واحدة، وتلات أسئلة اختيار الأداة. بعد كل اختيار بيظهر السبب وفحص قبول النتيجة.</p>
+
+  <div class="warn">
+    ده محاكي تعليمي على بيانات وهمية، مش أداة GIS. مفيش رفع ملفات، ولا اتصال بأي برنامج، ولا شبكة، ولا حفظ بيانات.
+  </div>
+
+  <section class="card">
+    <h2>الخريطة الوهمية</h2>
+    <div class="mapbox">
+      <svg class="map" viewBox="0 0 320 190" role="img" aria-label="رسم تخطيطي: منطقتين إداريتين، ستة مقاطع طرق، وخمس نقاط خدمات">
+        <rect x="4" y="4" width="152" height="182" fill="#eef3f9" stroke="#8fa3bd" stroke-width="1.5"/>
+        <rect x="164" y="4" width="152" height="182" fill="#f3f1ea" stroke="#b3a98f" stroke-width="1.5"/>
+        <text x="80" y="24" font-size="12" fill="#4a5a70" text-anchor="middle" font-family="monospace">Z-A</text>
+        <text x="240" y="24" font-size="12" fill="#6b6146" text-anchor="middle" font-family="monospace">Z-B</text>
+        <g stroke="#1c1c1e" stroke-width="2.4" stroke-linecap="round">
+          <line x1="10" y1="50" x2="310" y2="50"/>
+          <line x1="10" y1="95" x2="310" y2="95"/>
+          <line x1="10" y1="140" x2="310" y2="140"/>
+          <line x1="70" y1="10" x2="70" y2="180"/>
+          <line x1="200" y1="10" x2="200" y2="180"/>
+          <line x1="10" y1="175" x2="310" y2="20"/>
+        </g>
+        <g fill="#b3241f">
+          <circle cx="40" cy="50" r="4.2"/>
+          <circle cx="120" cy="140" r="4.2"/>
+          <circle cx="160" cy="95" r="4.2"/>
+          <circle cx="240" cy="50" r="4.2"/>
+          <circle cx="270" cy="140" r="4.2"/>
+        </g>
+        <g font-size="10" fill="#b3241f" font-family="monospace">
+          <text x="46" y="45">S1</text>
+          <text x="126" y="135">S2</text>
+          <text x="164" y="88">S3</text>
+          <text x="246" y="45">S4</text>
+          <text x="276" y="135">S5</text>
+        </g>
+        <text x="160" y="185" font-size="9" fill="#6b6b73" text-anchor="middle" font-family="monospace">boundary</text>
+      </svg>
+    </div>
+    <p class="legend">
+      الخطوط السودة: 6 مقاطع طرق (فيها مقاطع بتعدي من المنطقة للتانية).
+      المستطيلين: منطقتين إداريتين Z-A وZ-B.
+      النقط الحمرا: 5 نقاط خدمات، وS3 واقعة على الحدود بين المنطقتين بالظبط.
+      البيانات وهمية بالكامل، والرسم تخطيطي مش مقياس.
+    </p>
+  </section>
+
+  <div class="bar">
+    <span id="progress">جاوبت 0 من 3</span>
+    <button class="act ghost hidden" id="resetBtn" type="button">محاولة جديدة</button>
+  </div>
+
+  <section class="card" id="q-0"></section>
+  <section class="card" id="q-1"></section>
+  <section class="card" id="q-2"></section>
+
+  <div class="fb hidden" id="summary" aria-live="polite"></div>
+
+  <p class="note">البيانات وهمية للتدريب بس. مفيش أي تحليل اتنفذ، ومفيش أي نتيجة معتمدة.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var QUESTIONS = [
+    {
+      ask: "السؤال 1: عايز مقاطع الطرق اللي جوه Z-A بس. المخرج خطوط، ومش محتاج أي خصائص من طبقة الحدود. إيه الأداة؟",
+      options: ["Clip", "Intersect", "Spatial Join"],
+      correct: 0,
+      reason: "الـ Clip بيقص المدخل بقالب من بيانات تانية، والمخرج بيحتفظ بخصائص المدخل بس، ونوع الهندسة بيفضل زي المدخل. فلو مش محتاج خصائص من الحدود، هو الأنسب. ولو استخدمت Intersect هتاخد خصائص من الحدود مش محتاجها، وممكن كمان تقسّم الطرق عند الحدود أو تطلع أجزاء إضافية.",
+      check: "الفحص: كل هندسة في المخرج جوه حدود Z-A، والأعمدة خصائص الطرق بس من غير أي عمود من الحدود. ومتقارنش عدد الصفوف بعدد الطرق: القص ممكن يقطّع طريق واحد لأكتر من جزء أو يحفظه كمعلم متعدد الأجزاء، فعدد الصفوف ممكن يزيد عن 6 ومش دليل على حاجة. الفحص الصح: تجمّع أطوال أجزاء كل طريق أصلي لوحده، وتقارن مجموعها بطول الجزء الداخلي من نفس الطريق، وتتأكد إن كل طريق أصلي ممثل بالمعرّف، وإن مفيش جزء مكرر أو ناقص."
+    },
+    {
+      ask: "السؤال 2: نفس التقسيم، لكن كل جزء من الطريق يبقى معاه اسم المنطقة اللي هو جواها، والمخرج خطوط مقسمة عند الحدود. إيه الأداة؟",
+      options: ["Clip", "Intersect", "Spatial Join"],
+      correct: 1,
+      reason: "الـ Intersect بيحسب التقاطع الهندسي ويكتب الأجزاء اللي بتتقاطع، ومعاها خصائص من المصدرين. ولازم تحدد صريح إن المخرج المطلوب خطوط، مش مضلعات. والفرق عن السؤال الأول إن المطلوب هنا خصائص من الحدود مع كل جزء.",
+      check: "الفحص: مجموع أطوال أجزاء كل طريق يساوي طوله الأصلي جوه حدود المنطقة، وعدد الصفوف ممكن يزيد عن عدد الطرق بسبب التقسيم عند الحدود، والأعمدة فيها خصائص من الطرق ومن الحدود، ونوع الهندسة في المخرج خطوط زي ما هو مطلوب."
+    },
+    {
+      ask: "السؤال 3: قايمة نقاط الخدمات زي ما هي بنفس العدد، ومع كل نقطة اسم المنطقة اللي هي جواها. ممنوع النقاط تزيد أو تقل. إيه الأداة؟",
+      options: ["Clip", "Intersect", "Spatial Join"],
+      correct: 2,
+      reason: "الـ Spatial Join بينقل خصائص من مدخل لمدخل تاني حسب العلاقة المكانية، والهدف هنا هو النقاط والانضمام من الحدود. ولازم تحدد Join Operation وMatch Option، وتقرر هل تحتفظ بكل النقاط ولا لأ.",
+      check: "الفحص: أول حاجة تتأكد إن الإعدادات محددة صريح (Join Operation واحد لواحد، وخيار الاحتفاظ بكل معالم الهدف مفعّل)، وساعتها بس عدد الصفوف لازم يساوي عدد النقاط. لكن ده مش معناه إن كل نقطة ليها مطابقة واحدة: لازم تراجع عدد المطابقات لكل نقطة، وتشوف S3 اللي على الحدود وتحدد الشرط المكاني المستخدم، وتسجّل أي نقطة ليها أكتر من مطابقة. وممنوع تجمع المطابقات في صمت أو تختار مطابقة عشوائي عشان العدد يظبط."
+    }
+  ];
+
+  var answered = [false, false, false];
+  var score = 0;
+
+  var progressEl = document.getElementById("progress");
+  var resetBtn = document.getElementById("resetBtn");
+  var summaryEl = document.getElementById("summary");
+
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR.charAt(Number(d)); }); }
+
+  function rich(s) {
+    var esc = String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return esc.replace(/[A-Za-z][A-Za-z0-9 ._\-:\/=]*/g, function (m) {
+      var trail = /\s+$/.test(m) ? " " : "";
+      return '<bdi dir="ltr">' + m.replace(/\s+$/, "") + "</bdi>" + trail;
+    });
+  }
+
+  function updateProgress() {
+    var done = answered.filter(Boolean).length;
+    progressEl.textContent = "جاوبت " + ar(done) + " من " + ar(QUESTIONS.length);
+  }
+
+  function build(i) {
+    var q = QUESTIONS[i];
+    var host = document.getElementById("q-" + i);
+    host.textContent = "";
+
+    var h = document.createElement("h2");
+    h.innerHTML = rich(q.ask);
+
+    var opts = document.createElement("div");
+    opts.className = "opts";
+    opts.id = "opts-" + i;
+
+    q.options.forEach(function (text, k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.setAttribute("aria-pressed", "false");
+      b.dataset.k = String(k);
+      b.textContent = text;
+      b.addEventListener("click", function () { choose(i, k); });
+      opts.appendChild(b);
+    });
+
+    var fb = document.createElement("div");
+    fb.className = "fb hidden";
+    fb.id = "fb-" + i;
+    fb.setAttribute("aria-live", "polite");
+
+    host.appendChild(h);
+    host.appendChild(opts);
+    host.appendChild(fb);
+  }
+
+  function choose(i, k) {
+    if (answered[i]) { return; }
+    answered[i] = true;
+
+    var q = QUESTIONS[i];
+    var isRight = (k === q.correct);
+    if (isRight) { score += 1; }
+
+    var btns = document.getElementById("opts-" + i).querySelectorAll("button.opt");
+    for (var n = 0; n < btns.length; n++) {
+      var bk = Number(btns[n].dataset.k);
+      btns[n].disabled = true;
+      btns[n].setAttribute("aria-pressed", bk === k ? "true" : "false");
+      if (bk === q.correct) { btns[n].classList.add("ok"); }
+      if (bk === k && !isRight) { btns[n].classList.add("bad"); }
+    }
+
+    var fb = document.getElementById("fb-" + i);
+    fb.textContent = "";
+    var head = document.createElement("b");
+    head.textContent = isRight ? "إجابة صح." : "مش الإجابة الصح. الإجابة الصح مظللة بالأخضر.";
+    var reason = document.createElement("div");
+    reason.innerHTML = rich(q.reason);
+    var checkLbl = document.createElement("span");
+    checkLbl.className = "lbl";
+    checkLbl.textContent = "فحص قبول النتيجة:";
+    var check = document.createElement("div");
+    check.innerHTML = rich(q.check.replace(/^الفحص:\s*/, ""));
+    fb.className = "fb " + (isRight ? "good" : "bad");
+    fb.appendChild(head);
+    fb.appendChild(reason);
+    fb.appendChild(checkLbl);
+    fb.appendChild(check);
+
+    updateProgress();
+
+    if (answered.every(Boolean)) { showSummary(); }
+  }
+
+  function showSummary() {
+    summaryEl.textContent = "";
+    var head = document.createElement("b");
+    head.textContent = "جاوبت صح على " + ar(score) + " من " + ar(QUESTIONS.length) + ".";
+    var body = document.createElement("div");
+    body.innerHTML = rich(score === QUESTIONS.length
+      ? "تمام. خد بالك من التلاتة: Clip بيحتفظ بخصائص المدخل بس، وIntersect بياخد خصائص من المصدرين، وSpatial Join بيعتمد على إعدادات الانضمام وعدد المطابقات."
+      : "راجع اللي غلطت فيه. القاعدة: شكل المخرج والخصائص المطلوبة هما اللي بيحددوا الأداة، والفحص هو اللي بيقول النتيجة صح ولا لأ.");
+    summaryEl.className = "fb " + (score === QUESTIONS.length ? "good" : "bad");
+    summaryEl.appendChild(head);
+    summaryEl.appendChild(body);
+    resetBtn.classList.remove("hidden");
+    resetBtn.focus();
+  }
+
+  function reset() {
+    answered = [false, false, false];
+    score = 0;
+    summaryEl.className = "fb hidden";
+    summaryEl.textContent = "";
+    resetBtn.classList.add("hidden");
+    for (var i = 0; i < QUESTIONS.length; i++) { build(i); }
+    updateProgress();
+    var first = document.getElementById("opts-0").querySelector("button.opt");
+    if (first) { first.focus(); }
+  }
+
+  resetBtn.addEventListener("click", reset);
+
+  for (var i = 0; i < QUESTIONS.length; i++) { build(i); }
+  updateProgress();
+})();
+</script>
+</body>
+</html>

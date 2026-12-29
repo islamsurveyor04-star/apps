@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رتّب أحداث الحكاية</title>
+<style>
+  :root{
+    --ink:#11161c; --muted:#4c5763; --line:#c9d2dc; --bg:#ffffff;
+    --ok:#1b6b3a; --okbg:#eaf6ee; --pick:#0b4f9c; --pickbg:#eaf2fb; --focus:#0b4f9c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:19px; line-height:1.7;
+    padding:18px 16px 40px; max-width:640px; margin:0 auto;
+  }
+  h1{font-size:25px; margin:0 0 6px}
+  .lead{color:var(--muted); font-size:16.5px; margin:0 0 16px}
+  .bar{
+    font-size:16px; color:var(--muted);
+    border-bottom:1px solid var(--line);
+    padding-bottom:8px; margin-bottom:14px;
+  }
+  .bar b{color:var(--ink)}
+  .story{
+    font-size:17px; margin:0 0 14px; padding:10px 12px;
+    background:#f7f9fb; border:1px solid var(--line); border-radius:12px;
+  }
+  .story b{display:block; font-size:15px; color:var(--muted); font-weight:600; margin-bottom:2px}
+  .hintline{font-size:16px; color:var(--muted); margin:0 0 12px}
+  .cards{display:grid; gap:12px; margin:0}
+  .card{
+    display:flex; align-items:center; gap:12px;
+    width:100%; min-height:66px; padding:12px 16px;
+    font:inherit; font-size:20px; font-weight:600; text-align:right;
+    color:var(--ink); background:#f7f9fb;
+    border:2px solid var(--line); border-radius:12px; cursor:pointer;
+  }
+  .card:hover{background:#eef3f8}
+  .card:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .card .num{
+    flex:0 0 auto; width:40px; height:40px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:19px; font-weight:700; color:#fff; background:transparent;
+    border:2px solid var(--line);
+  }
+  .card .txt{flex:1 1 auto}
+  .card .mark{font-size:15px; font-weight:600; white-space:nowrap}
+  .card.picked{border-color:var(--pick); background:var(--pickbg)}
+  .card.picked .num{background:var(--pick); border-color:var(--pick); color:#fff}
+  .card.ok{border-color:var(--ok); background:var(--okbg)}
+  .card.ok .num{background:var(--ok); border-color:var(--ok); color:#fff}
+  .card.ok .mark{color:var(--ok)}
+  .card[aria-disabled="true"]{cursor:default}
+  .fb{
+    margin:16px 0 0; padding:12px 14px; border-radius:12px; min-height:26px;
+    font-size:17px; border:1px solid transparent;
+  }
+  .fb:empty{display:none}
+  .fb.hint{background:#f2f5f9; border-color:var(--line)}
+  .fb.good{background:var(--okbg); border-color:var(--ok)}
+  .fb.reveal{background:#f7f9fb; border-color:var(--line)}
+  .fb .why{display:block; margin-top:6px; color:var(--muted); font-size:16.5px}
+  .actions{margin:18px 0 0; display:grid; gap:10px}
+  .btn{
+    min-height:60px; padding:12px 18px; font:inherit; font-size:20px; font-weight:700;
+    border-radius:12px; border:2px solid #123; background:#123; color:#fff; cursor:pointer;
+  }
+  .btn:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .btn.ghost{background:#fff; color:#123; border-color:#123}
+  .btn[hidden]{display:none}
+  .foot{margin:26px 0 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:14.5px}
+</style>
+</head>
+<body>
+
+<h1>رتّب أحداث الحكاية</h1>
+<p class="lead">في كل جولة ثلاث حاجات بتحصل ورا بعض. دوس عليهم بالترتيب الصح: الأول، وبعده التاني، وبعده التالت.</p>
+
+<div class="bar" id="roundlbl">الحكاية <b>١</b> من <b>٣</b></div>
+
+<div class="story" id="storybox"><b>الحكاية</b><span id="storyname">—</span></div>
+
+<p class="hintline" id="hintline">دوس على اللي بيحصل الأول، وبعدين اللي بعده.</p>
+
+<div class="cards" id="cards"></div>
+
+<div class="fb" id="fb" role="status" aria-live="polite"></div>
+
+<div class="actions">
+  <button class="btn ghost" id="clear" type="button" hidden>امسح اللي اخترته</button>
+  <button class="btn" id="next" type="button" hidden>الحكاية اللي بعدها</button>
+  <button class="btn" id="again" type="button" hidden>العب تاني</button>
+</div>
+
+<p class="foot">الصفحة دي شغالة لوحدها على جهازك: مفيش صور، ولا صوت، ولا وقت، ولا إنترنت، ومفيش حاجة بتتسجل.</p>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORIES = [
+    {
+      name:"تقطيع موزة",
+      events:[
+        { t:"تقشّر الموزة.", r:0 },
+        { t:"تقطّع الموزة اللي قشرتها.", r:1 },
+        { t:"تحطّ القطع في الطبق.", r:2 }
+      ],
+      hint:"فكر: إيه الكارت اللي بيجهّز الموزة عشان تتقطّع؟",
+      why:"الموزة تتقشّر الأول، وبعدها تتقطّع، وبعد كده القطع تروح الطبق. كل خطوة بتجهّز اللي بعدها."
+    },
+    {
+      name:"الصبح قبل المدرسة",
+      events:[
+        { t:"تصحى من النوم.", r:0 },
+        { t:"تلبس هدومك وتفطر.", r:1 },
+        { t:"تخرج تركب المواصلات للمدرسة.", r:2 }
+      ],
+      hint:"مش هتقدر تخرج من البيت وإنت نايم أو لسه مش جاهز. إيه أول حاجة لازم تحصل؟",
+      why:"أول حاجة تصحى، وبعدها تلبس وتفطر، وبعد كده تخرج للمدرسة. الخروج آخر حاجة لأنك لازم تكون جاهز الأول."
+    },
+    {
+      name:"زرع بذرة",
+      events:[
+        { t:"تحطّ التراب في الأصيص.", r:0 },
+        { t:"تحطّ البذرة في التراب.", r:1 },
+        { t:"تسقيها ماية.", r:2 }
+      ],
+      hint:"البذرة محتاجة مكان تنام فيه الأول. إيه اللي لازم يبقى موجود قبلها؟",
+      why:"التراب الأول، وبعديه البذرة جواه، وبعد كده السقي. كل خطوة بتحضّر اللي بعدها."
+    }
+  ];
+
+  var ARABIC = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARABIC[+d]; }); }
+
+  function shuffled(a){
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
+
+  var el = {
+    roundlbl: document.getElementById("roundlbl"),
+    storyname: document.getElementById("storyname"),
+    hintline: document.getElementById("hintline"),
+    cards: document.getElementById("cards"),
+    fb: document.getElementById("fb"),
+    clear: document.getElementById("clear"),
+    next: document.getElementById("next"),
+    again: document.getElementById("again")
+  };
+
+  var order = [], idx = 0, shown = [], sel = [], wrongHere = 0, answered = false, checking = false;
+
+  function setFeedback(kind, main, why){
+    el.fb.className = "fb " + kind;
+    el.fb.textContent = main;
+    if (why){
+      var s = document.createElement("span");
+      s.className = "why";
+      s.textContent = why;
+      el.fb.appendChild(s);
+    }
+  }
+  function clearFeedback(){ el.fb.className = "fb"; el.fb.textContent = ""; }
+
+  function paint(){
+    Array.prototype.forEach.call(el.cards.querySelectorAll(".card"), function(card){
+      var i = +card.getAttribute("data-i");
+      var pos = sel.indexOf(i);
+      var num = card.querySelector(".num");
+      card.classList.toggle("picked", pos > -1);
+      num.textContent = pos > -1 ? ar(pos + 1) : "";
+    });
+    el.clear.hidden = !(sel.length > 0 && !answered);
+  }
+
+  function render(){
+    var s = STORIES[order[idx]];
+    answered = false; wrongHere = 0; sel = []; checking = false;
+    clearFeedback();
+    el.next.hidden = true; el.again.hidden = true; el.clear.hidden = true;
+    el.next.textContent = (idx === order.length - 1) ? "خلصنا" : "الحكاية اللي بعدها";
+    el.roundlbl.innerHTML = "الحكاية <b>" + ar(idx + 1) + "</b> من <b>" + ar(order.length) + "</b>";
+    el.storyname.textContent = s.name;
+    el.hintline.hidden = false;
+
+    shown = shuffled(s.events.slice());
+    el.cards.textContent = "";
+    shown.forEach(function(ev, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "card";
+      b.setAttribute("data-i", String(i));
+      var n = document.createElement("span"); n.className = "num";
+      var t = document.createElement("span"); t.className = "txt"; t.textContent = ev.t;
+      var m = document.createElement("span"); m.className = "mark";
+      b.appendChild(n); b.appendChild(t); b.appendChild(m);
+      b.addEventListener("click", function(){ tap(i); });
+      el.cards.appendChild(b);
+    });
+
+    var first = el.cards.querySelector(".card");
+    if (first) first.focus();
+  }
+
+  function tap(i){
+    if (answered || checking) return;
+    var pos = sel.indexOf(i);
+    if (pos > -1){
+      sel.splice(pos, 1);
+      clearFeedback();
+      paint();
+      return;
+    }
+    sel.push(i);
+    paint();
+    if (sel.length === 3){
+      checking = true;
+      setFeedback("hint", "بص على الترتيب اللي اخترته…");
+      window.setTimeout(check, 260);
+    }
+  }
+
+  function correctOrder(){
+    return shown.map(function(ev, i){ return { i:i, r:ev.r }; })
+                .sort(function(a,b){ return a.r - b.r; })
+                .map(function(o){ return o.i; });
+  }
+
+  function check(){
+    checking = false;
+    var s = STORIES[order[idx]];
+    var truth = correctOrder();
+    var right = sel.length === 3 && sel.every(function(v, k){ return v === truth[k]; });
+
+    if (right){
+      answered = true;
+      Array.prototype.forEach.call(el.cards.querySelectorAll(".card"), function(card){
+        card.classList.add("ok");
+        card.setAttribute("aria-disabled", "true");
+        card.querySelector(".mark").textContent = "✓ صح";
+      });
+      setFeedback("good", "صح ✓ ده الترتيب اللي بيحصل بيه الحكاية.", s.why);
+      el.clear.hidden = true;
+      el.next.hidden = false;
+      el.next.focus();
+      return;
+    }
+
+    wrongHere++;
+    sel = [];
+    paint();
+
+    if (wrongHere === 1){
+      setFeedback("hint", "مش الترتيب ده. جرّب تاني من الأول.", s.hint);
+      var first = el.cards.querySelector(".card");
+      if (first) first.focus();
+      return;
+    }
+
+    answered = true;
+    var byNum = {};
+    truth.forEach(function(i, k){ byNum[i] = k + 1; });
+    Array.prototype.forEach.call(el.cards.querySelectorAll(".card"), function(card){
+      var i = +card.getAttribute("data-i");
+      card.classList.add("ok");
+      card.setAttribute("aria-disabled", "true");
+      card.querySelector(".num").textContent = ar(byNum[i]);
+    });
+    setFeedback("reveal", "الترتيب الصح هو ده.", s.why);
+    el.clear.hidden = true;
+    el.next.hidden = false;
+    el.next.focus();
+  }
+
+  el.clear.addEventListener("click", function(){
+    if (answered) return;
+    sel = [];
+    clearFeedback();
+    paint();
+    var first = el.cards.querySelector(".card");
+    if (first) first.focus();
+  });
+
+  el.next.addEventListener("click", function(){
+    if (idx < order.length - 1){
+      idx++;
+      render();
+      return;
+    }
+    el.cards.textContent = "";
+    el.storyname.textContent = "خلصت ✓";
+    el.hintline.hidden = true;
+    el.roundlbl.textContent = "التلات حكايات خلصوا";
+    el.clear.hidden = true;
+    setFeedback("good", "برافو، رتّبت أحداث التلات حكايات.", "لو حبيت تلعب تاني، الترتيب بيتغيّر كل مرة.");
+    el.next.hidden = true;
+    el.again.hidden = false;
+    el.again.focus();
+  });
+
+  el.again.addEventListener("click", function(){
+    order = shuffled([0,1,2]);
+    idx = 0;
+    render();
+  });
+
+  order = shuffled([0,1,2]);
+  render();
+})();
+</script>
+</body>
+</html>

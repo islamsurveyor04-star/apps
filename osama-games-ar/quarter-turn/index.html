@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لفّ الشكل ربع لفة</title>
+<style>
+  :root{
+    --ink:#11161c; --muted:#4c5763; --line:#c9d2dc; --bg:#ffffff;
+    --ok:#1b6b3a; --okbg:#eaf6ee; --focus:#0b4f9c; --soft:#f7f9fb;
+    --u:clamp(28px, calc((100vw - 120px) / 4), 60px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:19px; line-height:1.7;
+    padding:18px 16px 40px; max-width:640px; margin:0 auto;
+  }
+  h1{font-size:23px; margin:0 0 6px}
+  .lead{color:var(--muted); font-size:16.5px; margin:0 0 14px}
+  .bar{font-size:16px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:8px; margin:14px 0 12px}
+  .bar b{color:var(--ink)}
+  .qline{font-size:19px; font-weight:700; margin:16px 0 8px}
+
+  .demo{border:2px solid var(--line); border-radius:14px; padding:12px; margin:0 0 6px; background:var(--soft)}
+  .dlbl{font-size:15.5px; color:var(--muted); margin:0 0 10px}
+  .drow{display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:nowrap; padding:6px 0}
+  .grid.small{--u:22px}
+  @media (max-width:380px){
+    .grid.small{--u:18px}
+    svg.arrow{width:44px; height:44px}
+    .dlbl2{max-width:84px; font-size:11.5px}
+    .drow{gap:6px}
+    .demo{padding:10px 8px}
+  }
+  .ditem{display:grid; justify-items:center; gap:4px}
+  .mini{font-size:13px; font-weight:700; color:var(--muted)}
+  .dmid{display:grid; justify-items:center; gap:2px}
+  .dlbl2{font-size:12.5px; font-weight:700; color:var(--ink); text-align:center; max-width:110px}
+  svg.arrow{width:54px; height:54px; display:block}
+
+  .board{border:2px solid var(--line); border-radius:14px; padding:14px 12px 16px; margin:0 0 4px; display:grid; justify-items:center; gap:8px}
+  .glbl{font-size:15px; font-weight:700; color:var(--muted); margin:0}
+  .grid{display:grid; gap:2px; direction:ltr; border:2px solid var(--line); border-radius:4px; padding:3px; width:fit-content}
+  .cell{width:var(--u); height:var(--u); border:2px solid #123; border-radius:2px; background:#fff;
+    background-image:repeating-linear-gradient(45deg, rgba(17,22,28,.42) 0 2px, transparent 2px 7px);}
+  .off{width:var(--u); height:var(--u)}
+  .dirrow{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:2px}
+  .dirlbl{font-size:16.5px; font-weight:700}
+
+  .opts{display:grid; gap:12px; margin:14px 0 4px}
+  .pick{
+    display:grid; justify-items:center; gap:8px; width:100%;
+    padding:12px 10px; font:inherit; font-size:17px; font-weight:700;
+    color:var(--ink); background:#fff; border:2px solid #123; border-radius:12px; cursor:pointer;
+  }
+  .pick:hover{background:#f2f5f9}
+  .pick:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .pick[aria-disabled="true"]{cursor:default; opacity:.72}
+  .pick.ok{border-color:var(--ok); background:var(--okbg); opacity:1}
+  .pick.ok .plbl{color:var(--ok)}
+  .pick.ok .cell{border-color:var(--ok); background-image:repeating-linear-gradient(45deg, rgba(27,107,58,.42) 0 2px, transparent 2px 7px);}
+  .pick.tried{border-color:#8c96a1; background:#eef1f4}
+  .pick.tried .plbl{color:#5b6672}
+  .pick.tried .cell{border-color:#8c96a1; background-image:repeating-linear-gradient(45deg, rgba(140,150,161,.42) 0 2px, transparent 2px 7px);}
+  .plbl{font-size:16.5px}
+
+  .fb{margin:14px 0 0; padding:12px 14px; border-radius:12px; font-size:17px; border:1px solid transparent}
+  .fb:empty{display:none}
+  .fb.hint{background:#f2f5f9; border-color:var(--line); color:var(--muted)}
+  .fb.good{background:var(--okbg); border-color:var(--ok)}
+  .fb.reveal{background:var(--soft); border-color:var(--line)}
+  .fb .why{display:block; margin-top:6px; color:var(--muted); font-size:16.5px}
+
+  .actions{margin:16px 0 0; display:grid; gap:10px}
+  .btn{min-height:60px; padding:12px 18px; font:inherit; font-size:20px; font-weight:700; border-radius:12px; border:2px solid #123; background:#123; color:#fff; cursor:pointer}
+  .btn:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .btn[hidden]{display:none}
+  .board[hidden],.qline[hidden]{display:none}
+  .foot{margin:24px 0 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:14.5px}
+</style>
+</head>
+<body>
+
+<h1>لفّ الشكل ربع لفة</h1>
+<p class="lead">في كل جولة فيه شكل، وجنبه سهم مكتوب عليه الاتجاه. اختار الشكل اللي يطلع بعد ما نلفّ ربع لفة في الاتجاه ده. اللفّ مش زي المراية.</p>
+
+<section class="demo">
+  <p class="dlbl">مثال صغير قبل ما نبدأ: نفس الشكل، مرة بيلف ربع لفة مع عقارب الساعة، ومرة عكس عقارب الساعة.</p>
+  <div id="demos"></div>
+</section>
+
+<div class="bar" id="roundlbl">الجولة <b>١</b> من <b>٣</b></div>
+
+<div class="board" id="board">
+  <p class="glbl">الشكل الأصلي</p>
+  <div class="grid" id="src" role="img" aria-label=""></div>
+  <div class="dirrow"><span id="arrow"></span><span class="dirlbl" id="dirlbl">—</span></div>
+</div>
+
+<p class="qline" id="qline">أنهي شكل يطلع بعد ربع لفة؟</p>
+
+<div class="opts" id="opts"></div>
+
+<div class="fb" id="fb" role="status" aria-live="polite"></div>
+
+<div class="actions">
+  <button class="btn" id="next" type="button" hidden>الجولة اللي بعدها</button>
+  <button class="btn" id="again" type="button" hidden>العب تاني</button>
+</div>
+
+<p class="foot">الصفحة دي شغالة لوحدها على جهازك: مفيش صور خارجية، ولا صوت، ولا وقت، ولا إنترنت، ومفيش حاجة بتتسجل.</p>
+
+<script>
+(function(){
+  "use strict";
+
+  var ARABIC = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARABIC[+d]; }); }
+
+  var NOUNS = { square:{ one:"مربع واحد", two:"مربعين", few:"مربعات", many:"مربع" } };
+  function cnt(n, kind){
+    var f = NOUNS[kind];
+    if (n === 1) return f.one;
+    if (n === 2) return f.two;
+    if (n >= 3 && n <= 10) return ar(n) + " " + f.few;
+    return ar(n) + " " + f.many;
+  }
+
+  function rotCW(g){
+    var n = g.length, out = [], r, c;
+    for (r = 0; r < n; r++){ out.push(new Array(n).fill(".")); }
+    for (r = 0; r < n; r++){ for (c = 0; c < n; c++){ out[c][n - 1 - r] = g[r][c]; } }
+    return out.map(function(x){ return x.join(""); });
+  }
+  function rotCCW(g){
+    var n = g.length, out = [], r, c;
+    for (r = 0; r < n; r++){ out.push(new Array(n).fill(".")); }
+    for (r = 0; r < n; r++){ for (c = 0; c < n; c++){ out[n - 1 - c][r] = g[r][c]; } }
+    return out.map(function(x){ return x.join(""); });
+  }
+  function rot180(g){
+    var n = g.length, out = [], r, c;
+    for (r = 0; r < n; r++){ out.push(new Array(n).fill(".")); }
+    for (r = 0; r < n; r++){ for (c = 0; c < n; c++){ out[n - 1 - r][n - 1 - c] = g[r][c]; } }
+    return out.map(function(x){ return x.join(""); });
+  }
+  function mirror(g){
+    var n = g.length, out = [], r, c;
+    for (r = 0; r < n; r++){ out.push(new Array(n).fill(".")); }
+    for (r = 0; r < n; r++){ for (c = 0; c < n; c++){ out[r][n - 1 - c] = g[r][c]; } }
+    return out.map(function(x){ return x.join(""); });
+  }
+  function cellsOf(g){
+    var out = [];
+    for (var r = 0; r < g.length; r++){
+      for (var c = 0; c < g[r].length; c++){ if (g[r][c] === "#") out.push([r + 1, c + 1]); }
+    }
+    return out;
+  }
+  function cellText(c){ return "الصف " + ar(c[0]) + " عمود " + ar(c[1]); }
+
+  function arrowSVG(dir, id){
+    var d = (dir === "cw")
+      ? "M 14 30 A 16 16 0 0 1 45.04 24.53"
+      : "M 46 30 A 16 16 0 0 0 14.96 24.53";
+    return '<svg class="arrow" viewBox="0 0 60 60" aria-hidden="true" focusable="false">' +
+      '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">' +
+      '<path d="M 0 0 L 10 5 L 0 10 z" fill="#11161c"/></marker></defs>' +
+      '<path d="' + d + '" fill="none" stroke="#11161c" stroke-width="2.8" stroke-linecap="round" marker-end="url(#' + id + ')"/>' +
+      '</svg>';
+  }
+
+  var S_L = ["#..","#..","##."];     // 4 squares, no symmetry
+  var S_Z = ["#..","##.",".#."];     // 4 squares, no symmetry
+  var S_P = ["#..","##.","##."];     // 5 squares, no symmetry
+
+  var ROUNDS = [
+    { src: S_L, dir: "cw",
+      why: "الجزء الطويل اللي كان واقف في العمود الأول بقى نايم في الصف الأول، والمربع الزيادة اللي كان تحت خالص في النص بقى في الصف التاني على الشمال. ده لفّ ربع لفة، مش قلب ولا مراية." },
+    { src: S_Z, dir: "ccw",
+      why: "المربع اللي كان فوق على الشمال بقى تحت على الشمال، واللي كان تحت في النص بقى على اليمين في الصف التاني، والمربع اللي في النص فضل في النص. الشكل بيلف جوه نفس المربع الكبير، مش بيتقلب." },
+    { src: S_P, dir: "cw",
+      why: "الشكل كان طويل بالطول في العمود الأول، وبعد اللفّ بقى طويل بالعرض في الصف الأول، والمربع اللي كان لوحده فوق على الشمال بقى فوق على اليمين. ده لفّ ربع لفة مع عقارب الساعة." }
+  ];
+
+  var el = {
+    demos: document.getElementById("demos"),
+    roundlbl: document.getElementById("roundlbl"),
+    board: document.getElementById("board"),
+    src: document.getElementById("src"),
+    arrow: document.getElementById("arrow"),
+    dirlbl: document.getElementById("dirlbl"),
+    qline: document.getElementById("qline"),
+    opts: document.getElementById("opts"),
+    fb: document.getElementById("fb"),
+    next: document.getElementById("next"),
+    again: document.getElementById("again")
+  };
+
+  var idx = 0, wrongHere = 0, answered = false, order = [];
+
+  function buildGrid(host, g, small){
+    host.textContent = "";
+    host.className = "grid" + (small ? " small" : "");
+    host.style.gridTemplateColumns = "repeat(" + g[0].length + ", var(--u))";
+    for (var r = 0; r < g.length; r++){
+      for (var c = 0; c < g[r].length; c++){
+        var d = document.createElement("div");
+        d.className = (g[r][c] === "#") ? "cell" : "off";
+        host.appendChild(d);
+      }
+    }
+  }
+
+  function gridAria(prefix, g){
+    var cs = cellsOf(g);
+    return prefix + ": شبكة " + ar(g.length) + " في " + ar(g[0].length) + "، فيها " + cnt(cs.length, "square") +
+      ": " + cs.map(cellText).join("، ") + ".";
+  }
+
+  function buildDemos(){
+    el.demos.textContent = "";
+    [["cw", "مع عقارب الساعة", 1], ["ccw", "عكس عقارب الساعة", 2]].forEach(function(d){
+      var row = document.createElement("div");
+      row.className = "drow";
+
+      var b = document.createElement("div");
+      b.className = "ditem";
+      var bl = document.createElement("span");
+      bl.className = "mini"; bl.textContent = "قبل";
+      var bg = document.createElement("div");
+      buildGrid(bg, S_L, true);
+      bg.setAttribute("role", "img");
+      bg.setAttribute("aria-label", gridAria("الشكل قبل اللفّ", S_L));
+      b.appendChild(bl); b.appendChild(bg);
+
+      var mid = document.createElement("div");
+      mid.className = "dmid";
+      var wrap = document.createElement("span");
+      wrap.innerHTML = arrowSVG(d[0], "ahdemo" + d[2]);
+      var ml = document.createElement("span");
+      ml.className = "dlbl2"; ml.textContent = d[1];
+      mid.appendChild(wrap); mid.appendChild(ml);
+
+      var a = document.createElement("div");
+      a.className = "ditem";
+      var al = document.createElement("span");
+      al.className = "mini"; al.textContent = "بعد";
+      var ag = document.createElement("div");
+      var res = (d[0] === "cw") ? rotCW(S_L) : rotCCW(S_L);
+      buildGrid(ag, res, true);
+      ag.setAttribute("role", "img");
+      ag.setAttribute("aria-label", gridAria("الشكل بعد ربع لفة " + d[1], res));
+      a.appendChild(al); a.appendChild(ag);
+
+      row.appendChild(b); row.appendChild(mid); row.appendChild(a);
+      el.demos.appendChild(row);
+    });
+  }
+
+  function setFeedback(kind, main, why){
+    el.fb.className = "fb " + kind;
+    el.fb.textContent = main;
+    if (why){
+      var s = document.createElement("span");
+      s.className = "why";
+      s.textContent = why;
+      el.fb.appendChild(s);
+    }
+  }
+  function clearFeedback(){ el.fb.className = "fb"; el.fb.textContent = ""; }
+
+  function shuffled(a){
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
+
+  function dirText(d){ return d === "cw" ? "ربع لفة مع عقارب الساعة" : "ربع لفة عكس عقارب الساعة"; }
+
+  function render(){
+    var r = ROUNDS[idx];
+    answered = false; wrongHere = 0;
+    clearFeedback();
+    el.next.hidden = true; el.again.hidden = true;
+    el.board.hidden = false; el.qline.hidden = false;
+    el.next.textContent = (idx === ROUNDS.length - 1) ? "خلصنا" : "الجولة اللي بعدها";
+    el.roundlbl.innerHTML = "الجولة <b>" + ar(idx + 1) + "</b> من <b>" + ar(ROUNDS.length) + "</b>";
+
+    buildGrid(el.src, r.src, false);
+    el.src.setAttribute("aria-label", gridAria("الشكل الأصلي", r.src));
+    el.arrow.innerHTML = arrowSVG(r.dir, "ah" + idx);
+    el.dirlbl.textContent = dirText(r.dir);
+
+    var correct = (r.dir === "cw") ? rotCW(r.src) : rotCCW(r.src);
+    var others = [mirror(r.src), rot180(r.src)];
+    var all = shuffled([{ g: correct, ok: true }, { g: others[0], ok: false }, { g: others[1], ok: false }]);
+    order = all.map(function(x){ return x.ok; });
+
+    el.opts.textContent = "";
+    all.forEach(function(item, slot){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pick";
+      b.setAttribute("data-slot", String(slot));
+      var g = document.createElement("div");
+      buildGrid(g, item.g, false);
+      var cap = document.createElement("span");
+      cap.className = "plbl";
+      cap.textContent = "شكل " + ar(slot + 1);
+      b.appendChild(g);
+      b.appendChild(cap);
+      b.setAttribute("aria-label", "اختيار " + cap.textContent + ": " + gridAria("شكل", item.g));
+      b.addEventListener("click", function(){ pick(b, slot, r); });
+      el.opts.appendChild(b);
+    });
+
+    var first = el.opts.querySelector(".pick");
+    if (first) first.focus();
+  }
+
+  function lockAll(){
+    Array.prototype.forEach.call(el.opts.querySelectorAll(".pick"), function(b){
+      b.setAttribute("aria-disabled", "true");
+    });
+  }
+  function markOk(slot){
+    var b = el.opts.querySelector('.pick[data-slot="' + slot + '"]');
+    if (b){
+      b.classList.add("ok");
+      var c = b.querySelector(".plbl");
+      if (c) c.textContent = c.textContent + " ✓ صح";
+    }
+    return b;
+  }
+
+  function pick(btn, slot, r){
+    if (answered || btn.getAttribute("aria-disabled") === "true") return;
+    var correctSlot = order.indexOf(true);
+
+    if (slot === correctSlot){
+      answered = true;
+      markOk(slot);
+      lockAll();
+      setFeedback("good", "صح ✓ ده الشكل بعد " + dirText(r.dir) + ".", r.why);
+      el.next.hidden = false;
+      el.next.focus();
+      return;
+    }
+
+    wrongHere++;
+    btn.classList.add("tried");
+    btn.setAttribute("aria-disabled", "true");
+
+    if (wrongHere === 1){
+      setFeedback("hint", "مش ده. لفّ الشكل ربع لفة واحدة بس في اتجاه السهم، وشوف كل مربع بيروح فين. لو الشكل بان كأنه اتقلب في المراية، يبقى ده مش لفّ.");
+      var left = el.opts.querySelector('.pick:not([aria-disabled="true"])');
+      if (left) left.focus();
+      return;
+    }
+
+    answered = true;
+    var okBtn = markOk(correctSlot);
+    lockAll();
+    var label = okBtn ? okBtn.querySelector(".plbl").textContent.replace(" ✓ صح", "") : "";
+    setFeedback("reveal", "الإجابة هي: " + label + ".", r.why);
+    el.next.hidden = false;
+    el.next.focus();
+  }
+
+  el.next.addEventListener("click", function(){
+    if (idx < ROUNDS.length - 1){
+      idx++;
+      render();
+      return;
+    }
+    el.src.textContent = "";
+    el.arrow.textContent = "";
+    el.opts.textContent = "";
+    el.board.hidden = true;
+    el.qline.hidden = true;
+    el.roundlbl.textContent = "التلات جولات خلصوا";
+    setFeedback("good", "برافو، خلصت التلات جولات.", "لو حبيت تلعب تاني، اضغط «العب تاني».");
+    el.next.hidden = true;
+    el.again.hidden = false;
+    el.again.focus();
+  });
+
+  el.again.addEventListener("click", function(){
+    idx = 0;
+    render();
+  });
+
+  buildDemos();
+  render();
+})();
+</script>
+</body>
+</html>

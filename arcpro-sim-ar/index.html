@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محاكي ArcGIS Pro بالعربي</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:#0f1b2a;color:#e8eef5}
+a{color:#7cc4ff}
+header{padding:14px 16px;background:#13263b;border-bottom:1px solid #243a52}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;font-size:13px;color:#9db3c8}
+.wrap{max-width:1800px;margin:0 auto;padding:14px}
+.card{background:#16293f;border:1px solid #243a52;border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 6px;font-size:17px}
+.tasks .t{display:flex;gap:10px;align-items:center;cursor:pointer}
+.tasks .t:hover{border-color:#4aa3ff}
+.num{background:#2a7fd6;color:#fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
+.soon{opacity:.5;cursor:default!important}
+.btn{background:#2a7fd6;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.btn.g{background:#2b4059}
+.btn:disabled{opacity:.4}
+ol.desc li,ul.tips li{margin:4px 0;line-height:1.7}
+.hidden{display:none}
+#simbox{position:fixed;inset:0;z-index:100;background:#0f1b2a;display:flex;direction:ltr;gap:6px;padding:4px}
+#simbox.hidden{display:none}
+#col{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.stagebox{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:6px;background:#000}
+#side{width:clamp(170px,23vw,300px);direction:rtl;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.ctl .btn{padding:5px 10px;font-size:12px}
+@media(orientation:portrait){#simbox{flex-direction:column}#side{width:auto;max-height:38%}}
+#stage{position:absolute;left:0;top:0;width:1100px;height:620px;transform-origin:0 0;direction:ltr;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:12px;color:#222;background:#f0f0f0;overflow:hidden;text-align:left}
+.say{background:#1c3550;border:1px solid #2f5a86;border-radius:8px;padding:8px 10px;font-size:15px;line-height:1.7}
+.say small{display:block;color:#8fb4d8;font-size:11px;margin-bottom:3px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{height:6px;background:#243a52;border-radius:4px;margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:#4aa3ff;width:0;transition:width .3s}
+/* ---- fake ArcGIS Pro ---- */
+.title{height:28px;background:#2d2d2d;color:#ddd;display:flex;align-items:center;padding:0 10px;gap:10px}
+.title .u{margin-left:auto;background:#3d3d3d;padding:3px 10px;border-radius:3px}
+.tabs{height:26px;background:#3a3a3a;display:flex;padding-left:6px}
+.tabs div{color:#ddd;padding:5px 14px;font-size:12px}
+.tabs div.on{background:#f7f7f7;color:#111}
+.rib{height:84px;background:#f7f7f7;border-bottom:1px solid #bbb;display:flex;padding:4px 6px;gap:4px}
+.grp{border-right:1px solid #d0d0d0;padding:0 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.grp .row{display:flex;gap:6px;flex:1;align-items:center}
+.grp .gl{font-size:10px;color:#666}
+.bt{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 6px;border-radius:3px;font-size:11px;text-align:center;min-width:54px;gap:2px}
+.bt .ic{width:30px;height:30px;border-radius:5px;background:linear-gradient(135deg,#6fb2ef,#2a6fb5)}
+.bt .ic.o{background:linear-gradient(135deg,#ffb44f,#e06f00)}
+.bt .ic.gr{background:linear-gradient(135deg,#9bd37a,#3f8f28)}
+.main{position:absolute;top:142px;bottom:22px;left:0;right:0;display:flex}
+.pane{background:#fafafa;border-right:1px solid #bbb;width:230px;flex:none;overflow:hidden}
+.ph{background:#e6e6e6;padding:5px 8px;font-weight:bold;border-bottom:1px solid #ccc}
+.mapv{flex:1;position:relative;background:#e9efe4}
+.rp{width:330px;flex:none;border-left:1px solid #bbb;background:#fafafa;overflow:hidden}
+.lyr{padding:3px 8px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.lyr.sub{padding-left:30px}.lyr.sub2{padding-left:48px}
+.chk{width:11px;height:11px;border:1px solid #666;background:#fff;display:inline-block;flex:none}
+.chk.on{background:#2a7fd6;border-color:#2a7fd6}
+.sw{width:12px;height:12px;display:inline-block;flex:none}
+.status{position:absolute;bottom:0;left:0;right:0;height:22px;background:#2d2d2d;color:#ccc;padding:4px 10px}
+.fld{margin:6px 8px}.fld label{display:block;color:#555;margin-bottom:2px}
+.inp{border:1px solid #aaa;background:#fff;padding:4px 6px;min-height:24px;font-size:12px;border-radius:2px;overflow:hidden;white-space:nowrap}
+.tbtn{display:inline-block;padding:5px 18px;border:1px solid #888;background:#eee;border-radius:3px}
+.tbtn.pri{background:#2a7fd6;color:#fff;border-color:#1f68b2}
+.res{padding:6px 8px;margin:4px 8px;border:1px solid #cde;background:#eef6ff;border-radius:3px}
+.ok{margin:8px;padding:8px;background:#e5f6df;border:1px solid #9bd37a;border-radius:3px}
+.menu{position:absolute;background:#fff;border:1px solid #999;box-shadow:2px 2px 6px #0004;z-index:20;min-width:170px}
+.menu div{padding:5px 12px}
+.menu div.hl{background:#dbeaf9}
+.pb{height:8px;background:#ddd;margin:8px;border-radius:4px;overflow:hidden}.pb i{display:block;height:100%;background:#2a7fd6;animation:pg 1.6s linear forwards}
+@keyframes pg{from{width:0}to{width:100%}}
+.browser{position:absolute;inset:34px 60px 34px 60px;background:#fff;border:1px solid #666;box-shadow:0 8px 30px #0008;z-index:30;display:flex;flex-direction:column}
+.bbar{background:#dee1e6;padding:6px;display:flex;gap:8px}
+.url{background:#fff;border-radius:14px;padding:4px 12px;flex:1;color:#333}
+.pg{flex:1;padding:18px;overflow:hidden}
+#cur{position:absolute;z-index:99;width:22px;height:22px;left:500px;top:300px;transition:left .9s ease,top .9s ease;pointer-events:none}
+#cur svg{filter:drop-shadow(1px 2px 1px #0007)}
+#ring{position:absolute;z-index:98;border:3px solid #ff9f1a;border-radius:6px;pointer-events:none;opacity:0;transition:all .3s;box-shadow:0 0 0 4px #ff9f1a44}
+#rip{position:absolute;z-index:97;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#ff9f1a77;opacity:0;pointer-events:none}
+#rip.go{animation:rp .6s ease-out}
+@keyframes rp{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.8)}}
+
+
+#autoGate{padding:10px;background:#31445b;border-radius:8px;margin:6px 0;direction:rtl}
+#autoGate button{display:block;width:100%;min-height:52px;font-size:20px;margin-top:8px}
+#playerStatus{direction:rtl;color:#b7d5f1;font-size:13px;min-height:22px;padding:3px}
+.ctl .btn{min-height:40px}.ctl{gap:4px;direction:rtl}
+/* ===== فهرس الدروس (light) ===== */
+#idxBtn{background:#0e7c66;border:1px solid #0a6353}
+#idxOv{position:fixed;inset:0;z-index:900;background:#ffffff;color:#16283c;display:none;flex-direction:column;direction:rtl;font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+#idxOv.on{display:flex}
+#idxHead{flex:none;background:#f2f7fb;border-bottom:1px solid #cfdae4;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#idxHead b{font-size:16px;color:#16283c}
+#idxSearch{flex:1;min-width:130px;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #b9c6d3;border-radius:10px;background:#fff;color:#16283c}
+#idxSearch:focus{outline:2px solid #2a7fd6;outline-offset:1px}
+#idxClose{background:#e6edf4;color:#16283c;border:1px solid #b9c6d3;min-height:42px;padding:8px 14px;font-size:15px}
+#idxList{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:4px 10px 28px}
+.idxSec{padding:14px 6px 6px;font-weight:700;color:#4a5d70;font-size:14px}
+.idxIt{display:flex;gap:10px;align-items:center;padding:12px 8px;border-bottom:1px solid #e8eef4;cursor:pointer;background:#fff;border-radius:8px}
+.idxIt:active,.idxIt:hover{background:#eaf3fd}
+.idxIt .n{flex:none;width:36px;height:36px;border-radius:50%;background:#2a7fd6;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.idxIt .tt{font-size:15px;line-height:1.55;color:#16283c}
+.idxIt .tt small{color:#8a99a8}
+.idxIt.now{background:#e6f5ef;border:1px solid #0e7c66}
+.idxIt.now .n{background:#0e7c66}
+.idxIt.soon{opacity:.55;cursor:default}
+.idxIt.soon .n{background:#9fb0c0}
+.idxEmpty{padding:24px 10px;color:#5b6b7c;font-size:15px;text-align:center}
+
+</style>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b3d6b"></head>
+<body>
+<header><h1>🧭 محاكي ArcGIS Pro بالعربي</h1><p>عرض تفاعلي كأن حد شغال على البرنامج. مفيش حاجة بتتنفذ فعلاً، شرح بس. كل مهمة جديدة بتنزل هنا على نفس الرابط.</p></header>
+<div class="wrap">
+<div id="home">
+  <div class="card"><h2>المهام</h2><div class="tasks" id="tlist"></div></div>
+</div>
+<div id="task" class="hidden">
+  <button class="btn g" onclick="showHome()">← كل المهام</button>
+  <div class="card" id="tcard" style="margin-top:10px"><h2 id="tt"></h2><div id="tdesc"></div>
+   <div style="margin-top:10px"><button class="btn" onclick="startSim()">▶ ابدأ العرض التفاعلي</button></div></div>
+  <div id="simbox" class="hidden">
+    <div id="col">
+      <div class="stagebox" id="sb"><div id="stage"></div></div>
+      <div class="ctl" id="ctl">
+        <button class="btn" id="idxBtn" onclick="idxShow()" aria-label="فهرس الدروس" title="فهرس الدروس">☰ الفهرس</button>
+        <button class="btn g" id="bprev" onclick="prev()">⏮</button>
+        <button class="btn" id="bplay" onclick="toggle()">⏸ إيقاف مؤقت</button><button class="btn g" onclick="replayCurrent()">🔊 اسمع تاني</button>
+        <button class="btn g" id="bnext" onclick="nextManual()">⏭</button>
+        <button class="btn g" id="bmute" onclick="toggleMute()">🔊 صوت</button>
+        <button class="btn g" onclick="restart()">↻ من الأول</button>
+        <select id="spd" style="padding:5px;font-family:inherit;font-size:12px"><option value="1.6">بطيء</option><option value="1" selected>عادي</option><option value="0.6">سريع</option></select>
+        <button class="btn g" onclick="closeSim()" style="margin-left:auto">✕ خروج</button>
+      </div>
+    </div>
+    <div id="side">
+      <div class="bar"><i id="pb"></i></div>
+      <div id="playerStatus" role="status" aria-live="polite"></div><div id="autoGate" class="hidden"><span id="autoReason"></span><button class="btn" id="autoStart" onclick="resumePlayback()">ابدأ</button></div><div class="say" id="say"></div>
+      <details><summary style="font-size:13px;cursor:pointer;color:#9db3c8">لو ظهر خطأ</summary><ul class="tips" id="tips" style="font-size:12px;padding-right:18px"></ul></details>
+    </div>
+  </div>
+</div>
+</div>
+<script src="app.js?v=idx1"></script>
+<script>
+(function(){const VER='5578fe4b',FILES=["audio/arc-01.mp3", "audio/arc-02.mp3", "audio/arc-03.mp3", "audio/arc-04.mp3", "audio/arc-05.mp3", "audio/arc-06.mp3", "audio/arc-07.mp3", "audio/arc-08.mp3", "audio/arc-09.mp3", "audio/arc-10.mp3", "audio/arc-11.mp3", "audio/arc-12.mp3", "audio/arc-13.mp3", "audio/arc-14.mp3", "audio/arc-15.mp3", "audio/arc-16.mp3", "audio/arc-17.mp3", "audio/arc-18.mp3", "audio/arc-19.mp3", "audio/arc-20.mp3", "audio/arc-21.mp3", "audio/arc-22.mp3", "audio/arc-23.mp3", "audio/arc-24.mp3", "audio/arc-25.mp3", "audio/l01-01.mp3", "audio/l01-02.mp3", "audio/l01-03.mp3", "audio/l01-04.mp3", "audio/l01-05.mp3", "audio/l01-06.mp3", "audio/l01-07.mp3", "audio/l01-08.mp3", "audio/l01-09.mp3", "audio/l01-10.mp3", "audio/l01-11.mp3", "audio/l01-12.mp3", "audio/l01-13.mp3", "audio/l01-14.mp3", "audio/l02-01.mp3", "audio/l02-02.mp3", "audio/l02-03.mp3", "audio/l02-04.mp3", "audio/l02-05.mp3", "audio/l02-06.mp3", "audio/l02-07.mp3", "audio/l02-08.mp3", "audio/l02-09.mp3", "audio/l02-10.mp3", "audio/l02-11.mp3", "audio/l02-12.mp3", "audio/l03-01.mp3", "audio/l03-02.mp3", "audio/l03-03.mp3", "audio/l03-04.mp3", "audio/l03-05.mp3", "audio/l03-06.mp3", "audio/l03-07.mp3", "audio/l03-08.mp3", "audio/l03-09.mp3", "audio/l03-10.mp3", "audio/l03-11.mp3", "audio/l03-12.mp3", "audio/l03-13.mp3", "audio/l03-14.mp3", "audio/l03-15.mp3", "audio/l03-16.mp3", "audio/l03-17.mp3", "audio/l03-18.mp3", "audio/l03-19.mp3", "audio/l03-20.mp3", "audio/l03-21.mp3", "audio/l03-22.mp3", "audio/l03-23.mp3", "audio/l03-24.mp3", "audio/l03-25.mp3", "audio/l03-26.mp3", "audio/l04-01.mp3", "audio/l04-02.mp3", "audio/l04-03.mp3", "audio/l04-04.mp3", "audio/l04-05.mp3", "audio/l04-06.mp3", "audio/l04-07.mp3", "audio/l04-08.mp3", "audio/l04-09.mp3", "audio/l04-10.mp3", "audio/l04-11.mp3", "audio/l04-12.mp3", "audio/l04-13.mp3", "audio/l04-14.mp3", "audio/l04-15.mp3", "audio/l04-16.mp3", "audio/l04-17.mp3", "audio/l04-18.mp3", "audio/l04-19.mp3", "audio/l04-20.mp3", "audio/l04-21.mp3", "audio/l05-01.mp3", "audio/l05-02.mp3", "audio/l05-03.mp3", "audio/l05-04.mp3", "audio/l05-05.mp3", "audio/l05-06.mp3", "audio/l05-07.mp3", "audio/l05-08.mp3", "audio/l05-09.mp3", "audio/l05-10.mp3", "audio/l05-11.mp3", "audio/l05-12.mp3", "audio/l05-13.mp3", "audio/l05-14.mp3", "audio/l05-15.mp3", "audio/l06-01.mp3", "audio/l06-02.mp3", "audio/l06-03.mp3", "audio/l06-04.mp3", "audio/l06-05.mp3", "audio/l06-06.mp3", "audio/l06-07.mp3", "audio/l06-08.mp3", "audio/l06-09.mp3", "audio/l06-10.mp3", "audio/l06-11.mp3", "audio/l06-12.mp3", "audio/l07-01.mp3", "audio/l07-02.mp3", "audio/l07-03.mp3", "audio/l07-04.mp3", "audio/l07-05.mp3", "audio/l07-06.mp3", "audio/l07-07.mp3", "audio/l07-08.mp3", "audio/l07-09.mp3", "audio/l07-10.mp3", "audio/l07-11.mp3", "audio/l08-01.mp3", "audio/l08-02.mp3", "audio/l08-03.mp3", "audio/l08-04.mp3", "audio/l08-05.mp3", "audio/l08-06.mp3", "audio/l08-07.mp3", "audio/l08-08.mp3", "audio/l08-09.mp3", "audio/l08-10.mp3", "audio/l08-11.mp3", "audio/l09-01.mp3", "audio/l09-02.mp3", "audio/l09-03.mp3", "audio/l09-04.mp3", "audio/l09-05.mp3", "audio/l09-06.mp3", "audio/l09-07.mp3", "audio/l09-08.mp3", "audio/l09-09.mp3", "audio/l09-10.mp3", "audio/l10-01.mp3", "audio/l10-02.mp3", "audio/l10-03.mp3", "audio/l10-04.mp3", "audio/l10-05.mp3", "audio/l10-06.mp3", "audio/l10-07.mp3", "audio/l10-08.mp3", "audio/l10-09.mp3", "audio/l10-10.mp3", "audio/l11-01.mp3", "audio/l11-02.mp3", "audio/l11-03.mp3", "audio/l11-04.mp3", "audio/l11-05.mp3", "audio/l11-06.mp3", "audio/l11-07.mp3", "audio/l11-08.mp3", "audio/l12-01.mp3", "audio/l12-02.mp3", "audio/l12-03.mp3", "audio/l12-04.mp3", "audio/l12-05.mp3", "audio/l12-06.mp3", "audio/l12-07.mp3", "audio/l12-08.mp3", "audio/l12-09.mp3", "audio/l12-10.mp3", "audio/l12-11.mp3", "audio/l13-01.mp3", "audio/l13-02.mp3", "audio/l13-03.mp3", "audio/l13-04.mp3", "audio/l13-05.mp3", "audio/l13-06.mp3", "audio/l13-07.mp3", "audio/l13-08.mp3", "audio/l13-09.mp3", "audio/l14-01.mp3", "audio/l14-02.mp3", "audio/l14-03.mp3", "audio/l14-04.mp3", "audio/l14-05.mp3", "audio/l14-06.mp3", "audio/l14-07.mp3", "audio/l14-08.mp3", "audio/l15-01.mp3", "audio/l15-02.mp3", "audio/l15-03.mp3", "audio/l15-04.mp3", "audio/l15-05.mp3", "audio/l15-06.mp3", "audio/l15-07.mp3", "audio/l15-08.mp3", "audio/l15-09.mp3", "audio/l16-01.mp3", "audio/l16-02.mp3", "audio/l16-03.mp3", "audio/l16-04.mp3", "audio/l16-05.mp3", "audio/l16-06.mp3", "audio/l16-07.mp3", "audio/l17-01.mp3", "audio/l17-02.mp3", "audio/l17-03.mp3", "audio/l17-04.mp3", "audio/l17-05.mp3", "audio/l17-06.mp3", "audio/l17-07.mp3", "audio/l17-08.mp3", "audio/l17-09.mp3", "audio/l18-01.mp3", "audio/l18-02.mp3", "audio/l18-03.mp3", "audio/l18-04.mp3", "audio/l18-05.mp3", "audio/l18-06.mp3", "audio/l18-07.mp3", "audio/l18-08.mp3", "audio/l19-01.mp3", "audio/l19-02.mp3", "audio/l19-03.mp3", "audio/l19-04.mp3", "audio/l19-05.mp3", "audio/l19-06.mp3", "audio/l19-07.mp3", "audio/l20-01.mp3", "audio/l20-02.mp3", "audio/l20-03.mp3", "audio/l20-04.mp3", "audio/l20-05.mp3", "audio/l20-06.mp3", "audio/l20-07.mp3", "audio/l21-01.mp3", "audio/l21-02.mp3", "audio/l21-03.mp3", "audio/l21-04.mp3", "audio/l21-05.mp3", "audio/l21-06.mp3", "audio/l21-07.mp3", "audio/l21-08.mp3", "audio/l21-09.mp3", "audio/l22-01.mp3", "audio/l22-02.mp3", "audio/l22-03.mp3", "audio/l22-04.mp3", "audio/l22-05.mp3", "audio/l22-06.mp3", "audio/l22-07.mp3", "audio/l22-08.mp3", "audio/l23-01.mp3", "audio/l23-02.mp3", "audio/l23-03.mp3", "audio/l23-04.mp3", "audio/l23-05.mp3", "audio/l23-06.mp3", "audio/l23-07.mp3", "audio/l24-01.mp3", "audio/l24-02.mp3", "audio/l24-03.mp3", "audio/l24-04.mp3", "audio/l24-05.mp3", "audio/l24-06.mp3", "audio/l24-07.mp3", "audio/l25-01.mp3", "audio/l25-02.mp3", "audio/l25-03.mp3", "audio/l25-04.mp3", "audio/l25-05.mp3", "audio/l25-06.mp3", "audio/l25-07.mp3", "audio/l25-08.mp3", "audio/l26-01.mp3", "audio/l26-02.mp3", "audio/l26-03.mp3", "audio/l26-04.mp3", "audio/l26-05.mp3", "audio/l27-01.mp3", "audio/l27-02.mp3", "audio/l27-03.mp3", "audio/l27-04.mp3", "audio/l27-05.mp3", "audio/l27-06.mp3", "audio/l28-01.mp3", "audio/l28-02.mp3", "audio/l28-03.mp3", "audio/l28-04.mp3", "audio/l28-05.mp3", "audio/l28-06.mp3", "audio/l28-07.mp3", "audio/l29-01.mp3", "audio/l29-02.mp3", "audio/l29-03.mp3", "audio/l29-04.mp3", "audio/l29-05.mp3", "audio/l30-01.mp3", "audio/l30-02.mp3", "audio/l30-03.mp3", "audio/l30-04.mp3", "audio/l30-05.mp3", "audio/l30-06.mp3", "audio/l30-07.mp3", "audio/l31-01.mp3", "audio/l31-02.mp3", "audio/l31-03.mp3", "audio/l31-04.mp3", "audio/l31-05.mp3", "audio/l31-06.mp3", "audio/l32-01.mp3", "audio/l32-02.mp3", "audio/l32-03.mp3", "audio/l32-04.mp3", "audio/l32-05.mp3", "audio/l32-06.mp3", "audio/l33-01.mp3", "audio/l33-02.mp3", "audio/l33-03.mp3", "audio/l33-04.mp3", "audio/l33-05.mp3", "audio/l33-06.mp3", "audio/l34-01.mp3", "audio/l34-02.mp3", "audio/l34-03.mp3", "audio/l34-04.mp3", "audio/l34-05.mp3", "audio/l35-01.mp3", "audio/l35-02.mp3", "audio/l35-03.mp3", "audio/l35-04.mp3", "audio/l35-05.mp3", "audio/l36-01.mp3", "audio/l36-02.mp3", "audio/l36-03.mp3", "audio/l36-04.mp3", "audio/l36-05.mp3", "audio/l36-06.mp3", "audio/l37-01.mp3", "audio/l37-02.mp3", "audio/l37-03.mp3", "audio/l37-04.mp3", "audio/l37-05.mp3", "audio/l38-01.mp3", "audio/l38-02.mp3", "audio/l38-03.mp3", "audio/l38-04.mp3", "audio/l38-05.mp3", "audio/l39-01.mp3", "audio/l39-02.mp3", "audio/l39-03.mp3", "audio/l39-04.mp3", "audio/l39-05.mp3", "audio/l40-01.mp3", "audio/l40-02.mp3", "audio/l40-03.mp3", "audio/l40-04.mp3", "audio/l40-05.mp3", "audio/l41-01.mp3", "audio/l41-02.mp3", "audio/l41-03.mp3", "audio/l41-04.mp3", "audio/l42-01.mp3", "audio/l42-02.mp3", "audio/l42-03.mp3", "audio/l42-04.mp3", "audio/l43-01.mp3", "audio/l43-02.mp3", "audio/l43-03.mp3", "audio/l43-04.mp3", "audio/l43-05.mp3", "audio/l44-01.mp3", "audio/l44-02.mp3", "audio/l44-03.mp3", "audio/l44-04.mp3", "audio/l44-05.mp3", "audio/l45-01.mp3", "audio/l45-02.mp3", "audio/l45-03.mp3", "audio/l45-04.mp3", "audio/l46-01.mp3", "audio/l46-02.mp3", "audio/l46-03.mp3", "audio/l46-04.mp3", "audio/l46-05.mp3"];const AUD='audio-'+VER;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function box(){let b=document.getElementById('offbox');if(b)return b;const home=document.getElementById('home');if(!home)return null;b=document.createElement('div');b.id='offbox';b.className='card';b.style.cssText='margin:10px 0;text-align:center';home.insertBefore(b,home.firstChild);return b}
+async function status(){const b=box();if(!b)return;if(!('caches' in window)){b.innerHTML='المتصفح ده مش بيدعم العمل بدون إنترنت.';return}
+ const c=await caches.open(AUD);const ks=await c.keys();const have=ks.length;
+ if(!FILES.length){b.innerHTML='📴 النسخة دي من غير صوت: بعد أول فتح بتشتغل بدون إنترنت.';return}
+ if(have>=FILES.length){b.innerHTML='✅ الصوت كله محفوظ على الجهاز. التطبيق بيشتغل بدون إنترنت.';return}
+ b.innerHTML='<div style="margin-bottom:8px">📥 حمّل الصوت مرة واحدة عشان تشتغل بدون إنترنت ('+have+' من '+FILES.length+')</div><button class="btn" id="offbtn">تحميل للاستخدام بدون إنترنت</button><div id="offp" style="margin-top:6px;color:#9db3c8"></div>';
+ document.getElementById('offbtn').onclick=download}
+async function download(){const c=await caches.open(AUD);const p=document.getElementById('offp');const btn=document.getElementById('offbtn');btn.disabled=true;let n=0,bad=0;
+ for(const f of FILES){try{if(!(await c.match(f))){const r=await fetch(f);if(r.ok)await c.put(f,r);else bad++}}catch(e){bad++}n++;p.textContent='جاري التحميل '+n+' / '+FILES.length}
+ if(bad){p.textContent='فيه '+bad+' ملف مااتحملش. اتأكد من النت وجرب تاني.';btn.disabled=false}else status()}
+window.addEventListener('load',()=>setTimeout(status,300));})();
+</script><script>/* سرعة التشغيل */ (function(){
+  if(window.__spdOn) return; window.__spdOn=1;
+  var KEY='app-speed', SP=[1,1.25,1.5,2], sp=1;
+  try{var s=parseFloat(localStorage.getItem(KEY)); if(SP.indexOf(s)>-1) sp=s;}catch(e){}
+  var tracked=[];
+  function apply(el){ if(!el) return; try{ el.defaultPlaybackRate=sp; el.playbackRate=sp; }catch(e){} }
+  function applyAll(){ for(var i=0;i<tracked.length;i++) apply(tracked[i]); try{ [].forEach.call(document.querySelectorAll('audio,video'),apply); }catch(e){} }
+  var el=null;
+  function paint(){ if(el) el.innerHTML='<span>السرعة</span> <bdi dir="ltr">'+sp+'×</bdi>'; }
+  function pill(){ if(el){ paint(); return; } if(!document.body) return;
+    el=document.createElement('button'); el.type='button'; el.setAttribute('aria-label','سرعة التشغيل');
+    el.style.cssText='position:fixed;bottom:12px;left:12px;z-index:2147483000;display:flex;align-items:center;gap:7px;min-height:46px;padding:0 15px;border-radius:999px;border:2px solid #fff;background:#13302e;color:#fff;font:600 15px/1 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);direction:rtl;cursor:pointer;-webkit-tap-highlight-color:transparent';
+    el.onclick=function(e){ e.preventDefault(); e.stopPropagation(); sp=SP[(SP.indexOf(sp)+1)%SP.length]; try{localStorage.setItem(KEY,String(sp));}catch(err){} paint(); applyAll(); };
+    document.body.appendChild(el); paint();
+  }
+  var P=window.HTMLMediaElement&&HTMLMediaElement.prototype.play;
+  if(P){ HTMLMediaElement.prototype.play=function(){ if(tracked.indexOf(this)<0) tracked.push(this); apply(this); pill(); return P.apply(this,arguments); }; }
+  var A=window.Audio;
+  if(A){ var W=function(src){ var a=new A(src); tracked.push(a); apply(a); try{a.addEventListener('loadedmetadata',function(){apply(a)});}catch(e){} return a; }; W.prototype=A.prototype; window.Audio=W; }
+  if(window.speechSynthesis){ var SK=window.speechSynthesis.speak; window.speechSynthesis.speak=function(u){ try{u.rate=sp;}catch(e){} pill(); return SK.apply(window.speechSynthesis,arguments); }; }
+  function boot(){
+    try{ [].forEach.call(document.querySelectorAll('audio,video'),function(a){ tracked.push(a); apply(a); a.addEventListener('loadedmetadata',function(){apply(a)}); if(a.src) pill(); }); }catch(e){}
+  }
+  window.__spdList=tracked; window.__spdRate=function(){return sp;};
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();</script>
+
+<div id="idxOv" role="dialog" aria-modal="true" aria-label="فهرس الدروس">
+  <div id="idxHead">
+    <b>فهرس الدروس</b>
+    <input id="idxSearch" type="search" inputmode="search" placeholder="اكتب رقم الدرس أو كلمة (زي Symbology أو 23)" aria-label="بحث في الفهرس" autocomplete="off">
+    <button class="btn" id="idxClose" onclick="idxHide()" aria-label="إغلاق الفهرس">✕ إغلاق</button>
+  </div>
+  <div id="idxList"></div>
+</div>
+
+<script>
+/* ===== فهرس الدروس: قائمة الـ46 درس + دروس إضافية، تدوس على الدرس يفتح من أول خطوة ===== */
+(function(){
+  var ov=document.getElementById('idxOv'), list=document.getElementById('idxList'), search=document.getElementById('idxSearch');
+  var built=false;
+  function norm(s){return String(s||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').toLowerCase()}
+  function rows(){
+    var out=[];
+    try{
+      COURSE.forEach(function(c){
+        var t=TASKS.filter(function(x){return x.course==c[0]})[0];
+        out.push({n:String(c[0]),id:t?t.id:null,title:t?t.title:('الدرس '+c[0]+': '+c[1]),soon:!t});
+      });
+    }catch(e){}
+    var extra=[];
+    try{ extra=TASKS.filter(function(t){return !t.course}) }catch(e){}
+    return {course:out,extra:extra};
+  }
+  function paint(q){
+    var d=rows(), nq=norm(q).trim(), h='', shown=0;
+    function ok(o){ if(!nq) return true; if(o.n&&o.n===nq) return true; return norm(o.title).indexOf(nq)>=0 }
+    var cur=(typeof T!=='undefined'&&T)?T.id:null;
+    var c=d.course.filter(ok);
+    if(c.length){
+      h+='<div class="idxSec">الكورس بالترتيب ('+d.course.length+' درس)</div>';
+      h+=c.map(function(o){
+        return '<div class="idxIt'+(o.soon?' soon':'')+(o.id&&o.id===cur?' now':'')+'" data-n="'+o.n+'"'+(o.id?' data-id="'+o.id+'"':'')+' role="button" tabindex="0">'+
+               '<div class="n">'+o.n+'</div><div class="tt">'+o.title+(o.soon?' <small>(قريباً)</small>':'')+(o.id&&o.id===cur?' <small>— شغال عليه دلوقتي</small>':'')+'</div></div>';
+      }).join('');
+      shown+=c.length;
+    }
+    var e=d.extra.filter(ok);
+    if(e.length){
+      h+='<div class="idxSec">دروس إضافية</div>';
+      h+=e.map(function(t){
+        return '<div class="idxIt'+(t.id===cur?' now':'')+'" data-id="'+t.id+'" role="button" tabindex="0">'+
+               '<div class="n">★</div><div class="tt">'+t.title+(t.id===cur?' <small>— شغال عليه دلوقتي</small>':'')+'</div></div>';
+      }).join('');
+      shown+=e.length;
+    }
+    list.innerHTML=shown?h:'<div class="idxEmpty">مفيش درس بالاسم أو الرقم ده. جرّب كلمة تانية أو رقم من 1 لـ '+d.course.length+'.</div>';
+    built=true;
+  }
+  function go(id){
+    if(!id) return;
+    idxHide();
+    try{localStorage.removeItem('sim-pos')}catch(e){}
+    openTask(id);
+  }
+  list.addEventListener('click',function(e){
+    var it=e.target.closest?e.target.closest('.idxIt'):null;
+    if(!it||it.className.indexOf('soon')>=0) return;
+    go(it.getAttribute('data-id'));
+  });
+  list.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var it=e.target.closest?e.target.closest('.idxIt'):null;
+    if(!it||it.className.indexOf('soon')>=0) return;
+    e.preventDefault(); go(it.getAttribute('data-id'));
+  });
+  search.addEventListener('input',function(){paint(this.value)});
+  search.addEventListener('keydown',function(e){ if(e.key==='Escape') idxHide(); });
+  window.idxShow=function(){
+    paint(search.value||'');
+    ov.classList.add('on');
+    var sp=document.querySelector('button[aria-label="سرعة التشغيل"]');
+    if(sp) sp.style.display='none';
+    var curEl=list.querySelector('.idxIt.now');
+    if(curEl&&curEl.scrollIntoView) setTimeout(function(){curEl.scrollIntoView({block:'center'})},60);
+    else list.scrollTop=0;
+    try{search.blur()}catch(e){}
+  };
+  window.idxHide=function(){
+    ov.classList.remove('on');
+    var sp=document.querySelector('button[aria-label="سرعة التشغيل"]');
+    if(sp) sp.style.display='';
+  };
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&ov.classList.contains('on')) idxHide() });
+})();
+</script>
+
+</body>
+</html>

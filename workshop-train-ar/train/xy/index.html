@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تدريب: اختيار X وY ونظام الإحداثيات قبل الاستيراد</title>
+<style>
+  :root{
+    --ink:#1c1c1e; --muted:#5b5b60; --line:#d9d9de; --bg:#f6f6f8; --card:#fff;
+    --ok:#0f6b3d; --okbg:#e8f5ee; --okline:#b9dcc8;
+    --bad:#8f2323; --badbg:#fbeceb; --badline:#e8c3c0;
+    --pick:#1c4f8f; --warn:#6b4a00; --warnbg:#fdf6e3; --warnline:#e6d7a8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.9;}
+  main{max-width:680px;margin:0 auto}
+  h1{font-size:1.2rem;line-height:1.6;margin:0 0 6px}
+  h2{font-size:1rem;margin:0 0 8px;line-height:1.6}
+  h3{font-size:.98rem;margin:14px 0 8px;line-height:1.7}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+  .bar{display:flex;justify-content:space-between;gap:10px;align-items:center;
+       font-size:.9rem;color:var(--muted);margin:0 0 12px;flex-wrap:wrap}
+  .sit{background:#fbfbfc;border:1px solid var(--line);border-radius:10px;padding:11px;margin:0 0 6px;line-height:1.9}
+  table.sample{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0 0;direction:ltr}
+  table.sample th,table.sample td{border:1px solid var(--line);padding:5px 8px;text-align:left;
+       font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+  table.sample th{background:#f2f2f5;font-weight:600}
+  .opts{display:grid;gap:8px;margin:0}
+  button.opt{display:block;width:100%;text-align:right;font:inherit;font-size:.96rem;line-height:1.8;
+    background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:11px;
+    padding:10px 13px;min-height:46px;cursor:pointer;}
+  button.opt:hover:not(:disabled){border-color:#b9b9c2}
+  button.opt[aria-pressed="true"]{border-color:var(--pick);box-shadow:0 0 0 2px rgba(28,79,143,.15)}
+  button.opt.ok{border-color:var(--ok);background:var(--okbg)}
+  button.opt.bad{border-color:var(--bad);background:var(--badbg)}
+  button.opt:disabled{cursor:default;opacity:1}
+  button.opt:focus-visible,button.act:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+  .fb{margin:10px 0 0;padding:10px 12px;border-radius:10px;font-size:.94rem;line-height:1.9}
+  .fb.good{background:var(--okbg);border:1px solid var(--okline)}
+  .fb.bad{background:var(--badbg);border:1px solid var(--badline)}
+  .fb b{display:block;margin-bottom:2px}
+  .hidden{display:none}
+  .act{font:inherit;min-height:48px;padding:11px 18px;border-radius:12px;cursor:pointer;
+       border:1.5px solid var(--pick);background:var(--pick);color:#fff}
+  .act.ghost{background:#fff;color:var(--pick)}
+  .warn{background:var(--warnbg);border:1px solid var(--warnline);color:var(--warn);
+        border-radius:12px;padding:11px;margin:0 0 14px;font-size:.93rem;line-height:1.85}
+  .note{color:var(--muted);font-size:.85rem;line-height:1.8;margin:12px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>تدريب: اختيار X وY ونظام الإحداثيات قبل الاستيراد</h1>
+  <p class="sub">تلات حالات وهمية، وفي كل حالة سؤالين: تعيين الأعمدة، ونظام الإحداثيات المصدر.</p>
+
+  <div class="warn">
+    ده تدريب بس: مفيش استيراد حقيقي ولا رفع ملفات ولا اتصال بأي برنامج. والأرقام والجداول وهمية.
+  </div>
+
+  <div class="bar">
+    <span id="progress">جاوبت 0 من 6</span>
+    <button class="act ghost hidden" id="resetBtn" type="button">محاولة جديدة</button>
+  </div>
+
+  <section class="card" id="case-0"></section>
+  <section class="card" id="case-1"></section>
+  <section class="card" id="case-2"></section>
+
+  <div class="fb hidden" id="summary" aria-live="polite"></div>
+
+  <p class="note">كل الأرقام وهمية للتدريب. مفيش أي بيانات حقيقية ولا نظام حقيقي متأكد من غير دليل مكتوب.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var CASES = [
+    {
+      title: "الحالة 1: إحداثيات مُسقَطة بالمتر",
+      sit: "ملف نقاط وهمي من رفع مساحي، وفيه عمودين أرقامهم كبيرة وبالمتر. ورقة المصدر مكتوب فيها صريح إن النظام WGS 1984 UTM Zone 36N، ومكتوب فيها مين أصدرها.",
+      cols: [["ID", "P-101", "P-102"], ["Easting_m", "344500.25", "344512.80"], ["Northing_m", "3012500.40", "3012511.15"]],
+      questions: [
+        {
+          ask: "إيه اللي يتحط في X وإيه اللي في Y؟",
+          options: [
+            "الشرقي في X، والشمالي في Y",
+            "الشمالي في X، والشرقي في Y",
+            "المعرّف في X، والشرقي في Y"
+          ],
+          correct: 0,
+          reason: "الإحداثي اللي بيقيس في اتجاه الشرق هو Easting، وده اللي بيتحط في X. واللي بيقيس في اتجاه الشمال هو Northing، وده اللي بيتحط في Y. حقل ID معرّف ومش إحداثية، فمينفعش يتحط في X."
+        },
+        {
+          ask: "إيه نظام الإحداثيات المصدر اللي تحدده؟",
+          options: [
+            "النظام المكتوب في ورقة المصدر: WGS 1984 UTM Zone 36N",
+            "النظام الافتراضي في الأداة: WGS 1984 جغرافي",
+            "نسيب بارامتر النظام فاضي ونسجله بعدين"
+          ],
+          correct: 0,
+          reason: "النظام بيتحدد من دليل مكتوب، وهنا ورقة المصدر بتقول UTM Zone 36N. ونظام WGS 1984 الجغرافي بالدرجات، مش نظام WGS 1984 / UTM Zone 36N المُسقَط بالمتر، فلو استخدمت الجغرافي مع أرقام بالمتر هيفسرها غلط. وسيبان البارامتر فاضي معناها إن الأداة هتستخدم افتراضها، والافتراض مش دليل."
+        }
+      ]
+    },
+    {
+      title: "الحالة 2: خطوط طول وعرض بالدرجات",
+      sit: "جدول وهمي فيه اسم ومكان، وخط الطول وخط العرض بالدرجات العشرية. ورقة المصدر مكتوب فيها إن الإحداثيات جغرافية على WGS 1984، ومعاها اسم الجهة اللي أصدرتها.",
+      cols: [["name", "A", "B"], ["longitude", "31.1834", "31.1902"], ["latitude", "30.0451", "30.0517"]],
+      questions: [
+        {
+          ask: "إيه اللي يتحط في X وإيه اللي في Y في جدول الإحداثيات؟",
+          options: [
+            "خط الطول في X، وخط العرض في Y",
+            "خط العرض في X، وخط الطول في Y",
+            "الاسم في X، وخط الطول في Y"
+          ],
+          correct: 0,
+          reason: "في جدول الإحداثيات اللي بياخد حقلين، خط الطول (longitude) هو اللي بيروح لـ X، وخط العرض (latitude) هو اللي بيروح لـ Y. وده خاص بجدول الإحداثيات في الواجهة دي، ومش قاعدة لكل واجهة: في واجهات تانية ترتيب المحاور الرسمي في النظام ممكن يكون مختلف، فاللي بيحكم هو اللي الواجهة بتطلبه، والدليل من المصدر."
+        },
+        {
+          ask: "إيه نظام الإحداثيات المصدر اللي تحدده؟",
+          options: [
+            "النظام المكتوب في ورقة المصدر: WGS 1984 جغرافي",
+            "إسقاط UTM Zone 36N",
+            "نسيبه على الافتراضي من غير ما نكتبه"
+          ],
+          correct: 0,
+          reason: "الأرقام بالدرجات العشرية وورقة المصدر بتقول جغرافي على WGS 1984، فده اللي يتحدد ويتكتب. UTM إسقاط بالمتر ومش مناسب للدرجات. وإن الافتراضي في الأداة بيبقى WGS84 جغرافي، النتيجة ممكن تطلع صح بالصدفة، لكن الاعتماد على افتراضي مش دليل ولا تسجيل، والقرار لازم يكون مكتوب من المصدر."
+        }
+      ]
+    },
+    {
+      title: "الحالة 3: أرقام شكلها إحداثيات من غير أي توثيق",
+      sit: "ملف وهمي جاي من جهة خارجية، فيه عمودين اسمهم x وy وأرقامهم شكلها إحداثيات، ومفيش وصف نظام، ومفيش ورقة تسليم، ومفيش مراسلة.",
+      cols: [["x", "344512.80", "344530.05"], ["y", "3012511.15", "3012520.90"]],
+      questions: [
+        {
+          ask: "إيه الخطوة الصح قبل أي استيراد؟",
+          options: [
+            "نوقف ونطلب من الجهة المصدرة توثيق معنى العمودين",
+            "نكمل على طول، لأن الأسماء x وy واضحة",
+            "نجرب التعيينين ونشوف أي واحد النقاط بتبان صح عليه"
+          ],
+          correct: 0,
+          reason: "أسماء الأعمدة مش توثيق، والشكل المقنع مش دليل. التجربة بالعين مش تحقق، لأن التراكب أو الشكل المعقول مش بيثبت النظام ولا معنى العمود. الصح: وقف وطلب توثيق مكتوب من الجهة اللي صدّرت الملف."
+        },
+        {
+          ask: "إيه نظام الإحداثيات اللي تحدده في الحالة دي؟",
+          options: [
+            "مفيش نظام يتحدد غير لما ييجي دليل مكتوب، ونوقف لحد ساعتها",
+            "نحدد UTM Zone 36N، لأن الأرقام في نفس مدى المتر",
+            "نحدد WGS 1984 جغرافي، لأنه الافتراضي"
+          ],
+          correct: 0,
+          reason: "حجم الأرقام مش دليل على النظام، والافتراضي مش دليل. من غير دليل مكتوب مفيش نظام يتحدد، والحالة تتسجل موقوفة على بيانات ناقصة، ومفيش أي تحليل أو تسليم على نظام غير مؤكد."
+        }
+      ]
+    }
+  ];
+
+  var answered = [];   // answered[caseIndex][qIndex]
+  var score = 0;
+
+  var progressEl = document.getElementById("progress");
+  var resetBtn = document.getElementById("resetBtn");
+  var summaryEl = document.getElementById("summary");
+
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR.charAt(Number(d)); }); }
+
+  // عزل أي مقطع لاتيني جوه نص عربي عشان ترتيب القراءة مايتقلبش
+  function rich(s) {
+    var esc = String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return esc.replace(/[A-Za-z][A-Za-z0-9 ._\-:\/=]*/g, function (m) {
+      var trail = /\s+$/.test(m) ? " " : "";
+      return '<bdi dir="ltr">' + m.replace(/\s+$/, "") + '</bdi>' + trail;
+    });
+  }
+
+  function totalQuestions() { return CASES.reduce(function (a, c) { return a + c.questions.length; }, 0); }
+  function totalAnswered() { return answered.reduce(function (a, arr) { return a + arr.filter(Boolean).length; }, 0); }
+
+  function updateProgress() {
+    progressEl.textContent = "جاوبت " + ar(totalAnswered()) + " من " + ar(totalQuestions());
+  }
+
+  function buildCase(ci) {
+    var c = CASES[ci];
+    var host = document.getElementById("case-" + ci);
+    host.textContent = "";
+
+    var h = document.createElement("h2");
+    h.textContent = c.title;
+    var sit = document.createElement("p");
+    sit.className = "sit";
+    sit.textContent = c.sit;
+
+    host.appendChild(h);
+    host.appendChild(sit);
+
+    if (c.cols) {
+      var tbl = document.createElement("table");
+      tbl.className = "sample";
+      tbl.setAttribute("dir", "ltr");
+      var tb = document.createElement("tbody");
+      c.cols.forEach(function (row, r) {
+        var tr = document.createElement("tr");
+        row.forEach(function (cell) {
+          var el = document.createElement(r === 0 ? "th" : "td");
+          el.textContent = cell;
+          tr.appendChild(el);
+        });
+        tb.appendChild(tr);
+      });
+      tbl.appendChild(tb);
+      host.appendChild(tbl);
+    }
+
+    c.questions.forEach(function (q, qi) {
+      var h3 = document.createElement("h3");
+      h3.innerHTML = rich(q.ask);
+
+      var opts = document.createElement("div");
+      opts.className = "opts";
+      opts.id = "opts-" + ci + "-" + qi;
+
+      q.options.forEach(function (text, k) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.setAttribute("aria-pressed", "false");
+        b.dataset.k = String(k);
+        b.innerHTML = rich(text);
+        b.addEventListener("click", function () { choose(ci, qi, k); });
+        opts.appendChild(b);
+      });
+
+      var fb = document.createElement("div");
+      fb.className = "fb hidden";
+      fb.id = "fb-" + ci + "-" + qi;
+      fb.setAttribute("aria-live", "polite");
+
+      host.appendChild(h3);
+      host.appendChild(opts);
+      host.appendChild(fb);
+    });
+  }
+
+  function choose(ci, qi, k) {
+    if (answered[ci][qi]) { return; }
+    answered[ci][qi] = true;
+
+    var q = CASES[ci].questions[qi];
+    var isRight = (k === q.correct);
+    if (isRight) { score += 1; }
+
+    var btns = document.getElementById("opts-" + ci + "-" + qi).querySelectorAll("button.opt");
+    for (var n = 0; n < btns.length; n++) {
+      var bk = Number(btns[n].dataset.k);
+      btns[n].disabled = true;
+      btns[n].setAttribute("aria-pressed", bk === k ? "true" : "false");
+      if (bk === q.correct) { btns[n].classList.add("ok"); }
+      if (bk === k && !isRight) { btns[n].classList.add("bad"); }
+    }
+
+    var fb = document.getElementById("fb-" + ci + "-" + qi);
+    fb.textContent = "";
+    var head = document.createElement("b");
+    head.textContent = isRight ? "إجابة صح." : "مش الإجابة الصح. الإجابة الصح مظللة بالأخضر.";
+    var body = document.createElement("div");
+    body.innerHTML = rich(q.reason);
+    fb.className = "fb " + (isRight ? "good" : "bad");
+    fb.appendChild(head);
+    fb.appendChild(body);
+
+    updateProgress();
+
+    if (totalAnswered() === totalQuestions()) {
+      showSummary();
+    }
+  }
+
+  function showSummary() {
+    summaryEl.textContent = "";
+    var head = document.createElement("b");
+    head.textContent = "جاوبت صح على " + ar(score) + " من " + ar(totalQuestions()) + ".";
+    var body = document.createElement("div");
+    body.innerHTML = score === totalQuestions()
+      ? "تمام. خد بالك من تلات حاجات: معنى العمودين من التوثيق، ونظام الإحداثيات من دليل مكتوب، ولو الدليل مش موجود تقف."
+      : "راجع اللي غلطت فيه. القاعدة: التعيين والنظام من توثيق مكتوب، والافتراضي والشكل المقنع مش دليل.";
+    summaryEl.className = "fb " + (score === totalQuestions() ? "good" : "bad");
+    summaryEl.appendChild(head);
+    summaryEl.appendChild(body);
+    resetBtn.classList.remove("hidden");
+    resetBtn.focus();
+  }
+
+  function reset() {
+    answered = CASES.map(function (c) { return c.questions.map(function () { return false; }); });
+    score = 0;
+    summaryEl.className = "fb hidden";
+    summaryEl.textContent = "";
+    resetBtn.classList.add("hidden");
+    for (var i = 0; i < CASES.length; i++) { buildCase(i); }
+    updateProgress();
+    var first = document.getElementById("opts-0-0").querySelector("button.opt");
+    if (first) { first.focus(); }
+  }
+
+  resetBtn.addEventListener("click", reset);
+
+  answered = CASES.map(function (c) { return c.questions.map(function () { return false; }); });
+  for (var i = 0; i < CASES.length; i++) { buildCase(i); }
+  updateProgress();
+})();
+</script>
+</body>
+</html>

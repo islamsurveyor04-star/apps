@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0f1a">
+<title>شروحات التشطيبات · البنود والمقايسة والإشراف والأسعار</title>
+<style>
+:root{
+  --bg:#0a0f1a; --card:#141d2e; --ink:#f3f7ff; --muted:#a9b8d4; --accent:#ffd23f;
+  --accent2:#39d6a7; --line:#243149; --shadow:0 6px 20px rgba(0,0,0,.35);
+}
+body.day{
+  --bg:#f6f8fc; --card:#ffffff; --ink:#0c1422; --muted:#47566e; --accent:#0a6b52;
+  --accent2:#0b5ea8; --line:#d9e2ef; --shadow:0 4px 14px rgba(15,30,60,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Cairo",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  font-size:18px;line-height:1.75}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;padding:10px 14px}
+.brand{font-weight:800;font-size:20px;flex:1}
+.brand small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+#theme{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:16px;font-weight:700;min-height:48px}
+nav.tabs{position:sticky;top:73px;z-index:19;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--ink);
+  text-decoration:none;border-radius:14px;padding:12px 16px;font-weight:700;font-size:16px;min-height:48px;
+  display:flex;align-items:center}
+nav.tabs a.on{background:var(--accent);color:#08111f;border-color:var(--accent)}
+main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+section{margin:26px 0 40px;scroll-margin-top:140px}
+h2{font-size:24px;margin:0 0 6px;line-height:1.4}
+h2 span{color:var(--accent)}
+.lead{color:var(--muted);margin:0 0 18px;font-size:16px}
+h3.grp{font-size:19px;margin:26px 0 10px;padding:10px 14px;background:var(--card);
+  border:1px solid var(--line);border-right:6px solid var(--accent2);border-radius:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;
+  box-shadow:var(--shadow)}
+.card h4{margin:6px 0 8px;font-size:18px;line-height:1.5}
+.card p{margin:0 0 12px;color:var(--muted);font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:rgba(57,214,167,.15);color:var(--accent2);border:1px solid rgba(57,214,167,.35)}
+body.day .tag{background:rgba(11,94,168,.08)}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--accent);color:#08111f;
+  font-weight:800;font-size:17px;border-radius:14px;padding:14px 16px;min-height:52px;
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}
+.box h4{margin:0 0 10px;font-size:18px}
+.box ul{margin:0;padding-inline-start:22px;color:var(--muted)}
+.box li{margin:6px 0}
+.chk{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:14px;margin:0 0 10px;cursor:pointer;min-height:52px}
+.chk input{width:26px;height:26px;margin-top:4px;accent-color:var(--accent);flex:0 0 auto}
+.chk span{font-size:16px}
+.chk input:checked + span{text-decoration:line-through;color:var(--muted)}
+.stage{margin:22px 0 8px;font-size:19px;font-weight:800;color:var(--accent2)}
+.note{background:rgba(255,210,63,.10);border:1px solid rgba(255,210,63,.45);border-radius:16px;
+  padding:14px;font-size:16px;margin:14px 0}
+body.day .note{background:rgba(255,210,63,.22)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 0}
+th,td{border:1px solid var(--line);padding:9px 5px;text-align:center;font-size:14px}
+td bdi{unicode-bidi:isolate}
+th{background:var(--bg);font-size:14px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+footer{max-width:900px;margin:0 auto;padding:20px 14px 50px;color:var(--muted);font-size:14px;
+  border-top:1px solid var(--line)}
+@media(min-width:760px){
+  body{font-size:19px}
+  .card .btn{max-width:340px;margin-inline-start:0;margin-inline-end:auto}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid .card{margin:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">شروحات التشطيبات <small>بنود • مقايسة وحصر • مراحل وإشراف • أسعار السوق</small></div>
+  <button id="theme" type="button">نهاري</button>
+</header>
+<nav class="tabs">
+  <a href="#s1" class="on">١. البنود</a>
+  <a href="#s2">٢. المقايسة والحصر</a>
+  <a href="#s3">٣. المراحل والإشراف</a>
+  <a href="#s4">٤. الأسعار</a>
+</nav>
+<main>
+
+<section id="s1">
+  <h2>١. بنود التشطيبات <span>: اتعلم البند واستلامه</span></h2>
+  <p class="lead">لكل بند: شرح مجاني وفيديو عملي من الموقع، وقاعدة بسيطة: البند اللي بيتغطى هو اللي لازم تشوفه قبل ما يتغطى.</p>
+
+  <h3 class="grp">المحارة (البياض)</h3>
+  <div class="card">
+    <span class="tag">فيديو</span>
+    <h4>خطوات عمل البياض (المحارة) وملاحظات مهمة أثناء التنفيذ</h4>
+    <p>البؤج والأوتار وطبقات البياض وملاحظات التنفيذ خطوة بخطوة من الموقع. مرجع سريع قبل ما تستلم بند المحارة أو تسعّره.</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=0A50-MQqQLE" target="_blank" rel="noopener">افتح الفيديو</a>
+  </div>
+  <div class="card">
+    <span class="tag">مقال</span>
+    <h4>شرح تنفيذ واستلام أعمال اللياسة (المحارة) بالتفصيل</h4>
+    <p>تجهيز السطح، الطرطشة، البؤج، البطانة والضهارة، والعيوب الشائعة. تقدر تطبع منه قائمة استلام وتاخدها معاك للموقع.</p>
+    <a class="btn" href="https://ar.engineer-1.com/2018/07/blog-post_13.html" target="_blank" rel="noopener">افتح المقال</a>
+  </div>
+  <div class="card">
+    <span class="tag">مقال بالصور</span>
+    <h4>المحارة (اللياسة - البياض): ما هي وخطوات تنفيذها واستلامها بالصور</h4>
+    <p>أنواع المحارة الداخلية والخارجية ومراحلها بالصور وإزاي تستلمها. مفيد لو هتشرح البند للعميل أو للصنايعي بنفس اللغة.</p>
+    <a class="btn" href="https://www.business4lions.com/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B1%D8%A9/" target="_blank" rel="noopener">افتح المقال</a>
+  </div>
+
+  <h3 class="grp">الدهانات (النقاشة)</h3>
+  <div class="card">
+    <span class="tag">فيديو</span>
+    <h4>جميع مراحل الدهان والأعمال المتداخلة ومعالجة الشروخ · م. عبدالغني الجند</h4>
+    <p>من الألف للياء: المعجون والسيلر والأوجه، وإزاي تعالج الشروخ قبل الدهان. بيركز على اللي بيتغطى ومش بيبان بعد كده.</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=JFOKhbJh3x0" target="_blank" rel="noopener">افتح الفيديو</a>
+  </div>
+  <div class="card">
+    <span class="tag">قائمة تشغيل</span>
+    <h4>بند النقاشة (بند الدهانات) · منارة التنفيذ</h4>
+    <p>سلسلة قصيرة لكل خطوة في بند النقاشة من التجهيز لحد الاستلام. مناسبة للمراجعة السريعة قبل زيارة الموقع.</p>
+    <a class="btn" href="https://www.youtube.com/playlist?list=PLYibZreE8qlIdPNmPbi9RtGIZA7BXyrMu" target="_blank" rel="noopener">افتح القائمة</a>
+  </div>
+
+  <h3 class="grp">السيراميك والأرضيات</h3>
+  <div class="card">
+    <span class="tag">فيديو</span>
+    <h4>قبل ما تركب السيراميك أو البورسلين: تأسيس وتنفيذ الأرضيات</h4>
+    <p>تأسيس الأرضية والميول والمَدّة قبل التركيب، وترتيب شغل السيراميك. بيوضح الأخطاء اللي بتظهر بعد التركيب ومش بتتصلح.</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=x050f3SuJso" target="_blank" rel="noopener">افتح الفيديو</a>
+  </div>
+  <div class="card">
+    <span class="tag">مقال</span>
+    <h4>استلام أعمال السيراميك والبورسلين</h4>
+    <p>نقاط استلام السيراميك: الميول، الفراغات تحت البلاط، اللزق، والتربيع، والعيوب اللي ترفض البند بسببها.</p>
+    <a class="btn" href="http://engislamelagouz.blogspot.com/2016/12/blog-post_48.html" target="_blank" rel="noopener">افتح المقال</a>
+  </div>
+
+  <h3 class="grp">أسقف الجبس والقواطع</h3>
+  <div class="card">
+    <span class="tag">فيديو</span>
+    <h4>كل ما يخص أعمال الجبس بورد من تأسيس وتشطيب ودهان · م. أسامة علي</h4>
+    <p>من التأسيس للدهان في فيديو واحد: التقويات، الألواح، المعالجة، والدهان. يوضح الترتيب الصح مع باقي البنود.</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=eLUdLOpZXUQ" target="_blank" rel="noopener">افتح الفيديو</a>
+  </div>
+  <div class="card">
+    <span class="tag">فيديو</span>
+    <h4>ازاي أختار صنايعي الجبسون بورد وازاي أستلم منه الشغل · مصطفى جمعة</h4>
+    <p>حلقة عن اختيار الصنايعي واستلام شغله: الأسقف المعلقة، الفواصل، والتشطيب. بتفيدك في الحكم على الشغل مش على الشكل بس.</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=1eX6zmzomas" target="_blank" rel="noopener">افتح الفيديو</a>
+  </div>
+  <div class="card">
+    <span class="tag">دليل مكتوب</span>
+    <h4>دليل شغل الجبس بورد والمارموكس · مجاني وخطوة بخطوة</h4>
+    <p>خطوات التركيب والمواد والأسعار التقريبية. مرجع تكتب منه مواصفات بند الجبس في المقايسة.</p>
+    <a class="btn" href="https://masrdesign.com/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84" target="_blank" rel="noopener">افتح الدليل</a>
+  </div>
+
+  <h3 class="grp">النجارة والألوميتال</h3>
+  <div class="card">
+    <span class="tag">فيديو</span>
+    <h4>تركيب مفصلات الأبواب الخشبية ووزنها · عالم النجارة مع طاهر</h4>
+    <p>شرح عملي لتركيب المفصلات وضبط الباب في الحلق. بيساعدك تحكم على شغل النجار بالعين بدل ما تكتفي بالشكل.</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=CBjIuXa_Cos" target="_blank" rel="noopener">افتح الفيديو</a>
+  </div>
+  <div class="card">
+    <span class="tag">مقال</span>
+    <h4>تنفيذ واستلام أعمال النجارة في المباني · النجارة المعمارية</h4>
+    <p>بنود النجارة: الحلوق والأبواب والشبابيك وطريقة استلامها بند بند. مرجع مكتوب تفصيلي.</p>
+    <a class="btn" href="https://www.prof-eng.net/2019/03/Tanfiz-negara.html" target="_blank" rel="noopener">افتح المقال</a>
+  </div>
+  <div class="card">
+    <span class="tag">مقال</span>
+    <h4>٥ خطوات لاستلام أعمال الألمنيوم من المقاول</h4>
+    <p>قائمة استلام شبابيك وأبواب الألمنيوم: المقاسات، التسليك، السيليكون، واختبار المية. تمنعك من استلام شغل هيدخّل مية بعدين.</p>
+    <a class="btn" href="https://archital.net/ar/5-%d8%ae%d8%b7%d9%88%d8%a7%d8%aa-%d8%a7%d8%b3%d8%aa%d9%84%d8%a7%d9%85-%d8%a3%d8%b9%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%a3%d9%84%d9%85%d9%86%d9%8a%d9%88%d9%85-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%82%d8%a7/" target="_blank" rel="noopener">افتح المقال</a>
+  </div>
+
+  <h3 class="grp">الكهرباء</h3>
+  <div class="card">
+    <span class="tag">كورس مجاني</span>
+    <h4>كورس تمديد كهرباء المنازل · قناة هيثم سعيد للكهرباء المنزلية</h4>
+    <p>كورس كامل مجاني لتمديد كهرباء الشقة من الصفر: المواسير، الأسلاك، اللوحات، والتوزيع. أطول مرجع منظم في القائمة دي.</p>
+    <a class="btn" href="https://www.youtube.com/playlist?list=PLcQwtvZ2zWn0DklriHjH6Tz2X9QeD9JJB" target="_blank" rel="noopener">افتح الكورس</a>
+  </div>
+  <div class="card">
+    <span class="tag">دليل مكتوب</span>
+    <h4>دليل تأسيس كهرباء المنازل 2026 · بنود تأسيس كهرباء شقتك</h4>
+    <p>بنود التأسيس بالأرقام: عدد النقاط، مقاسات الأسلاك، وتوزيع اللوحة. مرجع تكتب منه مواصفات البند في المقايسة.</p>
+    <a class="btn" href="https://kahrabaiy.com/key-steps-for-your-apartments-electrical-setup/" target="_blank" rel="noopener">افتح الدليل</a>
+  </div>
+
+  <h3 class="grp">السباكة</h3>
+  <div class="card">
+    <span class="tag">فيديو</span>
+    <h4>خطوات تأسيس السباكة (الجزء الأول) · باسم الجرحي</h4>
+    <p>تأسيس السباكة من البداية: مواسير التغذية والصرف، الميول، والاختبارات. الأساس اللي لو غلط فيه كل حاجة بعده بتتكسر.</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=uxbbUewmyTc" target="_blank" rel="noopener">افتح الفيديو</a>
+  </div>
+  <div class="card">
+    <span class="tag">فيديو</span>
+    <h4>تعلم أساسيات سباكة شقة من البداية عملي</h4>
+    <p>تنفيذ عملي لسباكة الحمام والمطبخ: التخطيط، التكسير، التأسيس، والتركيب. يوريك الشغل بإيد الصنايعي مش على الورق.</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=36Xybm9_MBQ" target="_blank" rel="noopener">افتح الفيديو</a>
+  </div>
+
+  <h3 class="grp">قبل التشطيب: استلام المباني</h3>
+  <div class="card">
+    <span class="tag">فيديو</span>
+    <h4>شرح كامل استلام أعمال المباني بالموقع · معمارجي</h4>
+    <p>استلام المباني قبل المحارة: استقامة الحوائط، السماكات، الفرش والغطاء، وحل فتحات الأبواب. أول حاجة تستلمها قبل أي تشطيب.</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=lA-NVTPqSrg" target="_blank" rel="noopener">افتح الفيديو</a>
+  </div>
+  <div class="card">
+    <span class="tag">PDF</span>
+    <h4>دليل استلام بنود الأعمال · ملخص PDF للمهندس المدني والمعماري</h4>
+    <p>ملخص دليل استلامات بنود التنفيذ مع لينك تحميل الـ PDF. مرجع واحد تجمعه في فولدر على الكمبيوتر.</p>
+    <a class="btn" href="https://www.civil-guide.com/2020/02/guide2020-pdf.html" target="_blank" rel="noopener">افتح الصفحة</a>
+  </div>
+</section>
+
+<section id="s2">
+  <h2>٢. المقايسة والحصر <span>: الكميات والأسعار</span></h2>
+  <p class="lead">الحصر قبل السعر. الأول تطلع الكميات من المقاسات، بعدها تحط سعر الوحدة والمصنعية والهالك، وفي الآخر تحسب المكسب.</p>
+
+  <div class="card">
+    <span class="tag">شرح + أمثلة</span>
+    <h4>حصر كميات التشطيبات بند بند (بالمعادلات ومثال)</h4>
+    <p>معادلة لكل بند تشطيب مع مثال محسوب خطوة بخطوة. ده اللي تحتاجه قبل ما تسعّر أي شقة أو تقدم مقايسة.</p>
+    <a class="btn" href="https://myzan.co/ar/guides/quantity-takeoff" target="_blank" rel="noopener">افتح الشرح</a>
+  </div>
+  <div class="card">
+    <span class="tag">شرح</span>
+    <h4>مقايسة تشطيب شقة: البنود والمواصفات وإزاي تقدّمها</h4>
+    <p>إزاي تكتب المقايسة بصيغة تحمي الطرفين: البنود، المواصفات، والملاحظات اللي تمنع الخلاف على «ده مش داخل في السعر».</p>
+    <a class="btn" href="https://myzan.co/ar/guides/finishing-boq" target="_blank" rel="noopener">افتح الشرح</a>
+  </div>
+  <div class="card">
+    <span class="tag">مقال 2026</span>
+    <h4>مقايسة التشطيبات: إزاي تكتبها من غير ما تخسر</h4>
+    <p>تسعير المقايسة وتغطية الهالك والمصنعية والمكسب قبل ما تقدم السعر. أحدث مقال في القسم ده.</p>
+    <a class="btn" href="https://www.work-system.org/2026/10/finishing-bill-of-quantities.html" target="_blank" rel="noopener">افتح المقال</a>
+  </div>
+  <div class="card">
+    <span class="tag">شيت إكسل</span>
+    <h4>شيت إكسل لحصر أعمال التشطيبات وحساب التكاليف</h4>
+    <p>شيت جاهز تحمّله وتحسب بيه الكميات والتكاليف بند بند. تبدأ منه بدل ما تعمل شيت من الصفر.</p>
+    <a class="btn" href="https://ar.engineer-1.com/2019/02/FinishingsSheet.html" target="_blank" rel="noopener">افتح الصفحة</a>
+  </div>
+  <div class="card">
+    <span class="tag">شيت إكسل مجاني</span>
+    <h4>شيت إكسل لحصر بنود التشطيبات · هشام طارق (تحميل مباشر مجاني)</h4>
+    <p>شيت فيه كل بنود التشطيب: مباني، محارة، تكسيات وأرضيات، دهانات، نجارة، وألوميتال، بلينك تحميل مباشر مجاني.</p>
+    <a class="btn" href="https://heshamtarek.com/files/qs-sheet/" target="_blank" rel="noopener">افتح الصفحة</a>
+  </div>
+  <div class="card">
+    <span class="tag">فيديو</span>
+    <h4>مقايسة تشطيب شقة ١٠٠ متر بالتفصيل ٢٠٢٦ · زاوية هندسية</h4>
+    <p>مقايسة شقة ١٠٠ متر بالبنود والأرقام في ٢٠٢٦. تقارن بيها تسعيرك وتشوف البنود اللي بتتنسى عادة.</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=ptCU4KhPIvo" target="_blank" rel="noopener">افتح الفيديو</a>
+  </div>
+
+  <div class="box">
+    <h4>معادلات سريعة للحصر (تقريبية · راجع المقاسات على الطبيعة)</h4>
+    <ul>
+      <li>مساحة الجدران = محيط الغرفة × الارتفاع − مساحة الفتحات (أبواب وشبابيك).</li>
+      <li>المحارة الداخلية ≈ مساحة الجدران + مساحة الأسقف. المحارة الخارجية بالواجهات فقط.</li>
+      <li>الدهانات ≈ نفس مساحة المحارة (نفس السطح).</li>
+      <li>السيراميك = مساحة الأرضية + هالك ٥–١٠٪ حسب القص والترتيب.</li>
+      <li>الجبس بورد = مساحة السقف + الكرانيش بالمتر الطولي + مساحة القواطع لو فيه.</li>
+      <li>الوزر والسيكلو بالمتر الطولي، والنجارة والألوميتال بالعدد (باب/شباك) بالمقاس.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>٣. مراحل التنفيذ والإشراف <span>: الترتيب وقائمة الزيارة</span></h2>
+  <p class="lead">القاعدة الحاكمة: راجع البند قبل ما يتغطى. بعده محتاج تكسير. البنود اللي بتتغطى هي الأهم وأقلها وضوحًا.</p>
+
+  <div class="card">
+    <span class="tag">أفضل مرجع</span>
+    <h4>الإشراف على مشروع التشطيب · قائمة متابعة أسبوعية</h4>
+    <p>قائمة بما تتابعه ومتى، مرحلة بمرحلة، والقاعدة الأهم: راجع ما سيُغطّى قبل تغطيته. أنسب حاجة تقرأها قبل أول زيارة إشراف.</p>
+    <a class="btn" href="https://finishf.com/blog/finishing-site-supervision.html" target="_blank" rel="noopener">افتح القائمة</a>
+  </div>
+  <div class="card">
+    <span class="tag">شرح</span>
+    <h4>مراحل التشطيب بالترتيب: من استلام الوحدة لحد التسليم · الخريطة الكاملة</h4>
+    <p>ترتيب البنود الصح واللي بيتعمل في كل مرحلة. بيوريك مين بيسبق مين عشان متحصلش تكسير شغل معمول.</p>
+    <a class="btn" href="https://tiraz.pro/blog/finishing-stages-in-order-egypt.html" target="_blank" rel="noopener">افتح الشرح</a>
+  </div>
+  <div class="card">
+    <span class="tag">تشيك ليست</span>
+    <h4>استلام أعمال التشطيبات: Checklist كاملة للشقة</h4>
+    <p>قائمة استلام شاملة بالبنود. تكتب منها قائمة زيارة الموقع بدل ما تعتمد على الذاكرة.</p>
+    <a class="btn" href="https://asg-llc-eg.com/ar/blog/finishing-handover-checklist/" target="_blank" rel="noopener">افتح القائمة</a>
+  </div>
+  <div class="card">
+    <span class="tag">جدول زمني</span>
+    <h4>الجدول الزمني لمشروع التشطيب: من الهدم للتسليم</h4>
+    <p>إزاي ترتب مدة كل مرحلة وتتابع التأخير. يفيدك تحدد للعميل مواعيد واقعية.</p>
+    <a class="btn" href="https://www.work-system.org/2026/10/finishing-project-timeline.html" target="_blank" rel="noopener">افتح المقال</a>
+  </div>
+  <div class="card">
+    <span class="tag">تشيك ليست</span>
+    <h4>استلام الشقة على المحارة: قائمة فحص ٢٥ بندًا قبل أن توقّع الاستلام</h4>
+    <p>٢٥ بند تفحصهم قبل ما توقّع استلام شقة على المحارة. تمنعك من توقيع استلام فيه عيوب مخفية.</p>
+    <a class="btn" href="https://praxis-eg.com/blog/istilam-alshaqa-3la-almahara-25-band" target="_blank" rel="noopener">افتح القائمة</a>
+  </div>
+  <div class="card">
+    <span class="tag">شرح</span>
+    <h4>مراحل تشطيب الشقة من المحارة حتى التسليم مع جدول زمني</h4>
+    <p>شرح بالترتيب مع جدول زمني تقديري لكل مرحلة. مرجع تاني تقارن بيه ترتيب الشغل.</p>
+    <a class="btn" href="https://mohamedziedan.com/%d9%85%d8%b1%d8%a7%d8%ad%d9%84-%d8%aa%d8%b4%d8%b7%d9%8a%d8%a8-%d8%a7%d9%84%d8%b4%d9%82%d8%a9-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b1%d8%a9-%d8%ad%d8%aa%d9%89-%d8%a7%d9%84%d8%aa%d8%b3%d9%84/" target="_blank" rel="noopener">افتح الشرح</a>
+  </div>
+
+  <div class="note">قوائم الزيارة تحت: علّم على اللي خلص، والعلامات بتتحفظ على الجهاز اللي بتفتح منه.</div>
+
+  <div class="stage">١. التكسير والتجهيز</div>
+  <label class="chk"><input type="checkbox" data-k="a1"><span>نطاق التكسير مطابق للعقد، مفيش زيادة ولا نقصان</span></label>
+  <label class="chk"><input type="checkbox" data-k="a2"><span>الصرف متسدد مؤقتًا والخدمات مفصولة</span></label>
+  <label class="chk"><input type="checkbox" data-k="a3"><span>حماية الأبواب والأرضيات اللي مش داخلة في الشغل</span></label>
+  <label class="chk"><input type="checkbox" data-k="a4"><span>المخلفات بتتنقل أول بأول ومش متراكمة</span></label>
+  <label class="chk"><input type="checkbox" data-k="a5"><span>أي حاجة غير متوقعة (تشقق/رطوبة) اتناقشت قبل ما تتغطى</span></label>
+
+  <div class="stage">٢. التأسيس: الكهرباء والسباكة · أهم زيارة</div>
+  <label class="chk"><input type="checkbox" data-k="b1"><span>مواضع النقاط مطابقة للاتفاق والمنسوب صح وعددها كافي</span></label>
+  <label class="chk"><input type="checkbox" data-k="b2"><span>مواضع الماء والصرف حسب القطع اللي هتتركب</span></label>
+  <label class="chk"><input type="checkbox" data-k="b3"><span>اختبار ضغط السباكة اتعمل قدامك أو بصور بتاريخ</span></label>
+  <label class="chk"><input type="checkbox" data-k="b4"><span>التأريض ومسارات اللوحة مظبوطة</span></label>
+  <label class="chk"><input type="checkbox" data-k="b5"><span>مسارات التكييف وميول التصريف قبل الإغلاق</span></label>
+
+  <div class="stage">٣. العزل</div>
+  <label class="chk"><input type="checkbox" data-k="c1"><span>السطح نضيف وجاف قبل العزل</span></label>
+  <label class="chk"><input type="checkbox" data-k="c2"><span>العزل طالع على الحيطة في الحمامات مش على الأرضية بس</span></label>
+  <label class="chk"><input type="checkbox" data-k="c3"><span>محيط الصفايات والمواسير معالج</span></label>
+  <label class="chk"><input type="checkbox" data-k="c4"><span>اختبار الغمر اتعمل واستمر المدة المتفق عليها</span></label>
+  <label class="chk"><input type="checkbox" data-k="c5"><span>العزل مش مكشوف للشمس ومحدش مشي عليه</span></label>
+
+  <div class="stage">٤. المحارة</div>
+  <label class="chk"><input type="checkbox" data-k="d1"><span>البؤج والأوتار معمولة والحيطة مظبوطة بالقده</span></label>
+  <label class="chk"><input type="checkbox" data-k="d2"><span>الطرطشة كاملة قبل البطانة</span></label>
+  <label class="chk"><input type="checkbox" data-k="d3"><span>السماكة متساوية ومفيش تعشيش أو شروخ</span></label>
+  <label class="chk"><input type="checkbox" data-k="d4"><span>شبك عند الفواصل بين الطوب والخرسانة</span></label>
+  <label class="chk"><input type="checkbox" data-k="d5"><span>الأسطح اللي هيتركب عليها سيراميك مستوية</span></label>
+
+  <div class="stage">٥. الجبس والقواطع</div>
+  <label class="chk"><input type="checkbox" data-k="e1"><span>التقويات والمسامير في الأماكن الصح</span></label>
+  <label class="chk"><input type="checkbox" data-k="e2"><span>المناسيب مظبوطة ومساوية لباقي الأسقف</span></label>
+  <label class="chk"><input type="checkbox" data-k="e3"><span>فتحات السبوت والتكييف والشفاط معمولة قبل الإغلاق</span></label>
+  <label class="chk"><input type="checkbox" data-k="e4"><span>الوصلات معالجة ومش باينة</span></label>
+  <label class="chk"><input type="checkbox" data-k="e5"><span>حدادات الزوايا مركبة</span></label>
+
+  <div class="stage">٦. السيراميك والأرضيات</div>
+  <label class="chk"><input type="checkbox" data-k="f1"><span>الميول في الحمامات والبلكونات في اتجاه الصفاية</span></label>
+  <label class="chk"><input type="checkbox" data-k="f2"><span>مفيش فراغات تحت البلاط (دق عليه)</span></label>
+  <label class="chk"><input type="checkbox" data-k="f3"><span>اللحامات متساوية ومستوية</span></label>
+  <label class="chk"><input type="checkbox" data-k="f4"><span>القص والأطراف مظبوطة</span></label>
+  <label class="chk"><input type="checkbox" data-k="f5"><span>الفواصل في الأركان صح</span></label>
+
+  <div class="stage">٧. النجارة والألوميتال</div>
+  <label class="chk"><input type="checkbox" data-k="g1"><span>المقاسات مطابقة للفتحات والمناسيب</span></label>
+  <label class="chk"><input type="checkbox" data-k="g2"><span>الحلق مغروس ومربوط صح ومستوي</span></label>
+  <label class="chk"><input type="checkbox" data-k="g3"><span>الباب بيفتح ويقفل من غير ما يحك</span></label>
+  <label class="chk"><input type="checkbox" data-k="g4"><span>الشبابيك بتقفل بإحكام والسيليكون نضيف</span></label>
+  <label class="chk"><input type="checkbox" data-k="g5"><span>اختبار المية على الشبابيك اتعمل</span></label>
+
+  <div class="stage">٨. الدهانات</div>
+  <label class="chk"><input type="checkbox" data-k="h1"><span>المعجون ناشف ومصنفر قبل السيلر</span></label>
+  <label class="chk"><input type="checkbox" data-k="h2"><span>الشروخ معالجة مش مغطية بالمعجون بس</span></label>
+  <label class="chk"><input type="checkbox" data-k="h3"><span>عدد الأوجه المتفق عليها اتنفذ</span></label>
+  <label class="chk"><input type="checkbox" data-k="h4"><span>اللون مطابق للعينة والدهان متساوي</span></label>
+  <label class="chk"><input type="checkbox" data-k="h5"><span>الحواف والكرانيش نضيفة</span></label>
+
+  <div class="stage">٩. التسليم</div>
+  <label class="chk"><input type="checkbox" data-k="i1"><span>كل نقطة كهرباء ومفتاح شغالة</span></label>
+  <label class="chk"><input type="checkbox" data-k="i2"><span>كل صرف شغال ومفيش تسريب</span></label>
+  <label class="chk"><input type="checkbox" data-k="i3"><span>الأبواب والشبابيك مظبوطة</span></label>
+  <label class="chk"><input type="checkbox" data-k="i4"><span>الحوائط والأرضيات نضيفة ومفيش خدوش</span></label>
+  <label class="chk"><input type="checkbox" data-k="i5"><span>الصور والملاحظات متسجلة قبل آخر دفعة</span></label>
+</section>
+
+<section id="s4">
+  <h2>٤. أسعار السوق المصري <span>: استرشادية بتاريخ</span></h2>
+  <p class="lead">مفيش قائمة أسعار رسمية للتشطيب في مصر. الأرقام دي نطاقات سوق من مصادر منشورة، وكل رابط مكتوب جنبه تاريخ تحديثه · راجع السعر يوم التسعير نفسه.</p>
+
+  <div class="card">
+    <span class="tag">تحديث نوفمبر ٢٠٢٦</span>
+    <h4>تكلفة تشطيب شقة ١٠٠ متر وفيلا في مصر ٢٠٢٦ · سعر المتر</h4>
+    <p>جدول بيفصل الخامات عن المصنعية لبند بند في شقة ١٠٠ متر، وأسعار الجبس والكرانيش والتصميم. أحدث مرجع سعري في القايمة.</p>
+    <a class="btn" href="https://www.shalabyholding.com/ar/guides/apartment-villa-finishing-cost-egypt.html" target="_blank" rel="noopener">افتح المقال</a>
+  </div>
+  <div class="card">
+    <span class="tag">شرح</span>
+    <h4>تكلفة تشطيب شقة ٢٠٢٦: دليلك لحساب الأسعار بنفسك (٣ باقات)</h4>
+    <p>٣ مستويات تشطيب بأسعار المتر. تساعدك تصنّف مستوى العميل قبل ما تسعّر.</p>
+    <a class="btn" href="https://tycoonbuilt.com/%d8%aa%d9%83%d9%84%d9%81%d8%a9-%d8%aa%d8%b4%d8%b7%d9%8a%d8%a8-%d8%b4%d9%82%d8%a9/" target="_blank" rel="noopener">افتح المقال</a>
+  </div>
+  <div class="card">
+    <span class="tag">سعر بند</span>
+    <h4>أعمال المحارة واللياسة في مصر: الأنواع والمراحل والأسعار</h4>
+    <p>سعر مصنعية المحارة وأنواعها مع مراحل التنفيذ. تفصيل بند واحد بس بيساعدك تبني سعر باقي البنود.</p>
+    <a class="btn" href="https://elemaneg.com/blog/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D9%84%D9%8A%D8%A7%D8%B3%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9-%D9%88%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AD%D9%84-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">افتح المقال</a>
+  </div>
+  <div class="card">
+    <span class="tag">سعر بند</span>
+    <h4>كيفية حساب سعر متر المحارة ٢٠٢٦ · معايير التكلفة الفعلية</h4>
+    <p>معايير تحديد تكلفة متر المحارة: السماكة، الطرطشة، والأدوار. يفيدك تسعّر البند على أساس مش على رقم سايح.</p>
+    <a class="btn" href="https://kaydc-eg.com/%D8%AD%D8%B3%D8%A7%D8%A8-%D8%B3%D8%B9%D8%B1-%D9%85%D8%AA%D8%B1-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B1%D8%A9/" target="_blank" rel="noopener">افتح المقال</a>
+  </div>
+  <div class="card">
+    <span class="tag">سعر بند ٢٠٢٦</span>
+    <h4>النقاشة والدهانات: المراحل وسعر مصنعية المتر ٢٠٢٦ وإزاي تراجع الشغل</h4>
+    <p>مراحل النقاشة وسعر مصنعية المتر في ٢٠٢٦ وإزاي تراجع الشغل. يجمع السعر مع الاستلام في مقال واحد.</p>
+    <a class="btn" href="https://cylesta-interiors.com/blog/paint-finishing-guide/" target="_blank" rel="noopener">افتح المقال</a>
+  </div>
+  <div class="card">
+    <span class="tag">تقرير</span>
+    <h4>تفاصيل تكلفة تشطيب شقة ١٠٠ متر · مصراوي (أبريل ٢٠٢٦)</h4>
+    <p>تقرير صحفي بأرقام تشطيب شقة ١٠٠ متر. مفيد كمقارنة تاريخية تشوف بيها حركة السعر خلال ٢٠٢٦.</p>
+    <a class="btn" href="https://www.masrawy.com/news/realestate-news/details/2026/4/30/2980373/%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8-%D8%B4%D9%82%D8%A9-100-%D9%85%D8%AA%D8%B1-%D9%81%D9%8A-2026-%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84-%D9%84%D8%A5%D9%86%D9%87%D8%A7%D8%A1-%D9%88%D8%AD%D8%AF%D8%AA%D9%83" target="_blank" rel="noopener">افتح التقرير</a>
+  </div>
+
+  <div class="box">
+    <h4>مثال سعري: شقة ١٠٠ متر · خامات ومصنعية (من مقال شلابي هولدنج، تحديث ٢٤ نوفمبر ٢٠٢٦)</h4>
+    <div class="tablewrap">
+      <table>
+        <tr><th>البند</th><th>الخامات (ج.م)</th><th>المصنعية (ج.م)</th></tr>
+        <tr><td>المحارة</td><td><bdi>12,000–15,000</bdi></td><td><bdi>10,000</bdi></td></tr>
+        <tr><td>تأسيس الكهرباء</td><td><bdi>9,000–10,000</bdi></td><td><bdi>5,000</bdi></td></tr>
+        <tr><td>تشطيب الكهرباء</td><td><bdi>13,000–15,000</bdi></td><td><bdi>5,000</bdi></td></tr>
+        <tr><td>تأسيس السباكة</td><td><bdi>7,000</bdi></td><td><bdi>3,000</bdi></td></tr>
+        <tr><td>السيراميك</td><td><bdi>18,000</bdi></td><td><bdi>10,000</bdi></td></tr>
+        <tr><td>الأبواب والشبابيك والحلوق</td><td><bdi>20,000</bdi></td><td><bdi>2,000</bdi></td></tr>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:14px;margin:10px 0 0">أرقام استرشادية لمثال أغسطس ٢٠٢٦ من نفس المقال، مش عرض سعر. وفي نفس المقال: جبس بورد 350–900 ج/م²، كرانيش 100–500 ج/م طولي، تصميم داخلي 150–500 ج/م².</p>
+  </div>
+
+  <div class="note">قبل أي مقايسة تقدمها: كميات محسوبة من المقاسات، سعر يوم التسعير، نسبة هالك، ومصنعية متفق عليها. الأرقام اللي فوق بتتحرك كل شهور.</div>
+</section>
+
+</main>
+<footer>
+  تجميع شروحات عربية مجانية للتشطيبات: بنود، مقايسة وحصر، مراحل وإشراف، وأسعار السوق.
+  كل اللينكات مفتوحة ومجانية ومتأكد منها وقت بناء الصفحة (١٠ ديسمبر ٢٠٢٦).
+  الأسعار استرشادية وبتتغير · راجعها قبل التسعير.
+</footer>
+<script>
+(function(){
+  var b=document.body, t=document.getElementById('theme');
+  var saved=null; try{saved=localStorage.getItem('tsh-theme')}catch(e){}
+  if(saved==='day'){b.classList.add('day'); t.textContent='ليلي';}
+  t.addEventListener('click',function(){
+    b.classList.toggle('day');
+    var day=b.classList.contains('day');
+    t.textContent=day?'ليلي':'نهاري';
+    try{localStorage.setItem('tsh-theme',day?'day':'night')}catch(e){}
+  });
+
+  var links=[].slice.call(document.querySelectorAll('nav.tabs a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var y=window.scrollY+180, idx=0;
+    for(var i=0;i<secs.length;i++){ if(secs[i]&&secs[i].offsetTop<=y) idx=i; }
+    links.forEach(function(a,i){a.classList.toggle('on',i===idx)});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var boxes=[].slice.call(document.querySelectorAll('.chk input'));
+  boxes.forEach(function(c){
+    var k='tsh-'+c.getAttribute('data-k');
+    try{ if(localStorage.getItem(k)==='1') c.checked=true; }catch(e){}
+    c.addEventListener('change',function(){
+      try{ localStorage.setItem(k,c.checked?'1':'0'); }catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>

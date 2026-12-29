@@ -1,0 +1,2629 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3f4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3f4a'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D8%A5%3C/text%3E%3C/svg%3E">
+<title>إسلام عبدالرازق للأعمال المساحية والهندسية والتشطيبات — أدوات حسابية</title>
+<meta name="description" content="أدوات حسابية للأعمال المساحية والهندسية: كميات الحفر والردم، تحويل الإحداثيات، المساحات، الخنادق، المقاطع العرضية. الحساب داخل المتصفح.">
+<style>:root{
+  --ink:#16211f; --ink2:#41524e; --line:#d9e0dc; --bg:#f4f6f4; --card:#ffffff;
+  --brand:#0f3f4a; --brand2:#145663; --accent:#b9761f; --accent2:#8f5a12;
+  --ok:#1c6b46; --warn:#9a5b00; --err:#9d2424; --chip:#e8eeeb;
+  --r:14px; --shadow:0 1px 2px rgba(16,33,31,.06),0 6px 18px rgba(16,33,31,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Tahoma","Noto Naskh Arabic","Arial",sans-serif;
+  background:var(--bg); color:var(--ink); font-size:16px; line-height:1.6;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--brand2)}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:700}
+h1{font-size:1.15rem}
+h2{font-size:1.05rem}
+h3{font-size:.98rem}
+p{margin:.4rem 0}
+small,.small{font-size:.85rem}
+.muted{color:var(--ink2)}
+
+header.top{background:var(--brand);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+header.top .brand{display:flex;gap:10px;align-items:center}
+header.top .logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:1.1rem;flex:0 0 auto}
+header.top h1{font-size:1.02rem;font-weight:700}
+header.top .sub{font-size:.8rem;opacity:.85;margin-top:2px}
+header.top .phone{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;padding:5px 12px;border-radius:999px;font-size:.9rem;font-variant-numeric:tabular-nums}
+nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:15;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:0 0 auto;padding:9px 14px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:.92rem;white-space:nowrap;border:1px solid transparent}
+nav.tabs a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+main{padding:14px 12px 90px;max-width:900px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 12px;box-shadow:var(--shadow)}
+.card h2{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.card .hint{font-size:.86rem;color:var(--ink2);margin:.2rem 0 .6rem}
+label.f{display:block;margin:10px 0 4px;font-size:.9rem;font-weight:600}
+input,select,textarea,button{font:inherit;color:inherit}
+input[type=text],input[type=number],select,textarea{
+  width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:1rem
+}
+input[type=number]{font-variant-numeric:tabular-nums}
+textarea{min-height:120px;font-family:ui-monospace,"Consolas",monospace;font-size:.92rem;direction:ltr;text-align:left}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(20,86,99,.35);border-color:var(--brand2)}
+button{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-weight:700;font-size:1rem;cursor:pointer;min-height:48px}
+button:active{transform:translateY(1px)}
+button.line{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+button.accent{background:var(--accent)}
+button.sm{padding:9px 12px;min-height:40px;font-size:.9rem;border-radius:10px}
+button.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.9rem;cursor:pointer;user-select:none}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:#f0f4f2;font-weight:700;font-size:.85rem;position:sticky;top:0}
+td.num,th.num{font-variant-numeric:tabular-nums;direction:ltr;text-align:left}
+.scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0}
+.kpi{background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.8rem;color:var(--ink2)}
+.msg{border-radius:10px;padding:10px 12px;font-size:.9rem;margin:8px 0}
+.msg.err{background:#fdecec;color:var(--err);border:1px solid #f5c7c7}
+.msg.ok{background:#eaf5ee;color:var(--ok);border:1px solid #c6e3d1}
+.msg.warn{background:#fdf4e5;color:var(--warn);border:1px solid #f0dcb4}
+footer.foot{text-align:center;padding:16px 12px 26px;color:var(--ink2);font-size:.86rem;border-top:1px solid var(--line);margin-top:10px}
+footer.foot b{color:var(--ink)}
+canvas{width:100%;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;display:block}
+details{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;font-size:.92rem}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink2);margin-inline-start:6px}
+.badge.warn{background:#fdf4e5;color:var(--warn)}
+.badge.err{background:#fdecec;color:var(--err)}
+.badge.ok{background:#eaf5ee;color:var(--ok)}
+.hidden{display:none!important}
+@media print{
+  header.top,nav.tabs,footer.foot,.noprint{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .card{box-shadow:none;border:0;padding:0;margin:0 0 10px}
+  .scroll{max-height:none;overflow:visible;border:0}
+  main{padding:0;max-width:none}
+  table{font-size:10pt}
+  th{position:static}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">إ.ع</div>
+    <div>
+      <h1>إسلام عبدالرازق للأعمال المساحية والهندسية والتشطيبات</h1>
+      <div class="sub">أدوات حسابية للموقع والمكتب</div>
+    </div>
+  </div>
+  <a class="phone" href="tel:01014865447">اتصال: 01014865447</a>
+</header>
+<nav class="tabs" id="tabs" aria-label="الأقسام"></nav>
+<main id="view"></main>
+<footer class="foot">
+  <b>إسلام عبدالرازق للأعمال المساحية والهندسية والتشطيبات</b><br>
+  01014865447<br>
+  <span class="small">الحساب كله داخل المتصفح — لا تُرفع ملفاتك إلى أي خادم. النتائج لا تُغني عن المراجعة الميدانية.</span>
+</footer>
+<script>/* ===== أساسيات جيوديسية: قطع ناقص، ECEF، تحويل 7 معاملات، إسقاط ميركاتور مستعرض ===== */
+(function (root) {
+  'use strict';
+  var D2R = Math.PI / 180, R2D = 180 / Math.PI;
+
+  function Ell(a, rf) { return { a: a, f: 1 / rf, rf: rf, e2: (1 / rf) * (2 - 1 / rf) }; }
+
+  var ELL = {
+    wgs84: Ell(6378137, 298.257223563),
+    helmert: Ell(6378200, 298.3)      // EPSG 7022 (هلمرت 1906)
+  };
+
+  function geodeticToEcef(lat, lon, h, e) {
+    var p = lat * D2R, l = lon * D2R;
+    var sp = Math.sin(p), cp = Math.cos(p), sl = Math.sin(l), cl = Math.cos(l);
+    var N = e.a / Math.sqrt(1 - e.e2 * sp * sp);
+    return [
+      (N + h) * cp * cl,
+      (N + h) * cp * sl,
+      (N * (1 - e.e2) + h) * sp
+    ];
+  }
+
+  function ecefToGeodetic(X, Y, Z, e) {
+    var lon = Math.atan2(Y, X);
+    var p = Math.hypot(X, Y);
+    var lat = Math.atan2(Z, p * (1 - e.e2));
+    for (var i = 0; i < 8; i++) {
+      var sp = Math.sin(lat);
+      var N = e.a / Math.sqrt(1 - e.e2 * sp * sp);
+      var h = p / Math.cos(lat) - N;
+      var next = Math.atan2(Z, p * (1 - e.e2 * N / (N + h)));
+      if (Math.abs(next - lat) < 1e-14) { lat = next; break; }
+      lat = next;
+    }
+    var sp2 = Math.sin(lat);
+    var N2 = e.a / Math.sqrt(1 - e.e2 * sp2 * sp2);
+    var hh = p / Math.cos(lat) - N2;
+    return { lat: lat * R2D, lon: lon * R2D, h: hh };
+  }
+
+  // 7 معاملات باتجاه position vector (كما في EPSG): tx,ty,tz بالمتر، rx,ry,rz بالثانية القوسية، s بجزء في المليون
+  function helmertApply(p, prm) {
+    var rx = prm[3] * D2R / 3600, ry = prm[4] * D2R / 3600, rz = prm[5] * D2R / 3600;
+    var k = 1 + prm[6] * 1e-6;
+    var X = p[0], Y = p[1], Z = p[2];
+    return [
+      prm[0] + k * (X - rz * Y + ry * Z),
+      prm[1] + k * (rz * X + Y - rx * Z),
+      prm[2] + k * (-ry * X + rx * Y + Z)
+    ];
+  }
+
+  function helmertInverse(p, prm) {
+    var rx = prm[3] * D2R / 3600, ry = prm[4] * D2R / 3600, rz = prm[5] * D2R / 3600;
+    var k = 1 + prm[6] * 1e-6;
+    var X = (p[0] - prm[0]) / k, Y = (p[1] - prm[1]) / k, Z = (p[2] - prm[2]) / k;
+    // عكس الدوران (تقريب كافٍ للدقة الملليمترية لزوايا صغيرة)
+    return [
+      X + rz * Y - ry * Z,
+      -rz * X + Y + rx * Z,
+      ry * X - rx * Y + Z
+    ];
+  }
+
+  function meridionalArc(lat, e) {
+    var e2 = e.e2, e4 = e2 * e2, e6 = e4 * e2;
+    return e.a * (
+      (1 - e2 / 4 - 3 * e4 / 64 - 5 * e6 / 256) * lat -
+      (3 * e2 / 8 + 3 * e4 / 32 + 45 * e6 / 1024) * Math.sin(2 * lat) +
+      (15 * e4 / 256 + 45 * e6 / 1024) * Math.sin(4 * lat) -
+      (35 * e6 / 3072) * Math.sin(6 * lat)
+    );
+  }
+
+  // إسقاط ميركاتور مستعرض (سلسلة سنيدر) — دقة تحت الملليمتر داخل الحزام
+  function tmForward(lat, lon, P, e) {
+    var p = lat * D2R, l0 = P.lon0 * D2R, l = lon * D2R;
+    var ep2 = e.e2 / (1 - e.e2);
+    var N = e.a / Math.sqrt(1 - e.e2 * Math.sin(p) * Math.sin(p));
+    var T = Math.pow(Math.tan(p), 2);
+    var C = ep2 * Math.pow(Math.cos(p), 2);
+    var A = (l - l0) * Math.cos(p);
+    var M = meridionalArc(p, e), M0 = meridionalArc(P.lat0 * D2R, e);
+    var A2 = A * A, A3 = A2 * A, A4 = A3 * A, A5 = A4 * A, A6 = A5 * A;
+    var x = P.k0 * N * (A + (1 - T + C) * A3 / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * A5 / 120);
+    var y = P.k0 * (M - M0 + N * Math.tan(p) * (A2 / 2 + (5 - T + 9 * C + 4 * C * C) * A4 / 24 +
+      (61 - 58 * T + T * T + 600 * C - 330 * ep2) * A6 / 720));
+    return [P.fe + x, P.fn + y];
+  }
+
+  function tmInverse(x, y, P, e) {
+    var e2 = e.e2, ep2 = e2 / (1 - e2);
+    var M = (y - P.fn) / P.k0 + meridionalArc(P.lat0 * D2R, e);
+    var mu = M / (e.a * (1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 * e2 * e2 / 256));
+    var e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+    var mu2 = 2 * mu, mu4 = 4 * mu, mu6 = 6 * mu, mu8 = 8 * mu;
+    var p1 = mu + (3 * e1 / 2 - 27 * Math.pow(e1, 3) / 32) * Math.sin(mu2) +
+      (21 * e1 * e1 / 16 - 55 * Math.pow(e1, 4) / 32) * Math.sin(mu4) +
+      (151 * Math.pow(e1, 3) / 96) * Math.sin(mu6) +
+      (1097 * Math.pow(e1, 4) / 512) * Math.sin(mu8);
+    var sp = Math.sin(p1), cp = Math.cos(p1), tp = Math.tan(p1);
+    var C1 = ep2 * cp * cp, T1 = tp * tp;
+    var N1 = e.a / Math.sqrt(1 - e2 * sp * sp);
+    var R1 = e.a * (1 - e2) / Math.pow(1 - e2 * sp * sp, 1.5);
+    var D = (x - P.fe) / (N1 * P.k0);
+    var D2 = D * D, D3 = D2 * D, D4 = D3 * D, D5 = D4 * D, D6 = D5 * D;
+    var lat = p1 - (N1 * tp / R1) * (D2 / 2 - (5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ep2) * D4 / 24 +
+      (61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ep2 - 3 * C1 * C1) * D6 / 720);
+    var lon = (D - (1 + 2 * T1 + C1) * D3 / 6 +
+      (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * D5 / 120) / cp;
+    return [lat * R2D, P.lon0 + lon * R2D];
+  }
+
+  root.IT_GEO = {
+    D2R: D2R, R2D: R2D, ELL: ELL, Ell: Ell,
+    geodeticToEcef: geodeticToEcef, ecefToGeodetic: ecefToGeodetic,
+    helmertApply: helmertApply, helmertInverse: helmertInverse,
+    tmForward: tmForward, tmInverse: tmInverse, meridionalArc: meridionalArc
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== سجل أنظمة الإحداثيات والتحويل بينها ===== */
+(function (root) {
+  'use strict';
+  var G = root.IT_GEO;
+  var EGY = [-127.535, 113.495, -12.7, 1.603747, -0.153612, -5.364408, 5.33745]; // Egypt 1907 → WGS84
+  var GULF = [-146.21, 112.63, 4.05, 0, 0, 0, 0];                               // S-650 TL → WGS84
+  var ZERO = [0, 0, 0, 0, 0, 0, 0];
+
+  var LIST = [];
+  function add(o) { LIST.push(o); }
+
+  // ---- جغرافي ----
+  add({ id: 'EPSG:4326', name: 'WGS 84', grp: 'عالمي', kind: 'geo', ell: 'wgs84', tow: ZERO, epsg: 4326 });
+  add({ id: 'EPSG:4229', name: 'Egypt 1907', grp: 'مصر', kind: 'geo', ell: 'helmert', tow: EGY, epsg: 4229 });
+  add({ id: 'EPSG:4230', name: 'ED50', grp: 'عالمي', kind: 'geo', ell: 'wgs84', tow: [-87, -98, -121, 0, 0, 0, 0], epsg: 4230 });
+
+  // ---- أحزمة ETM (Egypt 1907 / Helmert 1906) — مواصفات الهيئة المصرية ----
+  var ETM = [
+    ['EPSG:22993', 'الحزام البنفسجي (Purple Belt)', 27, 700000, 200000, 22993],
+    ['EPSG:22994', 'الحزام البنفسجي الممتد (Extended Purple)', 27, 700000, 1200000, 22994],
+    ['EPSG:22992', 'الحزام الأحمر (Red Belt)', 31, 615000, 810000, 22992],
+    ['EG:ETM-RS', 'الحزام الأحمر الجنوبي (South Red)', 31, 615000, 1810000, null],
+    ['EPSG:22991', 'الحزام الأزرق (Blue Belt)', 35, 300000, 1100000, 22991],
+    ['EPSG:3355', 'خليج السويس / الحزام الأحمر (S-650 TL)', 31, 615000, 810000, 3355, 'gulf']
+  ];
+  ETM.forEach(function (r) {
+    add({
+      id: r[0], name: r[1], grp: 'مصر', kind: 'tm', ell: 'helmert',
+      tow: r[6] === 'gulf' ? GULF : EGY, epsg: r[5],
+      proj: { lat0: 30, lon0: r[2], k0: 1, fe: r[3], fn: r[4] }
+    });
+  });
+
+  // ---- أحزمة MTM (WGS 84) — خمس مناطق، خط الزوال المركزي كل 3 درجات ----
+  var MTM = [
+    [1, 25.5, 'الحمراء'], [2, 28.5, 'الخضراء'], [3, 31.5, 'البنية'], [4, 34.5, 'البنفسجية'], [5, 37.5, 'الزرقاء']
+  ];
+  MTM.forEach(function (z) {
+    add({
+      id: 'EG:MTM' + z[0], name: 'MTM-' + z[0] + ' — المنطقة ' + z[2] + ' (WGS 84)', grp: 'مصر', kind: 'tm',
+      ell: 'wgs84', tow: ZERO, epsg: null,
+      proj: { lat0: 0, lon0: z[1], k0: 0.9999, fe: 300000, fn: 0 }
+    });
+  });
+
+  // ---- UTM شمالًا (WGS 84) ----
+  for (var z = 1; z <= 60; z++) {
+    add({
+      id: 'EPSG:' + (32600 + z), name: 'WGS 84 / UTM ' + z + 'N', grp: 'UTM', kind: 'tm',
+      ell: 'wgs84', tow: ZERO, epsg: 32600 + z,
+      proj: { lat0: 0, lon0: -183 + 6 * z, k0: 0.9996, fe: 500000, fn: 0 }
+    });
+  }
+
+  function byId(id) {
+    for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i];
+    return null;
+  }
+
+  // نقطة → WGS84 (خط طول/عرض)
+  function toGeographicWGS(crs, x, y) {
+    var ell = G.ELL[crs.ell];
+    var lat, lon;
+    if (crs.kind === 'geo') { lat = y; lon = x; }
+    else { var ll = G.tmInverse(x, y, crs.proj, ell); lat = ll[0]; lon = ll[1]; }
+    var ecef = G.geodeticToEcef(lat, lon, 0, ell);
+    var w = G.helmertApply(ecef, crs.tow);
+    var g = G.ecefToGeodetic(w[0], w[1], w[2], G.ELL.wgs84);
+    return [g.lat, g.lon];
+  }
+
+  // من WGS84 إلى النظام الهدف
+  function fromGeographicWGS(crs, lat, lon) {
+    var ell = G.ELL[crs.ell];
+    var ecef = G.geodeticToEcef(lat, lon, 0, G.ELL.wgs84);
+    var t = G.helmertInverse(ecef, crs.tow);
+    var g = G.ecefToGeodetic(t[0], t[1], t[2], ell);
+    if (crs.kind === 'geo') return [g.lon, g.lat];
+    return G.tmForward(g.lat, g.lon, crs.proj, ell);
+  }
+
+  function convert(srcId, dstId, x, y) {
+    var s = byId(srcId), d = byId(dstId);
+    if (!s || !d) throw new Error('نظام غير معروف');
+    var g = toGeographicWGS(s, x, y);
+    return fromGeographicWGS(d, g[0], g[1]);
+  }
+
+  function sameDatum(a, b) {
+    for (var i = 0; i < 7; i++) if (Math.abs(a.tow[i] - b.tow[i]) > 1e-9) return false;
+    return a.ell === b.ell;
+  }
+
+  // تنسيق الزوايا
+  function dms(v, dec) {
+    var s = v < 0 ? '-' : '';
+    v = Math.abs(v);
+    var d = Math.floor(v), m = Math.floor((v - d) * 60), sec = (v - d - m / 60) * 3600;
+    var dsec = dec == null ? 2 : dec;
+    if (Number(sec.toFixed(dsec)) >= 60) { sec = 0; m += 1; }
+    if (m >= 60) { m = 0; d += 1; }
+    return s + d + '° ' + pad(m) + '′ ' + pad(sec.toFixed(dsec)) + '″';
+  }
+  function ddm(v, dec) {
+    var s = v < 0 ? '-' : '';
+    v = Math.abs(v);
+    var d = Math.floor(v), m = (v - d) * 60;
+    return s + d + '° ' + m.toFixed(dec == null ? 4 : dec) + '′';
+  }
+  function pad(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
+
+  // تحليل زاوية مكتوبة: عشرية أو DMS
+  function parseAngle(txt) {
+    if (txt == null) return NaN;
+    var t = String(txt).replace(/[°د]/g, ' ').replace(/[′'’]/g, ' ').replace(/[″"”]/g, ' ').trim();
+    if (!t) return NaN;
+    var parts = t.split(/[\s,]+/).filter(Boolean).map(function (v) { return v.replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); }).replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); }); });
+    var nums = parts.map(parseFloat);
+    if (nums.some(function (v) { return !isFinite(v); })) return NaN;
+    if (nums.length === 1) return nums[0];
+    var sign = nums[0] < 0 ? -1 : 1;
+    var a = Math.abs(nums[0]) + (nums[1] || 0) / 60 + (nums[2] || 0) / 3600;
+    return sign * a;
+  }
+
+  root.IT_CRS = {
+    list: LIST, byId: byId, convert: convert, sameDatum: sameDatum,
+    dms: dms, ddm: ddm, parseAngle: parseAngle, toGeographicWGS: toGeographicWGS, fromGeographicWGS: fromGeographicWGS
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== قراءة الأرقام والنقاط من نص/CSV ===== */
+(function (root) {
+  'use strict';
+
+  var AR_DIGITS = /[٠-٩]/g, FA_DIGITS = /[۰-۹]/g;
+  function toLatin(s) {
+    return String(s == null ? '' : s)
+      .replace(AR_DIGITS, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+      .replace(FA_DIGITS, function (c) { return String(c.charCodeAt(0) - 0x06F0); })
+      .replace(/٫/g, '.').replace(/٬/g, '').replace(/،/g, ',');
+  }
+  function num(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : NaN;
+    var t = toLatin(v).trim().replace(/\s+/g, '').replace(/,/g, '');
+    if (!t) return NaN;
+    var n = Number(t);
+    return isFinite(n) ? n : NaN;
+  }
+
+  function detectDelim(line) {
+    var cands = [',', ';', '\t', '|', ' '];
+    var best = ',', bestN = 0;
+    cands.forEach(function (d) {
+      var n = line.split(d).length - 1;
+      if (n > bestN) { bestN = n; best = d; }
+    });
+    return bestN === 0 ? ',' : best;
+  }
+
+  function splitLine(line, d) {
+    if (d === ' ') return line.trim().split(/\s+/);
+    return line.split(d).map(function (s) { return s.trim(); });
+  }
+
+  var FORMATS = {
+    PNEZD: ['no', 'N', 'E', 'Z', 'code'],
+    PENZD: ['no', 'E', 'N', 'Z', 'code'],
+    PNEZ: ['no', 'N', 'E', 'Z'],
+    PENZ: ['no', 'E', 'N', 'Z'],
+    PNE: ['no', 'N', 'E'],
+    PEN: ['no', 'E', 'N'],
+    NEZD: ['N', 'E', 'Z', 'code'],
+    ENZD: ['E', 'N', 'Z', 'code'],
+    NEZ: ['N', 'E', 'Z'],
+    ENZ: ['E', 'N', 'Z'],
+    NE: ['N', 'E'],
+    EN: ['E', 'N'],
+    XYZD: ['E', 'N', 'Z', 'code'],
+    YXZD: ['N', 'E', 'Z', 'code'],
+    XYZ: ['E', 'N', 'Z'],
+    YXZ: ['N', 'E', 'Z'],
+    XY: ['E', 'N'],
+    YX: ['N', 'E']
+  };
+
+  // يقرأ نص نقاط ويعيد {rows, header, delim, cols}
+  function readTable(text, opts) {
+    opts = opts || {};
+    var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n').filter(function (l) { return l.trim() !== '' && !/^\s*#/.test(l); });
+    if (!lines.length) return { rows: [], header: null, delim: ',', bad: 0 };
+    var delim = opts.delim || detectDelim(lines[0]);
+    var first = splitLine(lines[0], delim);
+    var header = null, start = 0;
+    var numericCells = first.filter(function (c) { return !isNaN(num(c)) && String(c).trim() !== ''; }).length;
+    if (numericCells < Math.max(2, Math.ceil(first.length / 2))) { header = first; start = 1; }
+    var rows = [];
+    for (var i = start; i < lines.length; i++) {
+      var cells = splitLine(lines[i], delim);
+      rows.push(cells);
+    }
+    return { rows: rows, header: header, delim: delim, raw: lines };
+  }
+
+  // يحول جدول إلى نقاط {no,N,E,Z,code} بحسب تخطيط الأعمدة
+  function toPoints(table, layout) {
+    var pts = [], bad = [];
+    table.rows.forEach(function (cells, idx) {
+      var p = { no: '', N: NaN, E: NaN, Z: NaN, code: '', line: idx + 1 };
+      Object.keys(layout).forEach(function (key) {
+        var ci = layout[key];
+        if (ci == null || ci < 0) return;
+        var v = cells[ci];
+        if (key === 'no' || key === 'code') p[key] = v == null ? '' : String(v).trim();
+        else p[key] = num(v);
+      });
+      if (!isFinite(p.N) || !isFinite(p.E)) { bad.push({ line: p.line, cells: cells }); return; }
+      pts.push(p);
+    });
+    return { points: pts, bad: bad };
+  }
+
+  // تخمين التخطيط من العناوين أو من عدد الأعمدة
+  function guessLayout(table) {
+    var h = table.header;
+    var layout = { no: null, N: null, E: null, Z: null, code: null };
+    if (h) {
+      var map = h.map(function (c) { return toLatin(c).toLowerCase().replace(/[^a-z]/g, ''); });
+      map.forEach(function (c, i) {
+        if (/^(pt|point|id|no|num|name)$/.test(c) && layout.no == null) layout.no = i;
+        else if (/^(n|north|northing|y|shamal)$/.test(c) && layout.N == null) layout.N = i;
+        else if (/^(e|east|easting|x|sharq)$/.test(c) && layout.E == null) layout.E = i;
+        else if (/^(z|elev|elevation|level|h|height|mansoub)$/.test(c) && layout.Z == null) layout.Z = i;
+        else if (/^(code|desc|description|kod)$/.test(c) && layout.code == null) layout.code = i;
+      });
+    }
+    if (layout.N == null || layout.E == null) {
+      var n = table.rows.length ? table.rows[0].length : 0;
+      if (n >= 3) { layout.no = 0; layout.N = 1; layout.E = 2; layout.Z = n >= 4 ? 3 : null; layout.code = n >= 5 ? 4 : null; }
+      else if (n === 2) { layout.N = 0; layout.E = 1; }
+    }
+    return layout;
+  }
+
+  function applyFormat(fmt, table) {
+    var keys = FORMATS[fmt];
+    if (!keys) return guessLayout(table);
+    var layout = { no: null, N: null, E: null, Z: null, code: null };
+    keys.forEach(function (k, i) { layout[k] = i; });
+    return layout;
+  }
+
+  root.IT_PARSE = {
+    num: num, toLatin: toLatin, detectDelim: detectDelim, readTable: readTable,
+    toPoints: toPoints, guessLayout: guessLayout, applyFormat: applyFormat, FORMATS: FORMATS
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== مثلثات ديلوني وحساب الحجوم ===== */
+(function (root) {
+  'use strict';
+
+  // points: [{x,y,z}] — يعيد [[i,j,k]] مثلثات ديلوني (باختبار incircle بمحدد)
+  function delaunay(pts) {
+    var n = pts.length;
+    if (n < 3) return [];
+    var minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity;
+    for (var i = 0; i < n; i++) {
+      var p = pts[i];
+      if (p.x < minx) minx = p.x; if (p.x > maxx) maxx = p.x;
+      if (p.y < miny) miny = p.y; if (p.y > maxy) maxy = p.y;
+    }
+    var size = Math.max(maxx - minx, maxy - miny) || 1;
+    var midx = (minx + maxx) / 2, midy = (miny + maxy) / 2;
+    var P = pts.concat([
+      { x: midx - 20 * size, y: midy - size },
+      { x: midx + 20 * size, y: midy - size },
+      { x: midx, y: midy + 20 * size }
+    ]);
+    function orient(a, b, c) { return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x); }
+    function inCircle(a, b, c, d) {
+      var ax = a.x - d.x, ay = a.y - d.y, bx = b.x - d.x, by = b.y - d.y, cx = c.x - d.x, cy = c.y - d.y;
+      var det = (ax * ax + ay * ay) * (bx * cy - by * cx)
+        - (bx * bx + by * by) * (ax * cy - ay * cx)
+        + (cx * cx + cy * cy) * (ax * by - ay * bx);
+      if (orient(a, b, c) < 0) det = -det;
+      return det > 1e-12;
+    }
+    var tris = [[n, n + 1, n + 2]];
+    for (var k = 0; k < n; k++) {
+      var pt = P[k], keep = [], edges = {};
+      for (var t = 0; t < tris.length; t++) {
+        var tr = tris[t];
+        if (inCircle(P[tr[0]], P[tr[1]], P[tr[2]], pt)) {
+          addEdge(edges, tr[0], tr[1]); addEdge(edges, tr[1], tr[2]); addEdge(edges, tr[2], tr[0]);
+        } else keep.push(tr);
+      }
+      tris = keep;
+      var keys = Object.keys(edges);
+      for (var j = 0; j < keys.length; j++) {
+        if (edges[keys[j]] !== 1) continue;
+        var e = keys[j].split(',').map(Number);
+        tris.push([e[0], e[1], k]);
+      }
+    }
+    return tris.filter(function (tt) { return tt[0] < n && tt[1] < n && tt[2] < n; });
+  }
+
+  function addEdge(map, a, b) {
+    var key = a < b ? a + ',' + b : b + ',' + a;
+    map[key] = (map[key] || 0) + 1;
+  }
+
+  function triArea2(p, q, r) {
+    return Math.abs((q.x - p.x) * (r.y - p.y) - (r.x - p.x) * (q.y - p.y)) / 2;
+  }
+
+  // مستوٍ يمر بثلاث نقاط: z = a x + b y + c
+  function planeOf(p, q, r) {
+    var det = (q.x - p.x) * (r.y - p.y) - (r.x - p.x) * (q.y - p.y);
+    if (Math.abs(det) < 1e-12) return null;
+    var a = ((q.z - p.z) * (r.y - p.y) - (r.z - p.z) * (q.y - p.y)) / det;
+    var b = ((r.z - p.z) * (q.x - p.x) - (q.z - p.z) * (r.x - p.x)) / det;
+    return { a: a, b: b, c: p.z - a * p.x - b * p.y };
+  }
+
+  // قص مضلع بـ f(x,y) >= 0 حيث f خطي {a,b,c}
+  function clipHalf(poly, f, keepPositive) {
+    var sgn = keepPositive ? 1 : -1;
+    var out = [];
+    for (var i = 0; i < poly.length; i++) {
+      var A = poly[i], B = poly[(i + 1) % poly.length];
+      var fa = sgn * (f.a * A.x + f.b * A.y + f.c);
+      var fb = sgn * (f.a * B.x + f.b * B.y + f.c);
+      var inA = fa >= -1e-12, inB = fb >= -1e-12;
+      if (inA) out.push(A);
+      if (inA !== inB) {
+        var t = fa / (fa - fb);
+        out.push({ x: A.x + (B.x - A.x) * t, y: A.y + (B.y - A.y) * t });
+      }
+    }
+    return out;
+  }
+
+  // تكامل دالة خطية على مضلع (بتثليث مروحي)
+  function integrate(poly, f) {
+    if (poly.length < 3) return 0;
+    var sum = 0;
+    for (var i = 1; i < poly.length - 1; i++) {
+      var A = poly[0], B = poly[i], C = poly[i + 1];
+      var ar = Math.abs((B.x - A.x) * (C.y - A.y) - (C.x - A.x) * (B.y - A.y)) / 2;
+      if (!ar) continue;
+      var mean = (f.a * (A.x + B.x + C.x) / 3 + f.b * (A.y + B.y + C.y) / 3 + f.c);
+      sum += ar * mean;
+    }
+    return sum;
+  }
+
+  function polyArea(poly) {
+    var s = 0;
+    for (var i = 0; i < poly.length; i++) {
+      var A = poly[i], B = poly[(i + 1) % poly.length];
+      s += A.x * B.y - B.x * A.y;
+    }
+    return Math.abs(s) / 2;
+  }
+
+  // يضمن اتجاه عكس عقارب الساعة
+  function ccw(poly) {
+    var s = 0;
+    for (var i = 0; i < poly.length; i++) {
+      var A = poly[i], B = poly[(i + 1) % poly.length];
+      s += A.x * B.y - B.x * A.y;
+    }
+    return s < 0 ? poly.slice().reverse() : poly;
+  }
+
+  // قص مضلع (محدب أو لا) بمضلع محدب
+  function clipByConvex(poly, clipIn) {
+    var clip = ccw(clipIn);
+    var out = ccw(poly);
+    for (var i = 0; i < clip.length && out.length; i++) {
+      var A = clip[i], B = clip[(i + 1) % clip.length];
+      var f = {
+        a: -(B.y - A.y), b: (B.x - A.x),
+        c: (B.y - A.y) * A.x - (B.x - A.x) * A.y
+      };
+      out = clipHalf(out, f, true);
+    }
+    return out;
+  }
+
+  function isConvex(poly) {
+    var sign = 0;
+    for (var i = 0; i < poly.length; i++) {
+      var A = poly[i], B = poly[(i + 1) % poly.length], C = poly[(i + 2) % poly.length];
+      var cr = (B.x - A.x) * (C.y - B.y) - (B.y - A.y) * (C.x - B.x);
+      if (Math.abs(cr) < 1e-12) continue;
+      var s = cr > 0 ? 1 : -1;
+      if (sign === 0) sign = s; else if (s !== sign) return false;
+    }
+    return true;
+  }
+
+  function pointInPoly(pt, poly) {
+    var inside = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      var xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+      if (((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+
+  // حجم بين سطح مثلثات ومنسوب أفقي H
+  function volumeVsLevel(pts, tris, H, boundary) {
+    var cut = 0, fill = 0, area = 0, cutArea = 0, fillArea = 0, partial = false;
+    var bound = boundary && boundary.length >= 3 ? ccw(boundary) : null;
+    var convex = bound ? isConvex(bound) : false;
+    for (var i = 0; i < tris.length; i++) {
+      var p = pts[tris[i][0]], q = pts[tris[i][1]], r = pts[tris[i][2]];
+      var f = planeOf(p, q, r);
+      if (!f) continue;
+      f.c -= H;
+      var poly = [{ x: p.x, y: p.y }, { x: q.x, y: q.y }, { x: r.x, y: r.y }];
+      if (bound) {
+        if (convex) { poly = clipByConvex(poly, bound); if (poly.length < 3) continue; }
+        else {
+          var cen = { x: (p.x + q.x + r.x) / 3, y: (p.y + q.y + r.y) / 3 };
+          if (!pointInPoly(cen, bound)) { partial = true; continue; }
+          partial = true;
+        }
+      }
+      var up = clipHalf(poly, f, true);
+      var dn = clipHalf(poly, f, false);
+      if (up.length >= 3) { cut += integrate(up, f); cutArea += polyArea(up); }
+      if (dn.length >= 3) { var v = integrate(dn, f); fill += -v; fillArea += polyArea(dn); }
+      area += polyArea(poly);
+    }
+    return { cut: cut, fill: fill, net: cut - fill, area: area, cutArea: cutArea, fillArea: fillArea, partial: partial };
+  }
+
+  // فهرس شبكي لمثلثات سطح
+  function buildIndex(pts, tris, cell) {
+    var bins = new Map();
+    for (var i = 0; i < tris.length; i++) {
+      var t = tris[i];
+      var xs = [pts[t[0]].x, pts[t[1]].x, pts[t[2]].x], ys = [pts[t[0]].y, pts[t[1]].y, pts[t[2]].y];
+      var x0 = Math.floor(Math.min.apply(null, xs) / cell), x1 = Math.floor(Math.max.apply(null, xs) / cell);
+      var y0 = Math.floor(Math.min.apply(null, ys) / cell), y1 = Math.floor(Math.max.apply(null, ys) / cell);
+      for (var gx = x0; gx <= x1; gx++) for (var gy = y0; gy <= y1; gy++) {
+        var key = gx + ':' + gy;
+        if (!bins.has(key)) bins.set(key, []);
+        bins.get(key).push(i);
+      }
+    }
+    return bins;
+  }
+
+  function candidates(bins, cell, tri, pts) {
+    var xs = [pts[tri[0]].x, pts[tri[1]].x, pts[tri[2]].x], ys = [pts[tri[0]].y, pts[tri[1]].y, pts[tri[2]].y];
+    var x0 = Math.floor(Math.min.apply(null, xs) / cell), x1 = Math.floor(Math.max.apply(null, xs) / cell);
+    var y0 = Math.floor(Math.min.apply(null, ys) / cell), y1 = Math.floor(Math.max.apply(null, ys) / cell);
+    var set = new Set();
+    for (var gx = x0; gx <= x1; gx++) for (var gy = y0; gy <= y1; gy++) {
+      var arr = bins.get(gx + ':' + gy);
+      if (arr) arr.forEach(function (i) { set.add(i); });
+    }
+    return set;
+  }
+
+  // حجم بين سطحين مثلثيين (فرق مستويين داخل تقاطع المثلثين)
+  function volumeBetween(ptsA, trisA, ptsB, trisB, boundary) {
+    var cell = 20;
+    var idxB = buildIndex(ptsB, trisB, cell);
+    var cut = 0, fill = 0, area = 0;
+    var bound = boundary && boundary.length >= 3 ? ccw(boundary) : null;
+    var convex = bound ? isConvex(bound) : false;
+    for (var i = 0; i < trisA.length; i++) {
+      var ta = trisA[i];
+      var A0 = ptsA[ta[0]], A1 = ptsA[ta[1]], A2 = ptsA[ta[2]];
+      var fa = planeOf(A0, A1, A2);
+      if (!fa) continue;
+      var polyA = [{ x: A0.x, y: A0.y }, { x: A1.x, y: A1.y }, { x: A2.x, y: A2.y }];
+      if (bound) {
+        if (convex) { polyA = clipByConvex(polyA, bound); if (polyA.length < 3) continue; }
+        else {
+          var cen = { x: (A0.x + A1.x + A2.x) / 3, y: (A0.y + A1.y + A2.y) / 3 };
+          if (!pointInPoly(cen, bound)) continue;
+        }
+      }
+      var cand = candidates(idxB, cell, ta, ptsA);
+      cand.forEach(function (j) {
+        var tb = trisB[j];
+        var B0 = ptsB[tb[0]], B1 = ptsB[tb[1]], B2 = ptsB[tb[2]];
+        var fb = planeOf(B0, B1, B2);
+        if (!fb) return;
+        var clip = [{ x: B0.x, y: B0.y }, { x: B1.x, y: B1.y }, { x: B2.x, y: B2.y }];
+        var poly = clipByConvex(polyA, clip);
+        if (poly.length < 3) return;
+        var f = { a: fa.a - fb.a, b: fa.b - fb.b, c: fa.c - fb.c };
+        var up = clipHalf(poly, f, true), dn = clipHalf(poly, f, false);
+        if (up.length >= 3) cut += integrate(up, f);
+        if (dn.length >= 3) fill += -integrate(dn, f);
+        area += polyArea(poly);
+      });
+    }
+    return { cut: cut, fill: fill, net: cut - fill, area: area };
+  }
+
+  function surfaceArea(pts, tris) {
+    var s = 0;
+    for (var i = 0; i < tris.length; i++) s += triArea2(pts[tris[i][0]], pts[tris[i][1]], pts[tris[i][2]]);
+    return s;
+  }
+
+  root.IT_TIN = {
+    ccw: ccw, delaunay: delaunay, planeOf: planeOf, clipHalf: clipHalf, clipByConvex: clipByConvex,
+    integrate: integrate, polyArea: polyArea, pointInPoly: pointInPoly, isConvex: isConvex,
+    volumeVsLevel: volumeVsLevel, volumeBetween: volumeBetween, surfaceArea: surfaceArea
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== المساحات والكميات: قطع، خنادق، مقاطع عرضية ===== */
+(function (root) {
+  'use strict';
+  var G = root.IT_GEO, TIN = root.IT_TIN;
+
+  // ---- مساحة قطعة ----
+  function polygonArea(pts) {
+    var s = 0;
+    for (var i = 0; i < pts.length; i++) {
+      var a = pts[i], b = pts[(i + 1) % pts.length];
+      s += a.E * b.N - b.E * a.N;
+    }
+    return Math.abs(s) / 2;
+  }
+  function perimeter(pts) {
+    var p = 0;
+    for (var i = 0; i < pts.length; i++) {
+      var a = pts[i], b = pts[(i + 1) % pts.length];
+      p += Math.hypot(b.E - a.E, b.N - a.N);
+    }
+    return p;
+  }
+  // فدان/قيراط/سهم: 1 فدان = 4200 م²، 1 قيراط = 175 م²، 1 سهم = 175/24 م²
+  function toFQS(m2) {
+    var fed = m2 / 4200;
+    var f = Math.floor(fed);
+    var qExact = (m2 - f * 4200) / 175;
+    var q = Math.floor(qExact);
+    var s = (m2 - f * 4200 - q * 175) / (175 / 24);
+    return { feddan: f, qirat: q, sahm: s, feddanDec: fed };
+  }
+  function sides(pts) {
+    var out = [];
+    for (var i = 0; i < pts.length; i++) {
+      var a = pts[i], b = pts[(i + 1) % pts.length];
+      out.push({
+        from: a.no || String(i + 1), to: b.no || String(i + 2),
+        len: Math.hypot(b.E - a.E, b.N - a.N),
+        az: azimuth(a, b)
+      });
+    }
+    return out;
+  }
+  function azimuth(a, b) {
+    var az = Math.atan2(b.E - a.E, b.N - a.N) * G.R2D;
+    return (az + 360) % 360;
+  }
+
+  // ---- كميات خندق على محور ----
+  // axis: [{no, E, N, z (منسوب الأرض), il (منسوب القاع)}]
+  // params: {b: عرض القاع, m: ميل الجوانب (أفقي:رأسي), t: سمك الفرشة, D: القطر الخارجي للماسورة}
+  function trench(axis, params) {
+    var b = params.b, m = params.m, t = params.t || 0, D = params.D || 0;
+    var rows = [], total = { len: 0, cut: 0, bedding: 0, pipe: 0, backfill: 0 };
+    for (var i = 0; i < axis.length - 1; i++) {
+      var A = axis[i], B = axis[i + 1];
+      var L = Math.hypot(B.E - A.E, B.N - A.N);
+      if (!(L > 0)) continue;
+      var dA = A.z - A.il, dB = B.z - B.il;
+      var AA = dA > 0 ? b * dA + m * dA * dA : 0;
+      var AB = dB > 0 ? b * dB + m * dB * dB : 0;
+      var cut = L * (AA + AB) / 2;
+      var bedA = dA > 0 ? (dA >= t ? b * t + m * t * t : AA) : 0;
+      var bedB = dB > 0 ? (dB >= t ? b * t + m * t * t : AB) : 0;
+      var bed = L * (bedA + bedB) / 2;
+      var pipe = Math.PI * D * D / 4 * L;
+      var back = Math.max(0, cut - bed - pipe);
+      rows.push({
+        from: A.no || String(i + 1), to: B.no || String(i + 2),
+        len: L, depthA: dA, depthB: dB, areaA: AA, areaB: AB,
+        cut: cut, bedding: bed, pipe: pipe, backfill: back,
+        chain: total.len
+      });
+      total.len += L; total.cut += cut; total.bedding += bed; total.pipe += pipe; total.backfill += back;
+    }
+    total.net = total.cut - total.bedding - total.pipe;
+    return { rows: rows, total: total };
+  }
+
+  // ---- مقاطع عرضية: صف لكل نقطة (محطة، سطح EG/FG، إزاحة، منسوب) ----
+  function parseXsecRows(rows) {
+    // rows: [{station, surface:'EG'|'FG', offset, z}]
+    var bySt = new Map();
+    rows.forEach(function (r) {
+      if (!bySt.has(r.station)) bySt.set(r.station, { station: r.station, EG: [], FG: [] });
+      var o = bySt.get(r.station);
+      if (r.surface === 'FG') o.FG.push({ x: r.offset, y: r.z });
+      else o.EG.push({ x: r.offset, y: r.z });
+    });
+    var list = Array.from(bySt.values()).sort(function (a, b) { return a.station - b.station; });
+    list.forEach(function (s) {
+      s.EG.sort(function (a, b) { return a.x - b.x; });
+      s.FG.sort(function (a, b) { return a.x - b.x; });
+    });
+    return list;
+  }
+
+  function lineY(line, x) {
+    if (x <= line[0].x) return line[0].y;
+    for (var i = 0; i < line.length - 1; i++) {
+      if (x >= line[i].x && x <= line[i + 1].x) {
+        var t = (x - line[i].x) / (line[i + 1].x - line[i].x || 1);
+        return line[i].y + (line[i + 1].y - line[i].y) * t;
+      }
+    }
+    return line[line.length - 1].y;
+  }
+
+  // مساحة الحفر والردم في مقطع: تقاطع خط الأرض مع خط التصميم
+  function sectionAreas(sec) {
+    if (sec.EG.length < 2 || sec.FG.length < 2) throw new Error('المقطع ' + sec.station + ': يحتاج نقطتين على الأقل لكل سطح');
+    var xs = {};
+    sec.EG.forEach(function (p) { xs[p.x] = 1; });
+    sec.FG.forEach(function (p) { xs[p.x] = 1; });
+    var list = Object.keys(xs).map(Number).sort(function (a, b) { return a - b; });
+    // نقاط التقاطع
+    var extra = [];
+    for (var i = 0; i < list.length - 1; i++) {
+      var a = list[i], b = list[i + 1];
+      var d1 = lineY(sec.EG, a) - lineY(sec.FG, a);
+      var d2 = lineY(sec.EG, b) - lineY(sec.FG, b);
+      if (d1 * d2 < 0) extra.push(a + (b - a) * (d1 / (d1 - d2)));
+    }
+    var all = list.concat(extra).sort(function (a, b) { return a - b; });
+    var cut = 0, fill = 0;
+    for (var j = 0; j < all.length - 1; j++) {
+      var x0 = all[j], x1 = all[j + 1];
+      var g0 = lineY(sec.EG, x0) - lineY(sec.FG, x0), g1 = lineY(sec.EG, x1) - lineY(sec.FG, x1);
+      var w = x1 - x0;
+      if (g0 >= 0 && g1 >= 0) cut += w * (g0 + g1) / 2;
+      else if (g0 <= 0 && g1 <= 0) fill += w * (-(g0 + g1) / 2);
+      else {
+        var xc = x0 + (x1 - x0) * (g0 / (g0 - g1));
+        if (g0 > 0) { cut += (xc - x0) * g0 / 2; fill += (x1 - xc) * (-g1) / 2; }
+        else { fill += (xc - x0) * (-g0) / 2; cut += (x1 - xc) * g1 / 2; }
+      }
+    }
+    return { station: sec.station, cut: cut, fill: fill };
+  }
+
+  function xsecVolumes(sections) {
+    var areas = sections.map(sectionAreas);
+    var rows = [{ station: areas[0].station, cut: areas[0].cut, fill: areas[0].fill, L: null, vCut: 0, vFill: 0, cumCut: 0, cumFill: 0 }];
+    var tc = 0, tf = 0;
+    for (var i = 1; i < areas.length; i++) {
+      var L = areas[i].station - areas[i - 1].station;
+      var vc = L * (areas[i].cut + areas[i - 1].cut) / 2;
+      var vf = L * (areas[i].fill + areas[i - 1].fill) / 2;
+      tc += vc; tf += vf;
+      rows.push({ station: areas[i].station, cut: areas[i].cut, fill: areas[i].fill, L: L, vCut: vc, vFill: vf, cumCut: tc, cumFill: tf });
+    }
+    // منشورية (سمبسون) عند تساوي التباعد وعدد فردي
+    var prism = null, why = null;
+    var n = areas.length;
+    var h = n > 1 ? areas[1].station - areas[0].station : 0;
+    var equal = areas.every(function (a, i) { return !i || Math.abs(a.station - areas[i - 1].station - h) <= 1e-6 * Math.max(1, h); });
+    if (!equal) why = 'التباعد بين المحطات غير متساوٍ';
+    else if (n % 2 === 0) why = 'عدد المقاطع زوجي (' + n + ')';
+    else {
+      var f = function (k) {
+        var s = 0;
+        areas.forEach(function (a, i) { s += (i === 0 || i === n - 1 ? 1 : i % 2 ? 4 : 2) * a[k]; });
+        return (areas[n - 1].station - areas[0].station) / (n - 1) / 3 * s;
+      };
+      prism = { cut: f('cut'), fill: f('fill') };
+    }
+    return { rows: rows, total: { cut: tc, fill: tf, net: tc - tf }, prism: prism, prismWhy: why, length: areas[n - 1].station - areas[0].station };
+  }
+
+  root.IT_CALC = {
+    polygonArea: polygonArea, perimeter: perimeter, toFQS: toFQS, sides: sides, azimuth: azimuth,
+    trench: trench, parseXsecRows: parseXsecRows, sectionAreas: sectionAreas, xsecVolumes: xsecVolumes, lineY: lineY
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== حسابات الاتجاهات والتقاطعات وضبط المضلع وتنظيف النقط ===== */
+(function (root) {
+  'use strict';
+  var G = root.IT_GEO, CRS = root.IT_CRS;
+
+  function az(a, b) { return (Math.atan2(b.E - a.E, b.N - a.N) * G.R2D + 360) % 360; }
+  function dist(a, b) { return Math.hypot(b.E - a.E, b.N - a.N); }
+
+  function inverse(a, b) {
+    var d = dist(a, b);
+    if (d === 0) throw new Error('النقطتان في الموقع نفسه، فلا اتجاه بينهما.');
+    var A = az(a, b);
+    return { dist: d, az: A, back: (A + 180) % 360, dE: b.E - a.E, dN: b.N - a.N, dZ: (isFinite(a.Z) && isFinite(b.Z)) ? b.Z - a.Z : null };
+  }
+
+  function polar(from, azDeg, d) {
+    if (!(d >= 0)) throw new Error('المسافة لا تكون سالبة.');
+    var r = azDeg * G.D2R;
+    return { E: from.E + d * Math.sin(r), N: from.N + d * Math.cos(r) };
+  }
+
+  // تقاطع أمامي: اتجاهان من نقطتين معلومتين
+  function forwardAz(A, azA, B, azB) {
+    var r1 = azA * G.D2R, r2 = azB * G.D2R;
+    var den = Math.sin(r1) * Math.cos(r2) - Math.cos(r1) * Math.sin(r2);
+    if (Math.abs(den) < 1e-12) throw new Error('الاتجاهان متوازيان (أو متطابقان)، فلا نقطة تقاطع.');
+    var dE = B.E - A.E, dN = B.N - A.N;
+    var t = (dE * Math.cos(r2) - dN * Math.sin(r2)) / den;
+    if (t < 0) throw new Error('الاتجاهان يتقاطعان خلف إحدى النقطتين (عكس اتجاه الرصد). راجع الاتجاهين.');
+    var P = { E: A.E + t * Math.sin(r1), N: A.N + t * Math.cos(r1) };
+    var dA = dist(A, P), dB = dist(B, P);
+    var gamma = Math.acos(Math.max(-1, Math.min(1, (dA * dA + dB * dB - dist(A, B) * dist(A, B)) / (2 * dA * dB || 1)))) * G.R2D;
+    return { P: P, distA: dA, distB: dB, gamma: gamma, base: dist(A, B) };
+  }
+
+  // تقاطع أمامي بزاويتين من خط القاعدة
+  function forwardAngles(A, B, alpha, beta, side) {
+    if (!(alpha > 0 && beta > 0 && alpha + beta < 180)) throw new Error('الزاويتان يجب أن تكونا موجبتين ومجموعهما أقل من 180°.');
+    var base = dist(A, B);
+    var baseAz = az(A, B);
+    var ap = baseAz + (side === 'left' ? -alpha : alpha);
+    var bp = (baseAz + 180) + (side === 'left' ? beta : -beta);
+    var r = forwardAz(A, (ap + 360) % 360, B, (bp + 360) % 360);
+    r.alpha = alpha; r.beta = beta; r.baseAz = baseAz;
+    return r;
+  }
+
+  // تقاطع خلفي (Resection): يقدّر موقع المحطة والتوجيه بالمربعات الصغرى
+  function resection(pts) {
+    if (pts.length < 3) throw new Error('التقاطع الخلفي يحتاج 3 نقاط معلومة على الأقل.');
+    var sol = resectionLSQ(pts);
+    var P = { E: sol.E, N: sol.N };
+    var resid = pts.map(function (p) {
+      var r = norm(az(P, p) + sol.ori - p.obs);
+      return { no: p.no, r: r, dist: dist(P, p) };
+    });
+    var rms = Math.sqrt(resid.reduce(function (s, r) { return s + r.r * r.r; }, 0) / resid.length);
+    var warn = null;
+    if (pts.length === 3) {
+      var c = circum(pts[0], pts[1], pts[2]);
+      if (c) {
+        var d = Math.hypot(P.E - c.E, P.N - c.N);
+        if (Math.abs(d - c.r) < Math.max(1, c.r * 0.02)) warn = 'المحطة قريبة من الدائرة المارة بالنقاط المعلومة؛ الحل حساس للأخطاء.';
+      }
+    }
+    if (rms > (0.02)) warn = warn || ('البواقي كبيرة (جذر متوسط ' + rms.toFixed(3) + '°): راجع القراءات والنقاط.');
+    return { P: P, ori: sol.ori, residuals: resid, rms: rms, warn: warn };
+  }
+
+  function circum(a, b, c) {
+    var d = 2 * (a.E * (b.N - c.N) + b.E * (c.N - a.N) + c.E * (a.N - b.N));
+    if (Math.abs(d) < 1e-9) return null;
+    var a2 = a.E * a.E + a.N * a.N, b2 = b.E * b.E + b.N * b.N, c2 = c.E * c.E + c.N * c.N;
+    var E = (a2 * (b.N - c.N) + b2 * (c.N - a.N) + c2 * (a.N - b.N)) / d;
+    var N = (a2 * (c.E - b.E) + b2 * (a.E - c.E) + c2 * (b.E - a.E)) / d;
+    return { E: E, N: N, r: Math.hypot(a.E - E, a.N - N) };
+  }
+
+  function resectionLSQ(pts) {
+    // حل بالمربعات الصغرى: اتجاهات من المحطة المجهولة
+    var guess = { E: pts.reduce(function (s, p) { return s + p.E; }, 0) / pts.length, N: pts.reduce(function (s, p) { return s + p.N; }, 0) / pts.length };
+    var E = guess.E, N = guess.N, ori = 0;
+    for (var it = 0; it < 60; it++) {
+      var AtA = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], Atb = [0, 0, 0];
+      pts.forEach(function (p) {
+        var dE = p.E - E, dN = p.N - N, r2 = dE * dE + dN * dN;
+        var azi = az({ E: E, N: N }, p);
+        var f = norm(azi + ori - p.obs);
+        var jE = dN / r2 * G.R2D, jN = -dE / r2 * G.R2D;
+        var J = [jE, jN, 1];
+        for (var i = 0; i < 3; i++) { for (var j = 0; j < 3; j++) AtA[i][j] += J[i] * J[j]; Atb[i] += J[i] * f; }
+      });
+      var dx = solve3(AtA, Atb);
+      E += dx[0]; N += dx[1]; ori -= dx[2];
+      if (Math.abs(dx[0]) < 1e-6 && Math.abs(dx[1]) < 1e-6 && Math.abs(dx[2]) < 1e-9) break;
+    }
+    return { E: E, N: N, ori: ori };
+  }
+
+  function solve3(A, b) {
+    var M = [[A[0][0], A[0][1], A[0][2], b[0]], [A[1][0], A[1][1], A[1][2], b[1]], [A[2][0], A[2][1], A[2][2], b[2]]];
+    for (var i = 0; i < 3; i++) {
+      var piv = i;
+      for (var r = i + 1; r < 3; r++) if (Math.abs(M[r][i]) > Math.abs(M[piv][i])) piv = r;
+      var tmp = M[i]; M[i] = M[piv]; M[piv] = tmp;
+      if (Math.abs(M[i][i]) < 1e-15) throw new Error('تعذّر حل التقاطع الخلفي. راجع القراءات والنقاط.');
+      for (var r2 = 0; r2 < 3; r2++) {
+        if (r2 === i) continue;
+        var k = M[r2][i] / M[i][i];
+        for (var c = i; c < 4; c++) M[r2][c] -= k * M[i][c];
+      }
+    }
+    return [M[0][3] / M[0][0], M[1][3] / M[1][1], M[2][3] / M[2][2]];
+  }
+
+  function norm(a) { a = a % 360; if (a > 180) a -= 360; if (a < -180) a += 360; return a; }
+
+  // مضلع مغلق أو واصل مع ضبط Bowditch
+  // legs: [{az, dist}] أو [{angle, dist}] مع بداية واتجاه أول
+  function traverse(start, legs, opts) {
+    opts = opts || {};
+    var n = legs.length;
+    var azs = [], closedByAngles = opts.mode === 'angles';
+    if (closedByAngles) {
+      var az0 = opts.firstAz;
+      var sumAng = legs.reduce(function (s, l) { return s + l.angle; }, 0);
+      var interior = opts.interior !== false;
+      var theo = interior ? (n - 2) * 180 : (n + 2) * 180;
+      var misclose = sumAng - theo;
+      var corr = -misclose / n;
+      var az = az0;
+      for (var i = 0; i < n; i++) {
+        azs.push(az);
+        var ang = legs[i].angle + corr;
+        az = interior ? (az + 180 - ang + 360) % 360 : (az + ang - 180 + 360) % 360;
+      }
+      var out = { mode: 'angles', sumAngles: sumAng, theoretical: theo, misclose: misclose, corrPerAngle: corr };
+    } else {
+      legs.forEach(function (l) { azs.push(l.az); });
+      var out = { mode: 'azimuths' };
+    }
+    var dE = 0, dN = 0;
+    legs.forEach(function (l, i) { dE += l.dist * Math.sin(azs[i] * G.D2R); dN += l.dist * Math.cos(azs[i] * G.D2R); });
+    var endE = start.E + dE, endN = start.N + dN;
+    var clE, clN;
+    if (opts.end) { clE = opts.end.E - endE; clN = opts.end.N - endN; }
+    else { clE = -dE; clN = -dN; }
+    var sumD = legs.reduce(function (s, l) { return s + l.dist; }, 0);
+    var corrE = [], corrN = [], cum = { E: start.E, N: start.N }, coords = [{ no: '1', E: start.E, N: start.N }];
+    legs.forEach(function (l, i) {
+      var cE = sumD ? clE * l.dist / sumD : 0;
+      var cN = sumD ? clN * l.dist / sumD : 0;
+      corrE.push(cE); corrN.push(cN);
+      cum = { E: cum.E + l.dist * Math.sin(azs[i] * G.D2R) + cE, N: cum.N + l.dist * Math.cos(azs[i] * G.D2R) + cN };
+      coords.push({ no: String(i + 2), E: cum.E, N: cum.N });
+    });
+    out.rows = legs.map(function (l, i) {
+      return { no: i + 1, az: azs[i], dist: l.dist, dE: l.dist * Math.sin(azs[i] * G.D2R), dN: l.dist * Math.cos(azs[i] * G.D2R), cE: corrE[i], cN: corrN[i] };
+    });
+    out.closure = { dE: clE, dN: clN, linear: Math.hypot(clE, clN), sumDist: sumD, rel: Math.hypot(clE, clN) > 0 ? sumD / Math.hypot(clE, clN) : Infinity };
+    out.coords = coords;
+    out.area = coords.length > 2 ? Math.abs(coords.reduce(function (s, p, i) {
+      var q = coords[(i + 1) % coords.length]; return s + p.E * q.N - q.E * p.N;
+    }, 0)) / 2 : null;
+    return out;
+  }
+
+  // ---- تنظيف النقط ----
+  function cleanPoints(points, opts) {
+    opts = opts || {};
+    var tol = opts.tol == null ? 0.001 : opts.tol;
+    var flags = points.map(function () { return ''; });
+    var seenNo = {}, out = [], kept = [];
+    // مناسيب شاذة: الانحراف المطلق عن الوسيط
+    var zs = points.map(function (p) { return p.Z; }).filter(isFinite).sort(function (a, b) { return a - b; });
+    var med = zs.length ? zs[Math.floor(zs.length / 2)] : NaN;
+    var devs = zs.map(function (z) { return Math.abs(z - med); }).sort(function (a, b) { return a - b; });
+    var mad = devs.length ? devs[Math.floor(devs.length / 2)] : 0;
+    var zLimit = mad > 0 ? med + (opts.zK || 8) * mad * 1.4826 : null;
+    var dup = 0, dupNo = 0, outliers = 0;
+    var grid = new Map(), cell = Math.max(tol * 1000, 1);
+    points.forEach(function (p, i) {
+      var bad = '';
+      var key = Math.floor(p.E / cell) + ':' + Math.floor(p.N / cell);
+      var near = false;
+      for (var dx = -1; dx <= 1 && !near; dx++) for (var dy = -1; dy <= 1 && !near; dy++) {
+        var arr = grid.get((Math.floor(p.E / cell) + dx) + ':' + (Math.floor(p.N / cell) + dy));
+        if (!arr) continue;
+        for (var j = 0; j < arr.length; j++) {
+          if (Math.hypot(arr[j].E - p.E, arr[j].N - p.N) < tol) { near = true; break; }
+        }
+      }
+      if (!grid.has(key)) grid.set(key, []);
+      grid.get(key).push(p);
+      if (near) { bad = 'مكررة'; dup++; }
+      else if (p.no && seenNo[p.no] != null && (Math.abs(seenNo[p.no].E - p.E) > tol || Math.abs(seenNo[p.no].N - p.N) > tol)) { bad = 'رقم مكرر'; dupNo++; }
+      else if (zLimit != null && isFinite(p.Z) && Math.abs(p.Z - med) > Math.abs(zLimit - med)) { bad = 'منسوب شاذ'; outliers++; }
+      if (p.no && seenNo[p.no] == null) seenNo[p.no] = p;
+      flags[i] = bad;
+      if (!bad) kept.push(p);
+    });
+    return { points: points, flags: flags, kept: kept, stats: { total: points.length, dup: dup, dupNo: dupNo, outliers: outliers, clean: kept.length, median: med } };
+  }
+
+  root.IT_COGO = {
+    az: az, dist: dist, inverse: inverse, polar: polar, forwardAz: forwardAz, forwardAngles: forwardAngles,
+    resection: resection, traverse: traverse, cleanPoints: cleanPoints
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== تصدير: Excel (xlsx) و DXF و CSV ===== */
+(function (root) {
+  'use strict';
+
+  // ---------- ZIP (بدون ضغط) ----------
+  var CRC_TABLE = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(bytes) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function utf8(s) { return new TextEncoder().encode(s); }
+  function zip(files) {
+    var chunks = [], central = [], offset = 0;
+    files.forEach(function (f) {
+      var nameB = utf8(f.name), data = f.data, crc = crc32(data);
+      var local = new Uint8Array(30 + nameB.length);
+      var dv = new DataView(local.buffer);
+      dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0, true);
+      dv.setUint16(8, 0, true); dv.setUint16(10, 0, true); dv.setUint16(12, 0, true);
+      dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true);
+      dv.setUint16(26, nameB.length, true); dv.setUint16(28, 0, true);
+      local.set(nameB, 30);
+      chunks.push(local, data);
+      var cen = new Uint8Array(46 + nameB.length);
+      var cv = new DataView(cen.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0, true); cv.setUint16(10, 0, true); cv.setUint16(12, 0, true); cv.setUint16(14, 0, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+      cv.setUint16(28, nameB.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+      cen.set(nameB, 46);
+      central.push(cen);
+      offset += local.length + data.length;
+    });
+    var cenSize = central.reduce(function (s, c) { return s + c.length; }, 0);
+    var end = new Uint8Array(22);
+    var ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cenSize, true); ev.setUint32(16, offset, true);
+    var total = offset + cenSize + 22;
+    var out = new Uint8Array(total), pos = 0;
+    chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+    central.forEach(function (c) { out.set(c, pos); pos += c.length; });
+    out.set(end, pos);
+    return out;
+  }
+
+  // ---------- XLSX ----------
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function colName(i) {
+    var s = '';
+    i = i + 1;
+    while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); }
+    return s;
+  }
+  function sheetXml(rows) {
+    var body = rows.map(function (row, r) {
+      var cells = row.map(function (v, c) {
+        var ref = colName(c) + (r + 1);
+        if (typeof v === 'number' && isFinite(v)) return '<c r="' + ref + '"><v>' + v + '</v></c>';
+        if (v == null || v === '') return '';
+        return '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + esc(v) + '</t></is></c>';
+      }).join('');
+      return '<row r="' + (r + 1) + '">' + cells + '</row>';
+    }).join('');
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>' + body + '</sheetData></worksheet>';
+  }
+  function xlsx(sheets) {
+    var files = [];
+    var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>';
+    sheets.forEach(function (s, i) {
+      ct += '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+    });
+    ct += '</Types>';
+    files.push({ name: '[Content_Types].xml', data: utf8(ct) });
+    files.push({ name: '_rels/.rels', data: utf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>') });
+    var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>';
+    var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
+    sheets.forEach(function (s, i) {
+      wb += '<sheet name="' + esc(s.name || ('ورقة' + (i + 1))).slice(0, 31) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>';
+      rels += '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>';
+      files.push({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', data: utf8(sheetXml(s.rows)) });
+    });
+    wb += '</sheets></workbook>';
+    rels += '</Relationships>';
+    files.push({ name: 'xl/workbook.xml', data: utf8(wb) });
+    files.push({ name: 'xl/_rels/workbook.xml.rels', data: utf8(rels) });
+    return zip(files);
+  }
+
+  // ---------- DXF (R12 نصي) ----------
+  function dxfPart(code, value) { return code + '\n' + value + '\n'; }
+  function dxfFile(parts) {
+    var head = dxfPart(0, 'SECTION') + dxfPart(2, 'HEADER') + dxfPart(9, '$ACADVER') + dxfPart(1, 'AC1009') + dxfPart(0, 'ENDSEC');
+    var tables = dxfPart(0, 'SECTION') + dxfPart(2, 'TABLES');
+    tables += dxfPart(0, 'TABLE') + dxfPart(2, 'LAYER') + dxfPart(70, 4);
+    parts.layers.forEach(function (l) {
+      tables += dxfPart(0, 'LAYER') + dxfPart(2, l.name) + dxfPart(70, 0) + dxfPart(62, l.color || 7) + dxfPart(6, 'CONTINUOUS');
+    });
+    tables += dxfPart(0, 'ENDTAB') + dxfPart(0, 'ENDSEC');
+    var ents = dxfPart(0, 'SECTION') + dxfPart(2, 'ENTITIES');
+    parts.entities.forEach(function (e) { ents += e; });
+    ents += dxfPart(0, 'ENDSEC') + dxfPart(0, 'EOF');
+    return head + tables + ents;
+  }
+  function dxfPoint(x, y, z, layer) {
+    return dxfPart(0, 'POINT') + dxfPart(8, layer) + dxfPart(10, x.toFixed(4)) + dxfPart(20, y.toFixed(4)) + dxfPart(30, (z || 0).toFixed(4));
+  }
+  function dxfText(x, y, z, h, txt, layer) {
+    return dxfPart(0, 'TEXT') + dxfPart(8, layer) + dxfPart(10, x.toFixed(4)) + dxfPart(20, y.toFixed(4)) + dxfPart(30, (z || 0).toFixed(4)) +
+      dxfPart(40, h) + dxfPart(1, String(txt).replace(/\n/g, ' ')) + dxfPart(7, 'STANDARD');
+  }
+  function dxfLine(x1, y1, z1, x2, y2, z2, layer) {
+    return dxfPart(0, 'LINE') + dxfPart(8, layer) + dxfPart(10, x1.toFixed(4)) + dxfPart(20, y1.toFixed(4)) + dxfPart(30, (z1 || 0).toFixed(4)) +
+      dxfPart(11, x2.toFixed(4)) + dxfPart(21, y2.toFixed(4)) + dxfPart(31, (z2 || 0).toFixed(4));
+  }
+  function dxf3dface(a, b, c, layer) {
+    return dxfPart(0, '3DFACE') + dxfPart(8, layer) +
+      dxfPart(10, a.x.toFixed(4)) + dxfPart(20, a.y.toFixed(4)) + dxfPart(30, (a.z || 0).toFixed(4)) +
+      dxfPart(11, b.x.toFixed(4)) + dxfPart(21, b.y.toFixed(4)) + dxfPart(31, (b.z || 0).toFixed(4)) +
+      dxfPart(12, c.x.toFixed(4)) + dxfPart(22, c.y.toFixed(4)) + dxfPart(32, (c.z || 0).toFixed(4)) +
+      dxfPart(13, c.x.toFixed(4)) + dxfPart(23, c.y.toFixed(4)) + dxfPart(33, (c.z || 0).toFixed(4));
+  }
+  function dxfPolyline(pts, layer, close) {
+    var s = dxfPart(0, 'POLYLINE') + dxfPart(8, layer) + dxfPart(66, 1) + dxfPart(70, close ? 1 : 0);
+    pts.forEach(function (p) {
+      s += dxfPart(0, 'VERTEX') + dxfPart(8, layer) + dxfPart(10, p.x.toFixed(4)) + dxfPart(20, p.y.toFixed(4)) + dxfPart(30, (p.z || 0).toFixed(4));
+    });
+    s += dxfPart(0, 'SEQEND') + dxfPart(8, layer);
+    return s;
+  }
+
+  // ---------- CSV ----------
+  function csv(rows) {
+    return '\ufeff' + rows.map(function (r) {
+      return r.map(function (v) {
+        var s = v == null ? '' : String(v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(',');
+    }).join('\r\n');
+  }
+
+  root.IT_EXPORT = { zip: zip, xlsx: xlsx, dxfFile: dxfFile, dxfPoint: dxfPoint, dxfText: dxfText, dxfLine: dxfLine, dxf3dface: dxf3dface, dxfPolyline: dxfPolyline, csv: csv, crc32: crc32 };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== واجهة التطبيق ===== */
+(function () {
+  'use strict';
+  var P = IT_PARSE, CRS = IT_CRS, CALC = IT_CALC, TIN = IT_TIN, COGO = IT_COGO, EXP = IT_EXPORT, GEO = IT_GEO;
+  var OFFICE = 'إسلام عبدالرازق للأعمال المساحية والهندسية والتشطيبات';
+  var PHONE = '01014865447';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function fmt(v, d) {
+    if (v == null || !isFinite(v)) return '—';
+    d = d == null ? 3 : d;
+    return Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function ar(n) { return String(n).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
+
+  // ---- تخزين محلي ----
+  var LS = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  };
+  var db = {
+    projects: function () { return LS.get('it_projects', []); },
+    saveProjects: function (list) { LS.set('it_projects', list); },
+    docs: function () { return LS.get('it_docs', []); },
+    saveDocs: function (list) { LS.set('it_docs', list); },
+    prefs: function () { return LS.get('it_prefs', { dec: 3, tol: 0.001 }); },
+    savePrefs: function (p) { LS.set('it_prefs', p); },
+    log: function () { return LS.get('it_log', []); },
+    addLog: function (row) {
+      var l = LS.get('it_log', []);
+      l.unshift(Object.assign({ t: new Date().toISOString() }, row));
+      LS.set('it_log', l.slice(0, 200));
+    }
+  };
+  function addDoc(kind, title, summary, payload) {
+    var list = db.docs();
+    var doc = { id: 'd' + Date.now() + Math.floor(Math.random() * 999), kind: kind, title: title, summary: summary, payload: payload, at: new Date().toISOString() };
+    list.unshift(doc);
+    db.saveDocs(list.slice(0, 300));
+    db.addLog({ kind: kind, title: title });
+    return doc;
+  }
+  function saveProject(proj) {
+    var list = db.projects();
+    var i = list.findIndex(function (p) { return p.id === proj.id; });
+    if (i >= 0) list[i] = proj; else list.unshift(proj);
+    db.saveProjects(list);
+  }
+
+  // ---- تنزيل ملف ----
+  function download(data, name, mime) {
+    var blob = data instanceof Uint8Array ? new Blob([data], { type: mime || 'application/octet-stream' }) : new Blob([data], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+  function stamp() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function today() { return new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }); }
+
+  // ---- رسائل ----
+  function msg(el, text, type) {
+    if (!el) return;
+    el.innerHTML = text ? '<div class="msg ' + (type || 'warn') + '">' + esc(text) + '</div>' : '';
+  }
+
+  // ---- قراءة ملف نصي ----
+  function readFile(file, cb) {
+    if (!file) return;
+    if (file.size > 30 * 1024 * 1024) { alert('الملف أكبر من 30 م.ب'); return; }
+    var r = new FileReader();
+    r.onload = function () { cb(String(r.result)); };
+    r.readAsText(file, 'utf-8');
+  }
+
+  // ---- رسم خريطة نقط ----
+  function drawPoints(canvas, pts, opts) {
+    opts = opts || {};
+    if (!canvas) return;
+    var w = canvas.clientWidth || 600, h = opts.height || 320;
+    canvas.width = w * (window.devicePixelRatio || 1);
+    canvas.height = h * (window.devicePixelRatio || 1);
+    canvas.style.height = h + 'px';
+    var c = canvas.getContext('2d');
+    c.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+    c.clearRect(0, 0, w, h);
+    if (!pts.length) return;
+    var minE = Infinity, maxE = -Infinity, minN = Infinity, maxN = -Infinity;
+    pts.forEach(function (p) { if (p.E < minE) minE = p.E; if (p.E > maxE) maxE = p.E; if (p.N < minN) minN = p.N; if (p.N > maxN) maxN = p.N; });
+    var pad = 18;
+    var sx = (w - 2 * pad) / ((maxE - minE) || 1), sy = (h - 2 * pad) / ((maxN - minN) || 1);
+    var s = Math.min(sx, sy);
+    var ox = pad + ((w - 2 * pad) - (maxE - minE) * s) / 2, oy = pad + ((h - 2 * pad) - (maxN - minN) * s) / 2;
+    function X(p) { return ox + (p.E - minE) * s; }
+    function Y(p) { return h - oy - (p.N - minN) * s; }
+    if (opts.tris) {
+      c.strokeStyle = '#c9d6d1'; c.lineWidth = .6;
+      opts.tris.forEach(function (t) {
+        var a = pts[t[0]], b = pts[t[1]], d = pts[t[2]];
+        if (!a || !b || !d) return;
+        c.beginPath(); c.moveTo(X(a), Y(a)); c.lineTo(X(b), Y(b)); c.lineTo(X(d), Y(d)); c.closePath(); c.stroke();
+      });
+    }
+    if (opts.poly) {
+      c.strokeStyle = '#0f3f4a'; c.lineWidth = 2; c.beginPath();
+      opts.poly.forEach(function (p, i) { if (i) c.lineTo(X(p), Y(p)); else c.moveTo(X(p), Y(p)); });
+      c.closePath(); c.stroke();
+    }
+    pts.forEach(function (p, i) {
+      c.fillStyle = (opts.flags && opts.flags[i]) ? '#c0392b' : '#145663';
+      c.beginPath(); c.arc(X(p), Y(p), opts.r || 2.4, 0, Math.PI * 2); c.fill();
+    });
+    // شمال
+    c.fillStyle = '#41524e'; c.font = '12px sans-serif'; c.fillText('N ↑', w - 34, 16);
+  }
+
+  // ---- تنقل ----
+  var ROUTES = [
+    ['home', 'الرئيسية'], ['points', 'معالجة النقط'], ['crs', 'تحويل الإحداثيات'], ['vol', 'الحفر والردم'],
+    ['area', 'المساحات'], ['trn', 'الخنادق'], ['xsec', 'المقاطع العرضية'], ['cogo', 'الأدوات'],
+    ['subd', 'تقسيم الأراضي'], ['projects', 'المشروعات'], ['reports', 'التقارير'], ['prefs', 'الإعدادات']
+  ];
+  function renderTabs(active) {
+    $('#tabs').innerHTML = ROUTES.map(function (r) {
+      return '<a href="#' + r[0] + '" class="' + (r[0] === active ? 'on' : '') + '">' + r[1] + '</a>';
+    }).join('');
+  }
+  function go(route) {
+    location.hash = '#' + route;
+  }
+  window.APP = { $: $, $$: $$, esc: esc, fmt: fmt, ar: ar, LS: LS, db: db, download: download, stamp: stamp, today: today, msg: msg, readFile: readFile, drawPoints: drawPoints, addDoc: addDoc, saveProject: saveProject, go: go, OFFICE: OFFICE, PHONE: PHONE, P: P, CRS: CRS, CALC: CALC, TIN: TIN, COGO: COGO, EXP: EXP, GEO: GEO };
+})();
+
+/* ===== العرض: معالجة النقط ===== */
+(function () {
+  var A = window.APP, P = A.P;
+  var st = { table: null, pts: null, clean: null, name: '' };
+
+  function html() {
+    return '' +
+      '<div class="card">' +
+      '<h2>معالجة النقط</h2>' +
+      '<p class="hint">ارفع ملف نقاط (CSV أو TXT) أو الصق النقط، ثم راجع الأعمدة. الفاصل يُكتشف تلقائيًا، وملفات Excel تُحفظ كـ CSV أولًا.</p>' +
+      '<div class="row">' +
+      '<div><label class="f" for="pt-file">ملف النقط</label><input id="pt-file" type="file" accept=".csv,.txt,text/plain,text/csv"></div>' +
+      '<div><label class="f" for="pt-name">اسم المشروع</label><input id="pt-name" type="text" placeholder="مثال: رفع شارع"></div>' +
+      '</div>' +
+      '<label class="f" for="pt-text">أو الصق النقط هنا</label>' +
+      '<textarea id="pt-text" placeholder="1,2716400.512,672300.233,612.400,CP1"></textarea>' +
+      '<div class="row" style="margin-top:10px">' +
+      '<button id="pt-parse">تحليل الملف</button>' +
+      '<button class="line" id="pt-sample">مثال تجريبي</button>' +
+      '</div>' +
+      '<div id="pt-step2"></div></div>' +
+      '<div id="pt-out"></div>';
+  }
+
+  function sampleText() {
+    var rows = ['Pt,N,E,Z,Code'], i = 1;
+    for (var x = 0; x <= 40; x += 10) for (var y = 0; y <= 40; y += 10) {
+      rows.push([i++, (2716400 + y * 10).toFixed(3), (672300 + x * 10).toFixed(3), (612 + x * 0.05 + y * 0.02).toFixed(3), x === 0 || y === 0 ? 'GR' : 'EP'].join(','));
+    }
+    rows.push('99,2716400.000,672300.000,612.000,GR'); // مكررة
+    rows.push('100,2716400.000,672300.010,612.100,GR'); // مكررة بالمسافة
+    rows.push('abc,def'); // صف غير صالح
+    return rows.join('\n');
+  }
+
+  function parseNow(text) {
+    var t = P.readTable(text);
+    if (!t.rows.length) { A.msg(A.$('#pt-step2'), 'لا توجد صفوف في الملف.', 'err'); return; }
+    st.table = t;
+    var layout = P.guessLayout(t);
+    var fmts = Object.keys(P.FORMATS);
+    var html = '<hr style="border:0;border-top:1px solid #d9e0dc;margin:14px 0">' +
+      '<h3>تحديد الصيغة والأعمدة</h3>' +
+      '<p class="small muted">عدد الصفوف: ' + t.rows.length + ' · الأعمدة: ' + t.rows[0].length + (t.header ? ' · الصف الأول عناوين' : '') + '</p>' +
+      '<div class="grid2"><div><label class="f" for="pt-fmt">صيغة الملف</label><select id="pt-fmt">' +
+      '<option value="">مخصص (من الأعمدة)</option>' +
+      fmts.map(function (f) { return '<option value="' + f + '">' + f + ' — ' + label(f) + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div><label class="f" for="pt-outfmt">صيغة المخرجات</label><select id="pt-outfmt">' +
+      ['PNEZD', 'PENZD', 'PNEZ', 'NEZ', 'ENZ', 'XYZ', 'PNE'].map(function (f) { return '<option value="' + f + '">' + f + ' — ' + label(f) + '</option>'; }).join('') +
+      '</select></div></div>';
+    ['no', 'N', 'E', 'Z', 'code'].forEach(function (k) {
+      html += '<div class="row"><div><label class="f">' + colLabel(k) + '</label><select class="pt-col" data-k="' + k + '">' +
+        '<option value="">—</option>' + (t.rows[0] || []).map(function (_, i) { return '<option value="' + i + '"' + (layout[k] === i ? ' selected' : '') + '>العمود ' + String.fromCharCode(65 + i) + '</option>'; }).join('') +
+        '</select></div></div>';
+    });
+    html += '<h3 style="margin-top:14px">الخيارات</h3>' +
+      '<label class="f">حد التكرار (متر)</label><input id="pt-tol" type="number" step="0.001" value="0.001">' +
+      '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="pt-dupno" checked> كشف أرقام النقط المكررة</label>' +
+      '<label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="pt-class" checked> تصنيف النقط حسب الكود</label>' +
+      '<div class="row" style="margin-top:12px"><button id="pt-run">ابدأ المعالجة</button></div>';
+    A.$('#pt-step2').innerHTML = html;
+    A.$('#pt-fmt').addEventListener('change', function () {
+      var l = this.value ? P.applyFormat(this.value, st.table) : P.guessLayout(st.table);
+      A.$$('.pt-col').forEach(function (s) {
+        var k = s.getAttribute('data-k');
+        s.value = l[k] == null ? '' : String(l[k]);
+      });
+    });
+    A.$('#pt-run').addEventListener('click', run);
+  }
+
+  function label(f) {
+    var M = { PNEZD: 'رقم، شمالي، شرقي، منسوب، كود', PENZD: 'رقم، شرقي، شمالي، منسوب، كود', PNEZ: 'رقم، شمالي، شرقي، منسوب', PENZ: 'رقم، شرقي، شمالي، منسوب', PNE: 'رقم، شمالي، شرقي', PEN: 'رقم، شرقي، شمالي', NEZ: 'شمالي، شرقي، منسوب', ENZ: 'شرقي، شمالي، منسوب', XYZ: 'X شرقي، Y شمالي، منسوب', YXZ: 'Y شمالي، X شرقي، منسوب', NE: 'شمالي، شرقي', EN: 'شرقي، شمالي', NEZD: 'شمالي، شرقي، منسوب، كود', ENZD: 'شرقي، شمالي، منسوب، كود', XYZD: 'X، Y، منسوب، كود', YXZD: 'Y، X، منسوب، كود', XY: 'X، Y', YX: 'Y، X' };
+    return M[f] || '';
+  }
+  function colLabel(k) {
+    return { no: 'رقم النقطة', N: 'الشمالي N', E: 'الشرقي E', Z: 'المنسوب Z', code: 'الكود' }[k];
+  }
+
+  function run() {
+    var layout = {};
+    A.$$('.pt-col').forEach(function (s) {
+      var k = s.getAttribute('data-k');
+      layout[k] = s.value === '' ? null : +s.value;
+    });
+    if (layout.N == null || layout.E == null) { alert('حدد عمودي الشمالي والشرقي'); return; }
+    var res = P.toPoints(st.table, layout);
+    if (!res.points.length) { A.msg(A.$('#pt-out'), 'لا توجد نقط صالحة في الملف.', 'err'); return; }
+    var tol = parseFloat(A.$('#pt-tol').value) || 0;
+    var clean = A.COGO.cleanPoints(res.points, { tol: tol });
+    st.pts = res.points; st.clean = clean;
+    st.name = A.$('#pt-name').value || 'رفع';
+    var s = clean.stats;
+    var good = res.points.filter(function (_, i) { return !clean.flags[i]; });
+    var out = '<div class="card"><h2>النتيجة</h2>' +
+      '<div class="kpis">' +
+      kpi(res.points.length, 'إجمالي النقط') +
+      kpi(s.clean, 'صالحة') +
+      kpi(s.dup, 'مكررة') +
+      kpi(s.dupNo, 'رقم مكرر') +
+      kpi(res.bad.length, 'صفوف غير صالحة') +
+      kpi((s.clean / res.points.length * 100), 'نسبة السليمة %', 1) +
+      '</div>' +
+      (res.bad.length ? '<div class="msg warn">صفوف غير صالحة: ' + res.bad.slice(0, 5).map(function (b) { return 'سطر ' + b.line; }).join('، ') + (res.bad.length > 5 ? '…' : '') + '</div>' : '') +
+      '<canvas id="pt-map"></canvas>' +
+      '<div class="row" style="margin-top:12px">' +
+      '<button class="accent" id="pt-xlsx">ملف Excel</button>' +
+      '<button class="line" id="pt-csv">نقط نظيفة CSV</button>' +
+      '<button class="line" id="pt-dxf">DXF</button>' +
+      '<button class="line" id="pt-pdf">PDF / طباعة</button>' +
+      '<button class="ghost" id="pt-save">حفظ في المشروعات</button>' +
+      '</div></div>' +
+      '<div class="card"><h2>النقط</h2><div class="scroll"><table><thead><tr><th>#</th><th>الرقم</th><th class="num">N</th><th class="num">E</th><th class="num">Z</th><th>الكود</th><th>ملاحظة</th></tr></thead><tbody>' +
+      res.points.slice(0, 300).map(function (p, i) {
+        return '<tr><td>' + (i + 1) + '</td><td>' + A.esc(p.no) + '</td><td class="num">' + A.fmt(p.N, 3) + '</td><td class="num">' + A.fmt(p.E, 3) + '</td><td class="num">' + A.fmt(p.Z, 3) + '</td><td>' + A.esc(p.code) + '</td><td>' + (clean.flags[i] ? '<span class="badge warn">' + clean.flags[i] + '</span>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      (res.points.length > 300 ? '<p class="small muted">يُعرض أول 300 صف من ' + res.points.length + '</p>' : '') + '</div>';
+    A.$('#pt-out').innerHTML = out;
+    A.drawPoints(A.$('#pt-map'), res.points, { flags: clean.flags, height: 300 });
+    A.$('#pt-xlsx').onclick = function () {
+      var rows = [['#', 'Point', 'Northing', 'Easting', 'Elevation', 'Code', 'Note']];
+      res.points.forEach(function (p, i) { rows.push([i + 1, p.no, p.N, p.E, p.Z, p.code, clean.flags[i] || '']); });
+      A.download(A.EXP.xlsx([{ name: 'النقط', rows: rows }]), 'points-' + A.stamp() + '.xlsx');
+    };
+    A.$('#pt-csv').onclick = function () {
+      var rows = [['Point', 'Northing', 'Easting', 'Elevation', 'Code']];
+      good.forEach(function (p) { rows.push([p.no, p.N, p.E, p.Z, p.code]); });
+      A.download(A.EXP.csv(rows), 'points-clean-' + A.stamp() + '.csv', 'text/csv;charset=utf-8');
+    };
+    A.$('#pt-dxf').onclick = function () {
+      var ents = [];
+      good.forEach(function (p) {
+        ents.push(A.EXP.dxfPoint(p.E, p.N, p.Z, 'POINTS'));
+        if (p.no) ents.push(A.EXP.dxfText(p.E + 0.6, p.N + 0.6, p.Z, 1.2, p.no, 'TEXT'));
+      });
+      A.download(A.EXP.dxfFile({ layers: [{ name: 'POINTS', color: 7 }, { name: 'TEXT', color: 2 }], entities: ents }), 'points-' + A.stamp() + '.dxf', 'application/dxf');
+    };
+    A.$('#pt-pdf').onclick = function () { window.print(); };
+    A.$('#pt-save').onclick = function () {
+      var proj = { id: 'p' + Date.now(), name: st.name, at: new Date().toISOString(), points: good, stats: s };
+      A.saveProject(proj);
+      A.addDoc('points', 'معالجة نقط — ' + st.name, res.points.length + ' نقطة، ' + s.clean + ' صالحة', { projectId: proj.id });
+      A.msg(A.$('#pt-out'), 'حُفظ المشروع: ' + st.name, 'ok');
+    };
+    A.addDoc('points', 'معالجة نقط — ' + st.name, res.points.length + ' نقطة، ' + s.clean + ' صالحة', {});
+  }
+  function kpi(v, t, d) { return '<div class="kpi"><b>' + (d === 1 ? A.fmt(v, 1) : A.ar(v)) + '</b><span>' + t + '</span></div>'; }
+
+  window.VIEWS = window.VIEWS || {};
+  window.VIEWS.points = {
+    html: html,
+    mount: function () {
+      A.$('#pt-file').addEventListener('change', function () {
+        var f = this.files[0];
+        A.readFile(f, function (txt) { A.$('#pt-text').value = ''; parseNow(txt); });
+      });
+      A.$('#pt-sample').addEventListener('click', function () { parseNow(sampleText()); });
+      A.$('#pt-parse').addEventListener('click', function () {
+        var t = A.$('#pt-text').value.trim();
+        if (!t) { alert('الصق النقط أولًا أو ارفع ملفًا'); return; }
+        parseNow(t);
+      });
+    }
+  };
+})();
+
+/* ===== العرض: تحويل الإحداثيات ===== */
+(function () {
+  var A = window.APP, CRS = A.CRS;
+  var st = { mode: 'one', log: [] };
+
+  function groups() {
+    var g = { 'مصر': [], 'UTM': [], 'عالمي': [] };
+    CRS.list.forEach(function (c) { (g[c.grp] || (g[c.grp] = [])).push(c); });
+    return g;
+  }
+  function optionsHtml(sel) {
+    var g = groups(), out = '';
+    Object.keys(g).forEach(function (k) {
+      out += '<optgroup label="' + k + '">';
+      g[k].forEach(function (c) {
+        out += '<option value="' + c.id + '"' + (c.id === sel ? ' selected' : '') + '>' + A.esc(c.name) + (c.epsg ? ' — EPSG:' + c.epsg : '') + '</option>';
+      });
+      out += '</optgroup>';
+    });
+    return out;
+  }
+  function html() {
+    var eg = CRS.byId('EPSG:22992'), utm = CRS.byId('EPSG:32636');
+    return '' +
+      '<div class="card">' +
+      '<h2>تحويل الإحداثيات</h2>' +
+      '<p class="hint">' + CRS.list.length + ' نظامًا: أحزمة مصر ١٩٠٧ (ETM)، ومناطق MTM الخمس، وUTM، والأنظمة الجغرافية. التحويل بين المراجع بمعاملات EPSG.</p>' +
+      '<div class="grid2">' +
+      '<div><label class="f" for="cr-src">النظام المصدر</label><select id="cr-src">' + optionsHtml('EPSG:22992') + '</select>' +
+      '<input id="cr-src-q" type="text" placeholder="ابحث في الأنظمة…" style="margin-top:6px"></div>' +
+      '<div><label class="f" for="cr-dst">النظام الهدف</label><select id="cr-dst">' + optionsHtml('EPSG:32636') + '</select>' +
+      '<input id="cr-dst-q" type="text" placeholder="ابحث في الأنظمة…" style="margin-top:6px"></div>' +
+      '</div>' +
+      '<div id="cr-info" class="small muted" style="margin-top:8px"></div>' +
+      '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="cr-ok"> أؤكد النظامين المصدر والهدف</label>' +
+      '<div class="chips" style="margin-top:10px"><div class="chip on" data-m="one">نقطة واحدة</div><div class="chip" data-m="file">ملف كامل</div></div>' +
+      '<div id="cr-body"></div></div>' +
+      '<div id="cr-out"></div>' +
+      '<div class="card"><h2>سجل التحويلات على هذا الجهاز</h2><div id="cr-log"></div></div>';
+  }
+
+  function info() {
+    var s = CRS.byId(A.$('#cr-src').value), d = CRS.byId(A.$('#cr-dst').value);
+    if (!s || !d) return;
+    var same = CRS.sameDatum(s, d);
+    A.$('#cr-info').innerHTML = 'من <b>' + A.esc(s.name) + '</b> إلى <b>' + A.esc(d.name) + '</b> — ' +
+      (same ? 'نفس المرجع: إسقاط/فك إسقاط رياضي فقط.' : 'يُطبَّق تحويل بين المراجع (7 معاملات EPSG).');
+  }
+
+  function body() {
+    var s = CRS.byId(A.$('#cr-src').value);
+    if (!s) return;
+    if (st.mode === 'one') {
+      var geo = s.kind === 'geo';
+      A.$('#cr-body').innerHTML =
+        '<p class="small muted" style="margin-top:10px">الإدخال بنظام <b>' + A.esc(s.name) + '</b>، بالترتيب: ' +
+        (geo ? 'خط العرض ثم خط الطول (درجة عشرية أو DMS)' : 'الشرقي E ثم الشمالي N') + '.</p>' +
+        '<div class="grid2">' +
+        '<div><label class="f" for="cr-x">' + (geo ? 'خط العرض (Latitude)' : 'الشرقي (Easting)') + '</label><input id="cr-x" type="text" inputmode="decimal" placeholder="' + (geo ? '28.0763807' : '590830.404') + '"></div>' +
+        '<div><label class="f" for="cr-y">' + (geo ? 'خط الطول (Longitude)' : 'الشمالي (Northing)') + '</label><input id="cr-y" type="text" inputmode="decimal" placeholder="' + (geo ? '30.7540833' : '596770.278') + '"></div>' +
+        '</div>' +
+        '<div class="row" style="margin-top:10px"><button id="cr-go">تحويل</button></div>' +
+        '<div id="cr-one"></div>';
+      A.$('#cr-go').onclick = function () {
+        try {
+          var x = s.kind === 'geo' ? CRS.parseAngle(A.$('#cr-x').value) : A.P.num(A.$('#cr-x').value);
+          var y = s.kind === 'geo' ? CRS.parseAngle(A.$('#cr-y').value) : A.P.num(A.$('#cr-y').value);
+          if (!isFinite(x) || !isFinite(y)) throw new Error('أدخل قيمتين رقميتين صحيحتين');
+          var r = CRS.convert(s.id, A.$('#cr-dst').value, x, y);
+          var d = CRS.byId(A.$('#cr-dst').value);
+          var rows;
+          if (d.kind === 'geo') {
+            rows = [['خط العرض DD', r[1].toFixed(9)], ['خط الطول DD', r[0].toFixed(9)],
+              ['خط العرض DMS', CRS.dms(r[1], 3) + ' N'], ['خط الطول DMS', CRS.dms(r[0], 3) + ' E'],
+              ['خط العرض DDM', CRS.ddm(r[1], 5) + ' N'], ['خط الطول DDM', CRS.ddm(r[0], 5) + ' E']];
+          } else {
+            rows = [['الشرقي E (م)', r[0].toFixed(3)], ['الشمالي N (م)', r[1].toFixed(3)],
+              ['خط العرض (WGS 84)', CRS.toGeographicWGS(d, r[0], r[1])[0].toFixed(9)],
+              ['خط الطول (WGS 84)', CRS.toGeographicWGS(d, r[0], r[1])[1].toFixed(9)]];
+          }
+          A.$('#cr-one').innerHTML = '<div class="card" style="margin-top:10px;background:#f7faf8"><table><tbody>' +
+            rows.map(function (x) { return '<tr><th style="width:45%">' + x[0] + '</th><td class="num">' + A.esc(x[1]) + '</td></tr>'; }).join('') +
+            '</tbody></table></div>' +
+            '<p class="small muted">' + (CRS.sameDatum(s, d) ? 'نفس المرجع: إسقاط رياضي فقط.' : 'تحويل بين مراجع مختلفة بمعاملات EPSG؛ للدقة العالية يُنصح بنقاط ضبط محلية.') + '</p>';
+          addLog(s, d, x, y, r);
+        } catch (e) { A.msg(A.$('#cr-one'), e.message, 'err'); }
+      };
+    } else {
+      A.$('#cr-body').innerHTML =
+        '<label class="f" for="cr-file">ملف نقاط (CSV/TXT): عمودان (شرقي، شمالي) أو (خط عرض، خط طول)</label>' +
+        '<input id="cr-file" type="file" accept=".csv,.txt,text/plain,text/csv">' +
+        '<label class="f" for="cr-text">أو الصق السطور هنا (كل سطر: قيمة، قيمة)</label>' +
+        '<textarea id="cr-text" placeholder="590830.404,596770.278"></textarea>' +
+        '<div class="row" style="margin-top:10px"><button id="cr-fgo">تحويل الملف</button></div>' +
+        '<div id="cr-fout"></div>';
+      A.$('#cr-file').addEventListener('change', function () {
+        A.readFile(this.files[0], function (t) { A.$('#cr-text').value = t; });
+      });
+      A.$('#cr-fgo').onclick = function () {
+        var txt = A.$('#cr-text').value.trim();
+        if (!txt) { A.msg(A.$('#cr-fout'), 'الصق النقط أو ارفع ملفًا', 'err'); return; }
+        var t = A.P.readTable(txt);
+        var rows = [], bad = 0;
+        var d = CRS.byId(A.$('#cr-dst').value);
+        var header = d.kind === 'geo' ? ['#', 'Latitude', 'Longitude', 'E', 'N'] : ['#', 'E', 'N', 'Latitude', 'Longitude'];
+        rows.push(header);
+        t.rows.forEach(function (c, i) {
+          var x = A.P.num(c[0]), y = A.P.num(c[1]);
+          if (!isFinite(x) || !isFinite(y)) { bad++; return; }
+          var r = CRS.convert(s.id, d.id, x, y);
+          if (d.kind === 'geo') rows.push([i + 1, +r[1].toFixed(9), +r[0].toFixed(9), '', '']);
+          else rows.push([i + 1, +r[0].toFixed(3), +r[1].toFixed(3), '', '']);
+        });
+        A.$('#cr-fout').innerHTML = '<div class="msg ok">تم تحويل ' + (rows.length - 1) + ' نقطة' + (bad ? ' · ' + bad + ' سطر غير صالح' : '') + '</div>' +
+          '<div class="row" style="margin-top:8px"><button class="accent" id="cr-fx">Excel</button><button class="line" id="cr-fc">CSV</button></div>' +
+          '<div class="scroll" style="margin-top:8px"><table><thead><tr>' + header.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          rows.slice(1, 101).map(function (r) { return '<tr>' + r.map(function (v, j) { return '<td class="' + (j ? 'num' : '') + '">' + A.esc(v) + '</td>'; }).join('') + '</tr>'; }).join('') +
+          '</tbody></table></div>';
+        A.$('#cr-fx').onclick = function () { A.download(A.EXP.xlsx([{ name: 'تحويل', rows: rows }]), 'coords-' + A.stamp() + '.xlsx'); };
+        A.$('#cr-fc').onclick = function () { A.download(A.EXP.csv(rows), 'coords-' + A.stamp() + '.csv', 'text/csv;charset=utf-8'); };
+        A.addDoc('crs', 'تحويل إحداثيات — ' + d.name, (rows.length - 1) + ' نقطة', {});
+      };
+    }
+  }
+
+  function addLog(s, d, x, y, r) {
+    var row = { t: new Date().toISOString(), from: s.name, to: d.name, x: x, y: y, r: r };
+    st.log.unshift(row);
+    A.db.addLog({ kind: 'crs', title: s.name + ' ← ' + d.name });
+    renderLog();
+  }
+  function renderLog() {
+    var el = A.$('#cr-log');
+    if (!el) return;
+    var all = st.log.slice(0, 20);
+    el.innerHTML = all.length ? '<div class="scroll"><table><thead><tr><th>من</th><th>إلى</th><th class="num">الناتج</th></tr></thead><tbody>' +
+      all.map(function (r) {
+        return '<tr><td>' + A.esc(r.from) + '</td><td>' + A.esc(r.to) + '</td><td class="num">' + r.r.map(function (v) { return v.toFixed(6); }).join(' , ') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' : '<p class="small muted">لا توجد عمليات بعد.</p>';
+  }
+
+  window.VIEWS = window.VIEWS || {};
+  window.VIEWS.crs = {
+    html: html,
+    mount: function () {
+      A.$('#cr-src').addEventListener('change', function () { info(); body(); });
+      A.$('#cr-dst').addEventListener('change', function () { info(); });
+      A.$$('.chip[data-m]').forEach(function (c) {
+        c.addEventListener('click', function () {
+          A.$$('.chip[data-m]').forEach(function (x) { x.classList.remove('on'); });
+          c.classList.add('on'); st.mode = c.getAttribute('data-m'); body();
+        });
+      });
+      info(); body(); renderLog();
+    }
+  };
+})();
+
+/* ===== العرض: الحفر والردم (سطح TIN) ===== */
+(function () {
+  var A = window.APP, TIN = A.TIN;
+  var st = { A: null, B: null };
+
+  function html() {
+    var projs = A.db.projects();
+    return '' +
+      '<div class="card"><h2>كميات الحفر والردم</h2>' +
+      '<p class="hint">سطح مثلثات (TIN) من نقاط الرفع، والحجم محسوب على السطح نفسه مقابل منسوب تصميمي أو سطح تانٍ. كل النتائج تمر بفحص داخلي.</p>' +
+      '<h3>١) نقاط الأرض الطبيعية</h3>' +
+      '<div class="row">' +
+      '<div><label class="f" for="vl-file">ملف نقاط (CSV/TXT)</label><input id="vl-file" type="file" accept=".csv,.txt,text/plain,text/csv"></div>' +
+      '<div><label class="f" for="vl-proj">أو من مشروع محفوظ</label><select id="vl-proj"><option value="">— اختر —</option>' +
+      projs.map(function (p, i) { return '<option value="' + i + '">' + A.esc(p.name) + ' (' + p.points.length + ' نقطة)</option>'; }).join('') +
+      '</select></div></div>' +
+      '<label class="f" for="vl-text">أو الصق النقط (رقم، شمالي، شرقي، منسوب)</label>' +
+      '<textarea id="vl-text" placeholder="1,2716400.512,672300.233,612.400"></textarea>' +
+      '<div class="row" style="margin-top:8px"><button class="line" id="vl-load">تحميل النقط</button><span id="vl-pts-info" class="small muted" style="align-self:center"></span></div>' +
+      '<h3 style="margin-top:14px">٢) التصميم</h3>' +
+      '<div class="chips"><div class="chip on" data-d="level">مقابل منسوب تصميمي</div><div class="chip" data-d="surface">مقابل سطح تانٍ</div></div>' +
+      '<div id="vl-design"></div>' +
+      '<h3 style="margin-top:14px">٣) خيارات</h3>' +
+      '<div class="grid2">' +
+      '<div><label class="f" for="vl-bulk">الانتفاش % (اختياري)</label><input id="vl-bulk" type="number" step="0.1" placeholder="0"></div>' +
+      '<div><label class="f" for="vl-shrink">الانكماش % (اختياري)</label><input id="vl-shrink" type="number" step="0.1" placeholder="0"></div>' +
+      '</div>' +
+      '<p class="small muted">الحفر بعد الانتفاش = الحفر × (1 + s)، والردم اللازم بعد الانكماش = الردم ÷ (1 − c).</p>' +
+      '<div class="row" style="margin-top:10px"><button id="vl-run">احسب الكميات</button></div>' +
+      '</div><div id="vl-out"></div>';
+  }
+
+  function designBody(mode) {
+    if (mode === 'surface') {
+      A.$('#vl-design').innerHTML =
+        '<label class="f" for="vl-text2">نقاط السطح الثاني (رقم، شمالي، شرقي، منسوب)</label>' +
+        '<textarea id="vl-text2" placeholder="1,2716400.512,672300.233,610.000"></textarea>' +
+        '<div class="row" style="margin-top:8px"><div><label class="f" for="vl-file2">أو ملف</label><input id="vl-file2" type="file" accept=".csv,.txt"></div></div>';
+      A.$('#vl-file2').addEventListener('change', function () {
+        A.readFile(this.files[0], function (t) { A.$('#vl-text2').value = t; });
+      });
+    } else {
+      A.$('#vl-design').innerHTML = '<label class="f" for="vl-level">المنسوب التصميمي (م)</label><input id="vl-level" type="number" step="0.001" placeholder="613.000">';
+    }
+  }
+
+  function parsePts(text) {
+    var t = A.P.readTable(text);
+    var lay = A.P.guessLayout(t);
+    var r = A.P.toPoints(t, lay);
+    return r.points.map(function (p) { return { no: p.no, E: p.E, N: p.N, Z: p.Z, x: p.E, y: p.N, z: p.Z }; });
+  }
+
+  function load() {
+    var text = A.$('#vl-text').value.trim();
+    var pi = A.$('#vl-proj').value;
+    if (!text && pi !== '') {
+      var p = A.db.projects()[+pi];
+      st.A = p.points.map(function (q) { return { no: q.no, E: q.E, N: q.N, Z: q.Z, x: q.E, y: q.N, z: q.Z }; });
+    } else if (text) {
+      st.A = parsePts(text);
+    } else { alert('ارفع ملفًا أو الصق النقط'); return; }
+    if (st.A.length < 3) { alert('النقط أقل من 3'); return; }
+    A.$('#vl-pts-info').textContent = st.A.length + ' نقطة';
+    A.$('#vl-out').innerHTML = '<div class="card"><canvas id="vl-map"></canvas></div>';
+    A.drawPoints(A.$('#vl-map'), st.A, { tris: TIN.delaunay(st.A), height: 300 });
+  }
+
+  function run() {
+    if (!st.A) { alert('حمّل نقاط الأرض أولًا'); return; }
+    var mode = A.$('.chip[data-d].on').getAttribute('data-d');
+    var trisA = TIN.delaunay(st.A);
+    var res, extra = '';
+    try {
+      if (mode === 'level') {
+        var H = parseFloat(A.$('#vl-level').value);
+        if (!isFinite(H)) throw new Error('أدخل المنسوب التصميمي');
+        res = TIN.volumeVsLevel(st.A, trisA, H);
+        extra = 'المنسوب التصميمي: ' + A.fmt(H, 3) + ' م';
+      } else {
+        var pts2 = parsePts(A.$('#vl-text2').value || '');
+        if (pts2.length < 3) throw new Error('سطح المقارنة يحتاج 3 نقاط على الأقل');
+        st.B = pts2;
+        res = TIN.volumeBetween(st.A, trisA, st.B, TIN.delaunay(st.B));
+        extra = 'سطح المقارنة: ' + st.B.length + ' نقطة';
+      }
+    } catch (e) { A.msg(A.$('#vl-out'), e.message, 'err'); return; }
+
+    var bulk = (parseFloat(A.$('#vl-bulk').value) || 0) / 100;
+    var shrink = (parseFloat(A.$('#vl-shrink').value) || 0) / 100;
+    var cutAdj = res.cut * (1 + bulk);
+    var fillAdj = shrink > 0 ? res.fill / (1 - shrink) : res.fill;
+    var net = cutAdj - fillAdj;
+
+    var out = '<div class="card"><h2>النتيجة</h2>' +
+      '<p class="small muted">' + extra + ' · منطقة الحساب: ' + A.fmt(res.area, 2) + ' م² · مثلثات: ' + trisA.length + '</p>' +
+      '<div class="kpis">' +
+      kpi(res.cut, 'حفر (م³)') + kpi(res.fill, 'ردم (م³)') + kpi(res.net, 'الصافي (م³)') +
+      kpi(cutAdj, 'حفر بعد الانتفاش') + kpi(fillAdj, 'ردم بعد الانكماش') + kpi(net, 'الصافي المعدّل') +
+      '</div>' +
+      (res.cut + res.fill > 0 ? '<p class="small muted">نسبة الحفر إلى الردم: ' + A.fmt(res.cut / (res.cut + res.fill) * 100, 1) + '%</p>' : '') +
+      '<canvas id="vl-map2"></canvas>' +
+      '<div class="row" style="margin-top:12px">' +
+      '<button class="accent" id="vl-xlsx">Excel</button>' +
+      '<button class="line" id="vl-dxf">DXF (نقط + مثلثات)</button>' +
+      '<button class="line" id="vl-lxml">LandXML لـ Civil 3D</button>' +
+      '<button class="line" id="vl-pdf">PDF / طباعة</button>' +
+      '<button class="ghost" id="vl-save">حفظ في التقارير</button>' +
+      '</div>' +
+      '<p class="small muted">الحدود: امتداد النقط الخارجية. الحجم محسوب على سطح المثلثات نفسه، والفرق عن طريقة الشبكة قد يصل 1.5% أو أكثر حسب كثافة النقط.</p>' +
+      '</div>';
+
+    A.$('#vl-out').innerHTML = out;
+    A.drawPoints(A.$('#vl-map2'), st.A, { tris: trisA, height: 300 });
+
+    var summary = [
+      ['البند', 'القيمة'],
+      ['منطقة الحساب (م²)', +res.area.toFixed(3)],
+      ['الحفر (م³)', +res.cut.toFixed(3)],
+      ['الردم (م³)', +res.fill.toFixed(3)],
+      ['الصافي (م³)', +res.net.toFixed(3)],
+      ['انتفاش %', bulk * 100],
+      ['انكماش %', shrink * 100],
+      ['حفر بعد الانتفاش (م³)', +cutAdj.toFixed(3)],
+      ['ردم بعد الانكماش (م³)', +fillAdj.toFixed(3)],
+      ['الصافي المعدّل (م³)', +net.toFixed(3)]
+    ];
+    A.$('#vl-xlsx').onclick = function () {
+      var ptsRows = [['Point', 'Northing', 'Easting', 'Elevation']].concat(st.A.map(function (p) { return [p.no, p.N, p.E, p.Z]; }));
+      A.download(A.EXP.xlsx([{ name: 'الكميات', rows: summary }, { name: 'النقط', rows: ptsRows }]), 'volumes-' + A.stamp() + '.xlsx');
+    };
+    A.$('#vl-dxf').onclick = function () {
+      var ents = [], layers = [{ name: 'POINTS', color: 7 }, { name: 'TIN', color: 8 }, { name: 'TEXT', color: 2 }];
+      st.A.forEach(function (p) {
+        ents.push(A.EXP.dxfPoint(p.E, p.N, p.Z, 'POINTS'));
+        ents.push(A.EXP.dxfText(p.E + 0.6, p.N + 0.6, p.Z, 1.2, p.no, 'TEXT'));
+      });
+      trisA.forEach(function (t) {
+        ents.push(A.EXP.dxf3dface(st.A[t[0]], st.A[t[1]], st.A[t[2]], 'TIN'));
+      });
+      A.download(A.EXP.dxfFile({ layers: layers, entities: ents }), 'surface-' + A.stamp() + '.dxf', 'application/dxf');
+    };
+    A.$('#vl-lxml').onclick = function () {
+      A.download(landxml(st.A, trisA, 'Ground', res), 'surface-' + A.stamp() + '.xml', 'application/xml');
+    };
+    A.$('#vl-pdf').onclick = function () { window.print(); };
+    A.$('#vl-save').onclick = function () {
+      A.addDoc('vol', 'كميات — ' + (mode === 'level' ? 'منسوب ' + A.fmt(parseFloat(A.$('#vl-level').value), 3) : 'سطحين'),
+        'حفر ' + A.fmt(res.cut, 2) + ' · ردم ' + A.fmt(res.fill, 2), { cut: res.cut, fill: res.fill, area: res.area });
+      A.msg(A.$('#vl-out'), 'حُفظ في التقارير', 'ok');
+    };
+  }
+
+  function landxml(pts, tris, name, res) {
+    var x = '<?xml version="1.0" encoding="UTF-8"?>\n<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2" date="' + A.stamp() + '" time="00:00:00">\n' +
+      '<Units><Metric linearUnit="meter" areaUnit="squareMeter" volumeUnit="cubicMeter" angularUnit="decimal degrees"/></Units>\n' +
+      '<Surfaces><Surface name="' + name + '"><Definition surfType="TIN"><Pnts>\n';
+    pts.forEach(function (p, i) {
+      x += '<P id="' + (i + 1) + '">' + p.N.toFixed(4) + ' ' + p.E.toFixed(4) + ' ' + (p.Z || 0).toFixed(4) + '</P>\n';
+    });
+    x += '</Pnts><Faces>\n';
+    tris.forEach(function (t) { x += '<F>' + (t[0] + 1) + ' ' + (t[1] + 1) + ' ' + (t[2] + 1) + '</F>\n'; });
+    x += '</Faces></Definition></Surface></Surfaces>\n' +
+      '<Application name="' + A.OFFICE + '" desc="' + A.PHONE + '"/>\n</LandXML>';
+    return x;
+  }
+  function kpi(v, t) { return '<div class="kpi"><b>' + A.fmt(v, 2) + '</b><span>' + t + '</span></div>'; }
+
+  window.VIEWS = window.VIEWS || {};
+  window.VIEWS.vol = {
+    html: html,
+    mount: function () {
+      designBody('level');
+      A.$$('.chip[data-d]').forEach(function (c) {
+        c.addEventListener('click', function () {
+          A.$$('.chip[data-d]').forEach(function (x) { x.classList.remove('on'); });
+          c.classList.add('on');
+          designBody(c.getAttribute('data-d'));
+        });
+      });
+      A.$('#vl-file').addEventListener('change', function () {
+        A.readFile(this.files[0], function (t) { A.$('#vl-text').value = t; load(); });
+      });
+      A.$('#vl-load').addEventListener('click', load);
+      A.$('#vl-run').addEventListener('click', run);
+    }
+  };
+})();
+
+/* ===== العرض: المساحات ===== */
+(function () {
+  var A = window.APP, CALC = A.CALC;
+  function html() {
+    return '<div class="card"><h2>حساب المساحات</h2>' +
+      '<p class="hint">أدخل أركان القطعة بالترتيب (رقم اختياري، شرقي، شمالي). تُحسب المساحة بالمتر والفدان والقيراط والسهم، والأضلاع والاتجاهات.</p>' +
+      '<div class="row"><div><label class="f" for="ar-file">ملف أركان (CSV/TXT)</label><input id="ar-file" type="file" accept=".csv,.txt"></div>' +
+      '<div><label class="f" for="ar-name">اسم القطعة</label><input id="ar-name" type="text" placeholder="قطعة ١٢"></div></div>' +
+      '<label class="f" for="ar-text">الأركان</label>' +
+      '<textarea id="ar-text" placeholder="1,672300.233,2716400.512&#10;2,672385.233,2716520.512&#10;3,672470.233,2716640.512&#10;4,672300.233,2716400.512"></textarea>' +
+      '<div class="row" style="margin-top:10px"><button id="ar-run">احسب المساحة</button></div>' +
+      '</div><div id="ar-out"></div>';
+  }
+  function run() {
+    var t = A.P.readTable(A.$('#ar-text').value || '');
+    var pts = [];
+    t.rows.forEach(function (c, i) {
+      var a = A.P.num(c[0]), b = A.P.num(c[1]), d = A.P.num(c[2]);
+      var no, E, N;
+      if (isFinite(d)) { no = String(c[0]).trim(); E = b; N = d; }
+      else { no = String(i + 1); E = a; N = b; }
+      if (isFinite(E) && isFinite(N)) pts.push({ no: no, E: E, N: N });
+    });
+    if (pts.length < 3) { A.msg(A.$('#ar-out'), 'أدخل 3 أركان على الأقل (شرقي، شمالي)', 'err'); return; }
+    var area = CALC.polygonArea(pts), per = CALC.perimeter(pts), fqs = CALC.toFQS(area), sd = CALC.sides(pts);
+    var name = A.$('#ar-name').value || 'قطعة';
+    A.$('#ar-out').innerHTML = '<div class="card"><h2>النتيجة</h2>' +
+      '<div class="kpis"><div class="kpi"><b>' + A.fmt(area, 3) + '</b><span>م²</span></div>' +
+      '<div class="kpi"><b>' + A.fmt(fqs.feddanDec, 4) + '</b><span>فدان</span></div>' +
+      '<div class="kpi"><b>' + fqs.feddan + ' / ' + fqs.qirat + ' / ' + A.fmt(fqs.sahm, 2) + '</b><span>فدان / قيراط / سهم</span></div>' +
+      '<div class="kpi"><b>' + A.fmt(per, 2) + '</b><span>محيط (م)</span></div></div>' +
+      '<p class="small muted">1 فدان = 4200 م² · 1 قيراط = 175 م² · 1 سهم = 175/24 م²</p>' +
+      '<canvas id="ar-map"></canvas>' +
+      '<div class="row" style="margin-top:12px"><button class="accent" id="ar-xlsx">Excel</button><button class="line" id="ar-dxf">DXF</button><button class="line" id="ar-pdf">PDF / طباعة</button></div>' +
+      '</div><div class="card"><h2>الأركان والأضلاع</h2><div class="scroll"><table><thead><tr><th>#</th><th>من</th><th>إلى</th><th class="num">الطول (م)</th><th class="num">الاتجاه</th></tr></thead><tbody>' +
+      sd.map(function (s, i) { return '<tr><td>' + (i + 1) + '</td><td>' + A.esc(s.from) + '</td><td>' + A.esc(s.to) + '</td><td class="num">' + A.fmt(s.len, 3) + '</td><td class="num">' + A.CRS.dms(s.az, 2) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><div class="scroll" style="margin-top:10px"><table><thead><tr><th>#</th><th class="num">E</th><th class="num">N</th></tr></thead><tbody>' +
+      pts.map(function (p, i) { return '<tr><td>' + A.esc(p.no) + '</td><td class="num">' + A.fmt(p.E, 3) + '</td><td class="num">' + A.fmt(p.N, 3) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div>';
+    A.drawPoints(A.$('#ar-map'), pts.map(function (p) { return { E: p.E, N: p.N }; }), { poly: pts, height: 300 });
+    var rows = [['البند', 'القيمة'], ['القطعة', name], ['المساحة م²', +area.toFixed(3)], ['فدان', fqs.feddan], ['قيراط', fqs.qirat], ['سهم', +fqs.sahm.toFixed(3)], ['المحيط م', +per.toFixed(3)], [], ['من', 'إلى', 'الطول م', 'الاتجاه']]
+      .concat(sd.map(function (s) { return [s.from, s.to, +s.len.toFixed(3), +s.az.toFixed(6)]; }));
+    A.$('#ar-xlsx').onclick = function () { A.download(A.EXP.xlsx([{ name: 'المساحة', rows: rows }]), 'area-' + A.stamp() + '.xlsx'); };
+    A.$('#ar-dxf').onclick = function () {
+      var ents = [A.EXP.dxfPolyline(pts.map(function (p) { return { x: p.E, y: p.N, z: 0 }; }), 'PARCEL', true)];
+      pts.forEach(function (p) { ents.push(A.EXP.dxfText(p.E + .6, p.N + .6, 0, 1.2, p.no, 'TEXT')); });
+      A.download(A.EXP.dxfFile({ layers: [{ name: 'PARCEL', color: 1 }, { name: 'TEXT', color: 2 }], entities: ents }), 'parcel-' + A.stamp() + '.dxf', 'application/dxf');
+    };
+    A.$('#ar-pdf').onclick = function () { window.print(); };
+    A.addDoc('area', 'مساحة — ' + name, A.fmt(area, 2) + ' م²', { area: area });
+  }
+  window.VIEWS = window.VIEWS || {};
+  window.VIEWS.area = {
+    html: html,
+    mount: function () {
+      A.$('#ar-file').addEventListener('change', function () { A.readFile(this.files[0], function (t) { A.$('#ar-text').value = t; }); });
+      A.$('#ar-run').addEventListener('click', run);
+    }
+  };
+})();
+
+/* ===== العرض: كميات الخنادق ===== */
+(function () {
+  var A = window.APP, CALC = A.CALC;
+  function html() {
+    return '<div class="card"><h2>كميات الخنادق والمواسير</h2>' +
+      '<p class="hint">محور الخندق: رقم، شرقي، شمالي، منسوب الأرض، منسوب القاع (IL). الحفر والفرشة وحجم الماسورة والردم، مع قطاع طولي.</p>' +
+      '<div class="row"><div><label class="f" for="tr-file">ملف المحور (CSV/TXT)</label><input id="tr-file" type="file" accept=".csv,.txt"></div>' +
+      '<div><label class="f" for="tr-name">اسم الحساب</label><input id="tr-name" type="text" placeholder="خط مياه ٦&quot;"></div></div>' +
+      '<label class="f" for="tr-text">نقاط المحور</label>' +
+      '<textarea id="tr-text" placeholder="1,672300.233,2716400.512,612.400,610.200&#10;2,672385.233,2716520.512,612.900,610.000"></textarea>' +
+      '<div class="grid2" style="margin-top:10px">' +
+      '<div><label class="f" for="tr-b">عرض القاع (م)</label><input id="tr-b" type="number" step="0.01" value="1.00"></div>' +
+      '<div><label class="f" for="tr-m">ميل الجوانب (أفقي : رأسي)</label><input id="tr-m" type="number" step="0.05" value="0.50"></div>' +
+      '<div><label class="f" for="tr-t">سمك الفرشة (م)</label><input id="tr-t" type="number" step="0.01" value="0.20"></div>' +
+      '<div><label class="f" for="tr-d">القطر الخارجي للماسورة (م)</label><input id="tr-d" type="number" step="0.01" value="0.60"></div>' +
+      '</div>' +
+      '<div class="row" style="margin-top:10px"><button id="tr-run">احسب الكميات</button></div>' +
+      '</div><div id="tr-out"></div>';
+  }
+  function run() {
+    var t = A.P.readTable(A.$('#tr-text').value || '');
+    var axis = [];
+    t.rows.forEach(function (c, i) {
+      var no = String(c[0] || (i + 1)).trim();
+      var E = A.P.num(c[1]), N = A.P.num(c[2]), z = A.P.num(c[3]), il = A.P.num(c[4]);
+      if ([E, N, z, il].every(isFinite)) axis.push({ no: no, E: E, N: N, z: z, il: il });
+    });
+    if (axis.length < 2) { A.msg(A.$('#tr-out'), 'أدخل نقطتين على الأقل (شرقي، شمالي، منسوب الأرض، منسوب القاع)', 'err'); return; }
+    var p = { b: parseFloat(A.$('#tr-b').value) || 0, m: parseFloat(A.$('#tr-m').value) || 0, t: parseFloat(A.$('#tr-t').value) || 0, D: parseFloat(A.$('#tr-d').value) || 0 };
+    var r = CALC.trench(axis, p);
+    var name = A.$('#tr-name').value || 'خندق';
+    A.$('#tr-out').innerHTML = '<div class="card"><h2>النتيجة</h2>' +
+      '<div class="kpis">' +
+      '<div class="kpi"><b>' + A.fmt(r.total.len, 2) + '</b><span>طول المحور (م)</span></div>' +
+      '<div class="kpi"><b>' + A.fmt(r.total.cut, 3) + '</b><span>حفر (م³)</span></div>' +
+      '<div class="kpi"><b>' + A.fmt(r.total.bedding, 3) + '</b><span>فرشة (م³)</span></div>' +
+      '<div class="kpi"><b>' + A.fmt(r.total.pipe, 3) + '</b><span>حجم الماسورة (م³)</span></div>' +
+      '<div class="kpi"><b>' + A.fmt(r.total.backfill, 3) + '</b><span>ردم (م³)</span></div></div>' +
+      '<p class="small muted">الحفر = مساحة المقطع (b·d + m·d²) × الطول · الردم = الحفر − الفرشة − الماسورة · العمق = منسوب الأرض − منسوب القاع.</p>' +
+      '<canvas id="tr-prof"></canvas>' +
+      '<div class="row" style="margin-top:12px"><button class="accent" id="tr-xlsx">Excel</button><button class="line" id="tr-pdf">PDF / طباعة</button></div>' +
+      '</div><div class="card"><h2>المحطات</h2><div class="scroll"><table><thead><tr><th>من</th><th>إلى</th><th class="num">الطول</th><th class="num">العمق (بداية)</th><th class="num">حفر</th><th class="num">فرشة</th><th class="num">ماسورة</th><th class="num">ردم</th></tr></thead><tbody>' +
+      r.rows.map(function (x) {
+        return '<tr><td>' + A.esc(x.from) + '</td><td>' + A.esc(x.to) + '</td><td class="num">' + A.fmt(x.len, 2) + '</td><td class="num">' + A.fmt(x.depthA, 2) + '</td><td class="num">' + A.fmt(x.cut, 2) + '</td><td class="num">' + A.fmt(x.bedding, 2) + '</td><td class="num">' + A.fmt(x.pipe, 2) + '</td><td class="num">' + A.fmt(x.backfill, 2) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+    drawProfile(A.$('#tr-prof'), axis, r);
+    var rows = [['من', 'إلى', 'الطول م', 'عمق البداية', 'عمق النهاية', 'حفر م³', 'فرشة م³', 'ماسورة م³', 'ردم م³']]
+      .concat(r.rows.map(function (x) { return [x.from, x.to, +x.len.toFixed(3), +x.depthA.toFixed(3), +x.depthB.toFixed(3), +x.cut.toFixed(3), +x.bedding.toFixed(3), +x.pipe.toFixed(3), +x.backfill.toFixed(3)]; }));
+    rows.push([], ['الإجمالي', '', +r.total.len.toFixed(3), '', '', +r.total.cut.toFixed(3), +r.total.bedding.toFixed(3), +r.total.pipe.toFixed(3), +r.total.backfill.toFixed(3)]);
+    A.$('#tr-xlsx').onclick = function () { A.download(A.EXP.xlsx([{ name: 'الخندق', rows: rows }]), 'trench-' + A.stamp() + '.xlsx'); };
+    A.$('#tr-pdf').onclick = function () { window.print(); };
+    A.addDoc('trench', 'خندق — ' + name, A.fmt(r.total.cut, 2) + ' م³ حفر', { cut: r.total.cut });
+  }
+  function drawProfile(cv, axis, r) {
+    var w = cv.clientWidth || 600, h = 280;
+    cv.width = w * (window.devicePixelRatio || 1); cv.height = h * (window.devicePixelRatio || 1);
+    cv.style.height = h + 'px';
+    var c = cv.getContext('2d');
+    c.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+    c.clearRect(0, 0, w, h);
+    var pad = 34, chain = [0];
+    for (var i = 1; i < axis.length; i++) chain.push(chain[i - 1] + Math.hypot(axis[i].E - axis[i - 1].E, axis[i].N - axis[i - 1].N));
+    var L = chain[chain.length - 1] || 1;
+    var zs = axis.map(function (p) { return p.z; }).concat(axis.map(function (p) { return p.il; }));
+    var zmin = Math.min.apply(null, zs), zmax = Math.max.apply(null, zs), dz = (zmax - zmin) || 1;
+    function X(ch) { return pad + ch / L * (w - pad - 12); }
+    function Y(z) { return h - pad + 6 - (z - zmin) / dz * (h - pad - 20); }
+    c.strokeStyle = '#c9d6d1'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(pad, Y(zmin)); c.lineTo(w - 12, Y(zmin)); c.stroke();
+    c.fillStyle = '#41524e'; c.font = '11px sans-serif';
+    c.fillText('منسوب', 2, Y(zmin) - 6);
+    c.fillText('المسافة (م)', w - 90, h - 8);
+    c.strokeStyle = '#1c6b46'; c.lineWidth = 2; c.beginPath();
+    axis.forEach(function (p, i) { var x = X(chain[i]), y = Y(p.z); i ? c.lineTo(x, y) : c.moveTo(x, y); });
+    c.stroke();
+    c.strokeStyle = '#145663'; c.beginPath();
+    axis.forEach(function (p, i) { var x = X(chain[i]), y = Y(p.il); i ? c.lineTo(x, y) : c.moveTo(x, y); });
+    c.stroke();
+    axis.forEach(function (p, i) {
+      c.fillStyle = '#0f3f4a'; c.fillRect(X(chain[i]) - 1.5, Y(p.z) - 1.5, 3, 3);
+      c.fillText(String(p.no), X(chain[i]) - 4, Y(p.z) - 6);
+    });
+    c.fillStyle = '#1c6b46'; c.fillText('الأرض', w - 70, 16);
+    c.fillStyle = '#145663'; c.fillText('القاع', w - 70, 32);
+  }
+  window.VIEWS = window.VIEWS || {};
+  window.VIEWS.trn = {
+    html: html,
+    mount: function () {
+      A.$('#tr-file').addEventListener('change', function () { A.readFile(this.files[0], function (t) { A.$('#tr-text').value = t; }); });
+      A.$('#tr-run').addEventListener('click', run);
+    }
+  };
+})();
+
+/* ===== العرض: المقاطع العرضية ===== */
+(function () {
+  var A = window.APP, CALC = A.CALC;
+  function html() {
+    return '<div class="card"><h2>كميات المقاطع العرضية</h2>' +
+      '<p class="hint">صف لكل نقطة: المحطة، السطح (EG للأرض أو FG للتصميم)، الإزاحة، المنسوب. المساحات دقيقة في كل مقطع، والحجم بطريقة متوسط المقطعين، والمنشورية (سمبسون) عند تساوي التباعد.</p>' +
+      '<div class="row"><div><label class="f" for="xs-file">ملف المقاطع (CSV/TXT)</label><input id="xs-file" type="file" accept=".csv,.txt"></div>' +
+      '<div><label class="f" for="xs-name">اسم الحساب</label><input id="xs-name" type="text" placeholder="طريق خدمة"></div></div>' +
+      '<label class="f" for="xs-text">المقاطع</label>' +
+      '<textarea id="xs-text" placeholder="0,EG,-5,100.000&#10;0,EG,5,100.000&#10;0,FG,-5,98.000&#10;0,FG,5,98.000"></textarea>' +
+      '<div class="row" style="margin-top:10px"><button id="xs-run">احسب الكميات</button><button class="line" id="xs-sample">مثال</button></div>' +
+      '</div><div id="xs-out"></div>';
+  }
+  function sample() {
+    var rows = [];
+    for (var st = 0; st <= 40; st += 10) {
+      rows.push([st, 'EG', -6, (100 + Math.sin(st / 10) * 0.3).toFixed(3)].join(','));
+      rows.push([st, 'EG', 0, (99.8 + Math.sin(st / 10) * 0.2).toFixed(3)].join(','));
+      rows.push([st, 'EG', 6, (100.2 + Math.sin(st / 10) * 0.3).toFixed(3)].join(','));
+      rows.push([st, 'FG', -6, '99.000'].join(','));
+      rows.push([st, 'FG', 0, '99.000'].join(','));
+      rows.push([st, 'FG', 6, '99.000'].join(','));
+    }
+    return rows.join('\n');
+  }
+  function run() {
+    var t = A.P.readTable(A.$('#xs-text').value || '');
+    var rows = [];
+    t.rows.forEach(function (c) {
+      var st = A.P.num(c[0]), off = A.P.num(c[2]), z = A.P.num(c[3]);
+      var sf = String(c[1] || '').trim().toUpperCase();
+      if (!isFinite(st) || !isFinite(off) || !isFinite(z)) return;
+      if (sf === 'FG' || sf === 'DESIGN' || sf === 'تصميم') rows.push({ station: st, surface: 'FG', offset: off, z: z });
+      else rows.push({ station: st, surface: 'EG', offset: off, z: z });
+    });
+    if (!rows.length) { A.msg(A.$('#xs-out'), 'لا توجد صفوف صالحة', 'err'); return; }
+    var secs = CALC.parseXsecRows(rows);
+    if (secs.length < 2) { A.msg(A.$('#xs-out'), 'يلزم مقطعان على الأقل', 'err'); return; }
+    var r;
+    try { r = CALC.xsecVolumes(secs); } catch (e) { A.msg(A.$('#xs-out'), e.message, 'err'); return; }
+    A.$('#xs-out').innerHTML = '<div class="card"><h2>النتيجة</h2>' +
+      '<div class="kpis"><div class="kpi"><b>' + secs.length + '</b><span>مقطع</span></div>' +
+      '<div class="kpi"><b>' + A.fmt(r.length, 2) + '</b><span>الطول (م)</span></div>' +
+      '<div class="kpi"><b>' + A.fmt(r.total.cut, 2) + '</b><span>حفر (م³)</span></div>' +
+      '<div class="kpi"><b>' + A.fmt(r.total.fill, 2) + '</b><span>ردم (م³)</span></div>' +
+      '<div class="kpi"><b>' + A.fmt(r.total.net, 2) + '</b><span>الصافي (م³)</span></div></div>' +
+      (r.prism ? '<p class="small muted">المنشورية (سمبسون): حفر ' + A.fmt(r.prism.cut, 2) + ' · ردم ' + A.fmt(r.prism.fill, 2) + '</p>' : '<p class="small muted">الطريقة المنشورية غير معروضة: ' + A.esc(r.prismWhy || '') + '</p>') +
+      '<div class="row" style="margin-top:10px"><button class="accent" id="xs-xlsx">Excel</button><button class="line" id="xs-pdf">PDF / طباعة</button></div>' +
+      '</div><div class="card"><h2>المقاطع</h2><div class="scroll"><table><thead><tr><th class="num">المحطة</th><th class="num">حفر م²</th><th class="num">ردم م²</th><th class="num">المسافة</th><th class="num">حجم حفر</th><th class="num">حجم ردم</th><th class="num">تراكمي حفر</th><th class="num">تراكمي ردم</th></tr></thead><tbody>' +
+      r.rows.map(function (x) {
+        return '<tr><td class="num">' + A.fmt(x.station, 2) + '</td><td class="num">' + A.fmt(x.cut, 3) + '</td><td class="num">' + A.fmt(x.fill, 3) + '</td><td class="num">' + (x.L == null ? '—' : A.fmt(x.L, 2)) + '</td><td class="num">' + A.fmt(x.vCut, 3) + '</td><td class="num">' + A.fmt(x.vFill, 3) + '</td><td class="num">' + A.fmt(x.cumCut, 3) + '</td><td class="num">' + A.fmt(x.cumFill, 3) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+    var rowsOut = [['المحطة', 'حفر م²', 'ردم م²', 'المسافة', 'حجم حفر', 'حجم ردم', 'تراكمي حفر', 'تراكمي ردم']]
+      .concat(r.rows.map(function (x) { return [x.station, +x.cut.toFixed(3), +x.fill.toFixed(3), x.L == null ? '' : +x.L.toFixed(3), +x.vCut.toFixed(3), +x.vFill.toFixed(3), +x.cumCut.toFixed(3), +x.cumFill.toFixed(3)]; }));
+    A.$('#xs-xlsx').onclick = function () { A.download(A.EXP.xlsx([{ name: 'المقاطع', rows: rowsOut }]), 'sections-' + A.stamp() + '.xlsx'); };
+    A.$('#xs-pdf').onclick = function () { window.print(); };
+    A.addDoc('xsec', 'مقاطع — ' + (A.$('#xs-name').value || ''), A.fmt(r.total.cut, 2) + ' م³ حفر', { cut: r.total.cut, fill: r.total.fill });
+  }
+  window.VIEWS = window.VIEWS || {};
+  window.VIEWS.xsec = {
+    html: html,
+    mount: function () {
+      A.$('#xs-file').addEventListener('change', function () { A.readFile(this.files[0], function (t) { A.$('#xs-text').value = t; }); });
+      A.$('#xs-sample').addEventListener('click', function () { A.$('#xs-text').value = sample(); });
+      A.$('#xs-run').addEventListener('click', run);
+    }
+  };
+})();
+
+/* ===== العرض: الأدوات (اتجاهات، تقاطعات، مضلع) ===== */
+(function () {
+  var A = window.APP, COGO = A.COGO, CRS = A.CRS;
+  var tab = 'inv';
+  function html() {
+    return '<div class="card"><h2>الأدوات</h2>' +
+      '<div class="chips" id="cg-tabs">' +
+      chip('inv', 'المسافة والاتجاه') + chip('pol', 'نقطة من اتجاه ومسافة') + chip('trv', 'المضلع وضبطه') +
+      chip('int', 'التقاطع الأمامي') + chip('res', 'التقاطع الخلفي') + '</div>' +
+      '<div id="cg-body"></div></div>';
+  }
+  function chip(k, t) { return '<div class="chip' + (k === tab ? ' on' : '') + '" data-t="' + k + '">' + t + '</div>'; }
+  function pt(txt, label) {
+    var t = String(txt || '').trim();
+    var parts = t.split(/[,;]+/).map(function (s) { return A.P.num(s); });
+    if (parts.length >= 2 && parts.every(isFinite)) return { E: parts[0], N: parts[1], label: t };
+    throw new Error('النقطة «' + label + '»: اكتب الشرقي ثم الشمالي مفصولين بفاصلة');
+  }
+  function body() {
+    if (tab === 'inv') {
+      A.$('#cg-body').innerHTML = '<div class="grid2">' +
+        '<div><label class="f" for="cg-a">من النقطة (E, N)</label><input id="cg-a" type="text" placeholder="672300.250, 2716400.100"></div>' +
+        '<div><label class="f" for="cg-b">إلى النقطة (E, N)</label><input id="cg-b" type="text" placeholder="672410.000, 2716455.500"></div></div>' +
+        '<div class="row" style="margin-top:10px"><button id="cg-go">احسب</button></div><div id="cg-out"></div>';
+      A.$('#cg-go').onclick = function () {
+        try {
+          var a = pt(A.$('#cg-a').value, 'البداية'), b = pt(A.$('#cg-b').value, 'النهاية');
+          var r = COGO.inverse(a, b);
+          A.$('#cg-out').innerHTML = tbl([['المسافة الأفقية (م)', A.fmt(r.dist, 3)], ['الاتجاه', CRS.dms(r.az, 2) + ' (' + A.fmt(r.az, 6) + '°)'],
+            ['الاتجاه العكسي', CRS.dms(r.back, 2)], ['ΔE (م)', A.fmt(r.dE, 3)], ['ΔN (م)', A.fmt(r.dN, 3)]]);
+        } catch (e) { A.msg(A.$('#cg-out'), e.message, 'err'); }
+      };
+    } else if (tab === 'pol') {
+      A.$('#cg-body').innerHTML = '<div class="grid2">' +
+        '<div><label class="f" for="cg-pa">من النقطة (E, N)</label><input id="cg-pa" type="text" placeholder="672300.250, 2716400.100"></div>' +
+        '<div><label class="f" for="cg-paz">الاتجاه (من الشمال)</label><input id="cg-paz" type="text" placeholder="63.2161 أو 63 12 57.98"></div>' +
+        '<div><label class="f" for="cg-pd">المسافة (م)</label><input id="cg-pd" type="number" step="0.001" placeholder="122.94"></div></div>' +
+        '<div class="row" style="margin-top:10px"><button id="cg-go">احسب النقطة</button></div><div id="cg-out"></div>';
+      A.$('#cg-go').onclick = function () {
+        try {
+          var a = pt(A.$('#cg-pa').value, 'البداية');
+          var az = CRS.parseAngle(A.$('#cg-paz').value), d = parseFloat(A.$('#cg-pd').value);
+          if (!isFinite(az) || !isFinite(d)) throw new Error('أدخل الاتجاه والمسافة');
+          var q = COGO.polar(a, az, d);
+          A.$('#cg-out').innerHTML = tbl([['الشرقي E', A.fmt(q.E, 3)], ['الشمالي N', A.fmt(q.N, 3)]]);
+        } catch (e) { A.msg(A.$('#cg-out'), e.message, 'err'); }
+      };
+    } else if (tab === 'trv') {
+      A.$('#cg-body').innerHTML = '<div class="chips" id="cg-tmode"><div class="chip on" data-tm="az">بالاتجاهات</div><div class="chip" data-tm="ang">بالزوايا المقيسة</div></div>' +
+        '<div class="grid2">' +
+        '<div><label class="f" for="cg-s">نقطة البداية (E, N)</label><input id="cg-s" type="text" placeholder="672300.250, 2716400.100"></div>' +
+        '<div><label class="f" for="cg-az0">اتجاه الضلع الأول</label><input id="cg-az0" type="text" placeholder="90 00 00"></div></div>' +
+        '<label class="f" for="cg-legs" id="cg-legs-l">الأضلاع: سطر لكل ضلع (الاتجاه، المسافة)</label>' +
+        '<textarea id="cg-legs" placeholder="90.0000, 50.000&#10;180.0000, 40.000&#10;270.0000, 50.000&#10;0.0000, 40.000"></textarea>' +
+        '<div class="row" style="margin-top:10px"><button id="cg-go">احسب واضبط</button></div><div id="cg-out"></div>';
+      var tmode = 'az';
+      A.$$('#cg-tmode .chip').forEach(function (c) {
+        c.addEventListener('click', function () {
+          tmode = c.getAttribute('data-tm');
+          A.$$('#cg-tmode .chip').forEach(function (x) { x.classList.remove('on'); });
+          c.classList.add('on');
+          A.$('#cg-legs-l').textContent = tmode === 'az' ? 'الأضلاع: سطر لكل ضلع (الاتجاه، المسافة)' : 'المحطات: سطر لكل ضلع (الزاوية عند المحطة، المسافة)';
+          A.$('#cg-legs').placeholder = tmode === 'az' ? '90.0000, 50.000' : '90.0000, 50.000';
+        });
+      });
+      A.$('#cg-go').onclick = function () {
+        try {
+          var s = pt(A.$('#cg-s').value, 'البداية');
+          var legs = [];
+          A.P.readTable(A.$('#cg-legs').value || '').rows.forEach(function (c) {
+            var az = CRS.parseAngle(c[0]), d = A.P.num(c[1]);
+            if (isFinite(az) && isFinite(d)) legs.push({ az: az, angle: az, dist: d });
+          });
+          if (legs.length < 2) throw new Error('أدخل ضلعين على الأقل');
+          var az0 = CRS.parseAngle(A.$('#cg-az0').value);
+          var r = COGO.traverse(s, legs, tmode === 'az' ? { mode: 'azimuths' } : { mode: 'angles', firstAz: isFinite(az0) ? az0 : 0, interior: true });
+          A.$('#cg-out').innerHTML = '<div class="kpis"><div class="kpi"><b>' + A.fmt(r.closure.linear, 4) + '</b><span>خطأ الإغلاق (م)</span></div>' +
+            '<div class="kpi"><b>' + A.fmt(r.closure.sumDist, 2) + '</b><span>مجموع الأطوال</span></div>' +
+            '<div class="kpi"><b>' + (isFinite(r.closure.rel) ? '1 : ' + A.fmt(r.closure.rel, 0) : '—') + '</b><span>الدقة النسبية</span></div>' +
+            '<div class="kpi"><b>' + (r.area != null ? A.fmt(r.area, 2) : '—') + '</b><span>المساحة (م²)</span></div></div>' +
+            '<div class="scroll"><table><thead><tr><th>الضلع</th><th class="num">الاتجاه</th><th class="num">المسافة</th><th class="num">تصحيح E</th><th class="num">تصحيح N</th></tr></thead><tbody>' +
+            r.rows.map(function (x) { return '<tr><td>' + x.no + '</td><td class="num">' + CRS.dms(x.az, 2) + '</td><td class="num">' + A.fmt(x.dist, 3) + '</td><td class="num">' + A.fmt(x.cE, 4) + '</td><td class="num">' + A.fmt(x.cN, 4) + '</td></tr>'; }).join('') +
+            '</tbody></table></div>' +
+            (r.misclose != null ? '<p class="small muted">مجموع الزوايا ' + A.fmt(r.sumAngles, 4) + '° · النظري ' + A.fmt(r.theoretical, 2) + '° · الخطأ الزاوي ' + A.fmt(r.misclose, 4) + '″ موزّع بالتساوي (' + A.fmt(r.corrPerAngle, 4) + '° لكل زاوية).</p>' : '') +
+            '<p class="small muted">الضبط بطريقة Bowditch (قاعدة البوصلة).</p>';
+        } catch (e) { A.msg(A.$('#cg-out'), e.message, 'err'); }
+      };
+    } else if (tab === 'int') {
+      A.$('#cg-body').innerHTML = '<div class="grid2">' +
+        '<div><label class="f" for="cg-A">النقطة A (E, N)</label><input id="cg-A" type="text" placeholder="672300.250, 2716400.100"></div>' +
+        '<div><label class="f" for="cg-B">النقطة B (E, N)</label><input id="cg-B" type="text" placeholder="672410.000, 2716455.500"></div>' +
+        '<div><label class="f" for="cg-a1">الاتجاه من A إلى النقطة</label><input id="cg-a1" type="text" placeholder="45 30 00"></div>' +
+        '<div><label class="f" for="cg-a2">الاتجاه من B إلى النقطة</label><input id="cg-a2" type="text" placeholder="330 00 00"></div></div>' +
+        '<div class="row" style="margin-top:10px"><button id="cg-go">احسب نقطة التقاطع</button></div><div id="cg-out"></div>';
+      A.$('#cg-go').onclick = function () {
+        try {
+          var a = pt(A.$('#cg-A').value, 'A'), b = pt(A.$('#cg-B').value, 'B');
+          var az1 = CRS.parseAngle(A.$('#cg-a1').value), az2 = CRS.parseAngle(A.$('#cg-a2').value);
+          if (!isFinite(az1) || !isFinite(az2)) throw new Error('أدخل الاتجاهين');
+          var r = COGO.forwardAz(a, az1, b, az2);
+          A.$('#cg-out').innerHTML = tbl([['الشرقي E', A.fmt(r.P.E, 3)], ['الشمالي N', A.fmt(r.P.N, 3)],
+            ['المسافة من A', A.fmt(r.distA, 3)], ['المسافة من B', A.fmt(r.distB, 3)],
+            ['زاوية التقاطع عند النقطة', A.fmt(r.gamma, 3) + '°']]) +
+            (r.gamma < 20 ? '<div class="msg warn">زاوية التقاطع أقل من 20° — تقاطع ضعيف والخطأ يتضخم.</div>' : '');
+        } catch (e) { A.msg(A.$('#cg-out'), e.message, 'err'); }
+      };
+    } else {
+      A.$('#cg-body').innerHTML = '<label class="f" for="cg-r">النقاط المعلومة والقراءات: سطر لكل نقطة (الشرقي، الشمالي، القراءة)</label>' +
+        '<textarea id="cg-r" placeholder="672300.250, 2716400.100, 0.0000&#10;672410.000, 2716455.500, 275.1234&#10;672350.000, 2716500.000, 180.5000"></textarea>' +
+        '<p class="small muted">القراءة بالدرجات العشرية أو DMS. التوجيه مجهول فلا تلزم قراءة صفرية. الحل بالمربعات الصغرى (3 نقاط أو أكثر).</p>' +
+        '<div class="row" style="margin-top:10px"><button id="cg-go">احسب موقع المحطة</button></div><div id="cg-out"></div>';
+      A.$('#cg-go').onclick = function () {
+        try {
+          var pts = [];
+          A.P.readTable(A.$('#cg-r').value || '').rows.forEach(function (c, i) {
+            var E = A.P.num(c[0]), N = A.P.num(c[1]), obs = CRS.parseAngle(c[2]);
+            if ([E, N, obs].every(isFinite)) pts.push({ no: String(i + 1), E: E, N: N, obs: obs });
+          });
+          if (pts.length < 3) throw new Error('أدخل 3 نقاط على الأقل');
+          var r = COGO.resection(pts);
+          A.$('#cg-out').innerHTML = tbl([['الشرقي E', A.fmt(r.P.E, 3)], ['الشمالي N', A.fmt(r.P.N, 3)],
+            ['التوجيه', A.fmt(r.ori, 6) + '°'], ['جذر متوسط البواقي', A.fmt(r.rms, 4) + '°']]) +
+            (r.warn ? '<div class="msg warn">' + A.esc(r.warn) + '</div>' : '');
+        } catch (e) { A.msg(A.$('#cg-out'), e.message, 'err'); }
+      };
+    }
+  }
+  function tbl(rows) {
+    return '<div class="card" style="margin-top:10px;background:#f7faf8"><table><tbody>' +
+      rows.map(function (r) { return '<tr><th style="width:50%">' + r[0] + '</th><td class="num">' + A.esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  }
+  window.VIEWS = window.VIEWS || {};
+  window.VIEWS.cogo = {
+    html: html,
+    mount: function () {
+      A.$$('#cg-tabs .chip').forEach(function (c) {
+        c.addEventListener('click', function () {
+          tab = c.getAttribute('data-t');
+          A.$$('#cg-tabs .chip').forEach(function (x) { x.classList.remove('on'); });
+          c.classList.add('on');
+          body();
+        });
+      });
+      body();
+    }
+  };
+})();
+
+/* ===== العرض: تقسيم الأراضي ===== */
+(function () {
+  var A = window.APP, CALC = A.CALC, TIN = A.TIN;
+  function html() {
+    return '<div class="card"><h2>تقسيم الأراضي</h2>' +
+      '<p class="hint">قسّم القطعة إلى أجزاء متساوية أو بمساحات تحددها، بخطوط موازية لاتجاه تختاره. المساحات تُحسب على الشكل نفسه.</p>' +
+      '<label class="f" for="sb-text">أركان القطعة (شرقي، شمالي) — رقم اختياري أولًا</label>' +
+      '<textarea id="sb-text" placeholder="1,672300.233,2716400.512&#10;2,672470.233,2716400.512&#10;3,672470.233,2716560.512&#10;4,672300.233,2716560.512"></textarea>' +
+      '<div class="grid2" style="margin-top:10px">' +
+      '<div><label class="f" for="sb-n">عدد الأجزاء</label><input id="sb-n" type="number" min="2" step="1" value="3"></div>' +
+      '<div><label class="f" for="sb-az">اتجاه خطوط التقسيم (اختياري)</label><input id="sb-az" type="text" placeholder="اتركه فارغًا لأطول ضلع"></div>' +
+      '</div>' +
+      '<label class="f" for="sb-areas">أو مساحات الأجزاء (م²) مفصولة بفاصلة — تتجاوز عدد الأجزاء</label>' +
+      '<input id="sb-areas" type="text" placeholder="400, 600, 800">' +
+      '<div class="row" style="margin-top:10px"><button id="sb-run">قسّم</button></div>' +
+      '</div><div id="sb-out"></div>';
+  }
+  function poly(text) {
+    var pts = [];
+    A.P.readTable(text || '').rows.forEach(function (c, i) {
+      var a = A.P.num(c[0]), b = A.P.num(c[1]), d = A.P.num(c[2]);
+      if (isFinite(d)) pts.push({ no: String(c[0]), E: a, N: b }); else if (isFinite(a) && isFinite(b)) pts.push({ no: String(i + 1), E: a, N: b });
+    });
+    return pts;
+  }
+  function run() {
+    var P0 = poly(A.$('#sb-text').value);
+    if (P0.length < 3) { A.msg(A.$('#sb-out'), 'أدخل 3 أركان على الأقل', 'err'); return; }
+    var total = CALC.polygonArea(P0);
+    var areasInput = A.$('#sb-areas').value.trim();
+    var targets;
+    if (areasInput) {
+      targets = areasInput.split(/[,،]+/).map(function (s) { return parseFloat(A.P.num(s)); }).filter(function (v) { return isFinite(v) && v > 0; });
+      if (!targets.length) { A.msg(A.$('#sb-out'), 'أدخل مساحات صحيحة', 'err'); return; }
+      var sum = targets.reduce(function (a, b) { return a + b; }, 0);
+      if (sum > total + 1e-6) { A.msg(A.$('#sb-out'), 'مجموع المساحات (' + A.fmt(sum, 2) + ') أكبر من مساحة القطعة (' + A.fmt(total, 2) + ')', 'err'); return; }
+    } else {
+      var n = Math.max(2, Math.min(50, parseInt(A.$('#sb-n').value, 10) || 2));
+      targets = [];
+      for (var i = 0; i < n; i++) targets.push(total / n);
+    }
+    var az = A.$('#sb-az').value.trim() ? A.CRS.parseAngle(A.$('#sb-az').value) : null;
+    if (az == null) {
+      var best = 0, bestLen = -1;
+      for (var j = 0; j < P0.length; j++) {
+        var a = P0[j], b = P0[(j + 1) % P0.length];
+        var L = Math.hypot(b.E - a.E, b.N - a.N);
+        if (L > bestLen) { bestLen = L; best = CALC.azimuth(a, b); }
+      }
+      az = best;
+    }
+    var dirE = Math.sin(az * Math.PI / 180), dirN = Math.cos(az * Math.PI / 180);
+    var proj = P0.map(function (p) { return p.E * dirE + p.N * dirN; });
+    var tmin = Math.min.apply(null, proj), tmax = Math.max.apply(null, proj);
+    function clipAt(t) {
+      var f = { a: -dirE, b: -dirN, c: t };
+      return TIN.clipHalf(P0.map(function (p) { return { x: p.E, y: p.N }; }), f, true);
+    }
+    function areaAt(t) { var c = clipAt(t); return c.length < 3 ? 0 : TIN.polyArea(c); }
+    var parts = [], acc = 0, cuts = [];
+    for (var k = 0; k < targets.length; k++) {
+      acc += targets[k];
+      var lo = tmin, hi = tmax;
+      for (var it = 0; it < 60; it++) {
+        var mid = (lo + hi) / 2;
+        if (areaAt(mid) < acc) lo = mid; else hi = mid;
+      }
+      cuts.push(hi);
+    }
+    var prev = tmin;
+    for (var m = 0; m < cuts.length; m++) {
+      var t = cuts[m];
+      var fPrev = { a: dirE, b: dirN, c: -prev };
+      var fT = { a: -dirE, b: -dirN, c: t };
+      var ring = TIN.clipHalf(TIN.clipHalf(P0.map(function (p) { return { x: p.E, y: p.N }; }), fPrev, true), fT, true);
+      var ar = ring.length >= 3 ? TIN.polyArea(ring) : 0;
+      parts.push({ no: m + 1, target: targets[m], area: ar, poly: ring });
+      prev = t;
+    }
+    var rows = [['الجزء', 'المساحة المستهدفة م²', 'المساحة المحسوبة م²', 'فدان', 'قيراط', 'سهم']];
+    parts.forEach(function (p) {
+      var f = CALC.toFQS(p.area);
+      rows.push([p.no, +p.target.toFixed(2), +p.area.toFixed(2), f.feddan, f.qirat, +f.sahm.toFixed(2)]);
+    });
+    A.$('#sb-out').innerHTML = '<div class="card"><h2>الأجزاء</h2>' +
+      '<div class="kpis"><div class="kpi"><b>' + A.fmt(total, 2) + '</b><span>مساحة القطعة (م²)</span></div>' +
+      '<div class="kpi"><b>' + parts.length + '</b><span>عدد الأجزاء</span></div>' +
+      '<div class="kpi"><b>' + A.CRS.dms(az, 2) + '</b><span>اتجاه خطوط التقسيم</span></div></div>' +
+      '<canvas id="sb-map"></canvas>' +
+      '<div class="row" style="margin-top:12px"><button class="accent" id="sb-xlsx">Excel</button><button class="line" id="sb-dxf">DXF</button></div>' +
+      '</div><div class="card"><div class="scroll"><table><thead>' + rows[0].map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.slice(1).map(function (r) { return '<tr>' + r.map(function (v, i) { return '<td class="' + (i ? 'num' : '') + '">' + A.esc(v) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></div><p class="small muted">التقسيم بخطوط موازية للاتجاه المختار. راجع الأجزاء على الطبيعة قبل الاعتماد.</p></div>';
+    var cv = A.$('#sb-map');
+    A.drawPoints(cv, P0.map(function (p) { return { E: p.E, N: p.N }; }), { poly: P0, height: 300 });
+    var ctx = cv.getContext('2d');
+    parts.forEach(function (p, i) {
+      if (p.poly.length < 3) return;
+      var minE = Math.min.apply(null, P0.map(function (q) { return q.E; })), maxE = Math.max.apply(null, P0.map(function (q) { return q.E; }));
+      var minN = Math.min.apply(null, P0.map(function (q) { return q.N; })), maxN = Math.max.apply(null, P0.map(function (q) { return q.N; }));
+      var w = cv.clientWidth, h = 300, pad = 18;
+      var s = Math.min((w - 2 * pad) / ((maxE - minE) || 1), (h - 2 * pad) / ((maxN - minN) || 1));
+      var ox = pad + ((w - 2 * pad) - (maxE - minE) * s) / 2, oy = pad + ((h - 2 * pad) - (maxN - minN) * s) / 2;
+      ctx.beginPath();
+      p.poly.forEach(function (q, j) {
+        var X = ox + (q.x - minE) * s, Y = h - oy - (q.y - minN) * s;
+        j ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(185,118,31,' + (0.10 + i * 0.06) + ')';
+      ctx.fill();
+      ctx.strokeStyle = '#b9761f'; ctx.lineWidth = 1.4; ctx.stroke();
+    });
+    A.$('#sb-xlsx').onclick = function () { A.download(A.EXP.xlsx([{ name: 'التقسيم', rows: rows }]), 'subdivision-' + A.stamp() + '.xlsx'); };
+    A.$('#sb-dxf').onclick = function () {
+      var ents = [A.EXP.dxfPolyline(P0.map(function (p) { return { x: p.E, y: p.N, z: 0 }; }), 'PARCEL', true)];
+      parts.forEach(function (p) {
+        if (p.poly.length >= 3) ents.push(A.EXP.dxfPolyline(p.poly.map(function (q) { return { x: q.x, y: q.y, z: 0 }; }), 'PARTS', true));
+      });
+      A.download(A.EXP.dxfFile({ layers: [{ name: 'PARCEL', color: 1 }, { name: 'PARTS', color: 3 }], entities: ents }), 'subdivision-' + A.stamp() + '.dxf', 'application/dxf');
+    };
+    A.addDoc('subd', 'تقسيم — ' + parts.length + ' أجزاء', A.fmt(total, 2) + ' م²', { parts: parts.length });
+  }
+  window.VIEWS = window.VIEWS || {};
+  window.VIEWS.subd = { html: html, mount: function () { A.$('#sb-run').addEventListener('click', run); } };
+})();
+
+/* ===== الرئيسية والمشروعات والتقارير والإعدادات ===== */
+(function () {
+  var A = window.APP;
+  window.VIEWS = window.VIEWS || {};
+
+  window.VIEWS.home = {
+    html: function () {
+      var projs = A.db.projects(), docs = A.db.docs();
+      var cards = [
+        ['points', 'معالجة النقط', 'فحص التكرارات والصفوف غير الصالحة وتصدير النقط'],
+        ['crs', 'تحويل الإحداثيات', 'أحزمة مصر ١٩٠٧ و MTM و UTM'],
+        ['vol', 'الحفر والردم', 'سطح TIN مقابل منسوب أو سطح تانٍ'],
+        ['area', 'المساحات', 'فدان وقيراط وسهم'],
+        ['trn', 'الخنادق', 'حفر وفرشة وماسورة وردم'],
+        ['xsec', 'المقاطع العرضية', 'كميات من خطوط الأرض والتصميم'],
+        ['cogo', 'الأدوات', 'اتجاهات وتقاطعات وضبط المضلع'],
+        ['subd', 'تقسيم الأراضي', 'أجزاء متساوية أو بمساحات']
+      ];
+      return '<div class="card"><h2>الأدوات</h2><p class="hint">كل الحساب داخل المتصفح، ولا تُرفع أي ملفات إلى أي خادم.</p>' +
+        '<div class="grid2">' + cards.map(function (c) {
+          return '<a class="card" style="text-decoration:none;color:inherit;margin:0" href="#' + c[0] + '"><b>' + c[1] + '</b><div class="small muted">' + c[2] + '</div></a>';
+        }).join('') + '</div></div>' +
+        '<div class="card"><h2>ملخص</h2><div class="kpis">' +
+        '<div class="kpi"><b>' + A.ar(projs.length) + '</b><span>مشروع محفوظ</span></div>' +
+        '<div class="kpi"><b>' + A.ar(docs.length) + '</b><span>حساب في التقارير</span></div></div>' +
+        '<p class="small muted">البيانات محفوظة في هذا المتصفح على هذا الجهاز فقط. نزّل نسخة احتياطية من «الإعدادات» قبل مسح بيانات المتصفح أو تغيير الجهاز.</p></div>';
+    },
+    mount: function () {}
+  };
+
+  window.VIEWS.projects = {
+    html: function () {
+      var projs = A.db.projects();
+      return '<div class="card"><h2>المشروعات</h2>' +
+        '<p class="hint">كل مشروع يحتفظ بنقاطه لاستخدامها في الكميات والمقاطع دون إعادة الرفع.</p>' +
+        '<div class="row"><div><label class="f" for="pj-name">اسم المشروع</label><input id="pj-name" type="text" placeholder="رفع قطعة"></div>' +
+        '<div><label class="f" for="pj-file">ملف نقاط</label><input id="pj-file" type="file" accept=".csv,.txt"></div></div>' +
+        '<label class="f" for="pj-text">أو الصق النقط مباشرة (رقم، شمالي، شرقي، منسوب)</label>' +
+        '<textarea id="pj-text" placeholder="1,2716400.512,672300.233,612.400"></textarea>' +
+        '<div class="row" style="margin-top:10px"><button id="pj-add">أضف مشروعًا من ملف</button><button class="line" id="pj-add2">أضف من النقط الملصقة</button></div></div>' +
+        '<div class="card"><h2>المحفوظ</h2>' + (projs.length ? '<div class="scroll"><table><thead><tr><th>الاسم</th><th>النقط</th><th>التاريخ</th><th></th></tr></thead><tbody>' +
+          projs.map(function (p, i) {
+            return '<tr><td>' + A.esc(p.name) + '</td><td class="num">' + p.points.length + '</td><td>' + new Date(p.at).toLocaleDateString('ar-EG') + '</td><td><button class="ghost sm" data-del="' + i + '">حذف</button></td></tr>';
+          }).join('') + '</tbody></table></div>' : '<p class="small muted">لا توجد مشروعات بعد.</p>') + '</div>';
+    },
+    mount: function () {
+      A.$('#pj-add').addEventListener('click', function () {
+        var name = A.$('#pj-name').value.trim() || 'مشروع';
+        var f = A.$('#pj-file').files[0];
+        if (!f) { alert('اختر ملف نقاط'); return; }
+        A.readFile(f, function (txt) {
+          var t = A.P.readTable(txt), lay = A.P.guessLayout(t), r = A.P.toPoints(t, lay);
+          if (!r.points.length) { alert('لا توجد نقط صالحة'); return; }
+          A.saveProject({ id: 'p' + Date.now(), name: name, at: new Date().toISOString(), points: r.points, stats: { total: r.points.length } });
+          location.reload();
+        });
+      });
+      A.$('#pj-add2').addEventListener('click', function () {
+        var name = A.$('#pj-name').value.trim() || 'مشروع';
+        var txt = A.$('#pj-text').value.trim();
+        if (!txt) { alert('الصق النقط'); return; }
+        var t = A.P.readTable(txt), lay = A.P.guessLayout(t), r = A.P.toPoints(t, lay);
+        if (!r.points.length) { alert('لا توجد نقط صالحة'); return; }
+        A.saveProject({ id: 'p' + Date.now(), name: name, at: new Date().toISOString(), points: r.points, stats: { total: r.points.length } });
+        location.reload();
+      });
+      A.$$('[data-del]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var i = +b.getAttribute('data-del');
+          var list = A.db.projects();
+          if (!confirm('حذف المشروع «' + list[i].name + '»؟')) return;
+          list.splice(i, 1); A.db.saveProjects(list); location.reload();
+        });
+      });
+    }
+  };
+
+  window.VIEWS.reports = {
+    html: function () {
+      var docs = A.db.docs();
+      return '<div class="card"><h2>التقارير</h2>' +
+        (docs.length ? '<div class="scroll"><table><thead><tr><th>النوع</th><th>العنوان</th><th>الملخص</th><th>التاريخ</th></tr></thead><tbody>' +
+          docs.map(function (d) {
+            return '<tr><td>' + A.esc(kindName(d.kind)) + '</td><td>' + A.esc(d.title) + '</td><td>' + A.esc(d.summary || '') + '</td><td>' + new Date(d.at).toLocaleString('ar-EG') + '</td></tr>';
+          }).join('') + '</tbody></table></div>' : '<p class="small muted">لا توجد حسابات محفوظة.</p>') +
+        '<div class="row" style="margin-top:10px"><button class="line" id="rp-print">طباعة / PDF</button><button class="ghost" id="rp-clear">مسح السجل</button></div></div>';
+    },
+    mount: function () {
+      A.$('#rp-print').addEventListener('click', function () { window.print(); });
+      A.$('#rp-clear').addEventListener('click', function () {
+        if (!confirm('مسح سجل التقارير؟')) return;
+        A.db.saveDocs([]); location.reload();
+      });
+    }
+  };
+  function kindName(k) {
+    return { points: 'نقط', crs: 'إحداثيات', vol: 'كميات', area: 'مساحة', trench: 'خندق', xsec: 'مقاطع', subd: 'تقسيم' }[k] || k;
+  }
+
+  window.VIEWS.prefs = {
+    html: function () {
+      var p = A.db.prefs();
+      return '<div class="card"><h2>الإعدادات</h2>' +
+        '<label class="f">اسم المكتب</label><input type="text" value="' + A.esc(A.OFFICE) + '" disabled>' +
+        '<label class="f">رقم التواصل</label><input type="text" value="' + A.PHONE + '" disabled>' +
+        '<label class="f" for="pf-dec">عدد المنازل العشرية في العرض</label><input id="pf-dec" type="number" min="0" max="6" value="' + p.dec + '">' +
+        '<label class="f" for="pf-tol">حد التكرار الافتراضي (م)</label><input id="pf-tol" type="number" step="0.001" value="' + p.tol + '">' +
+        '<div class="row" style="margin-top:12px"><button id="pf-save">حفظ</button>' +
+        '<button class="line" id="pf-backup">نسخة احتياطية</button>' +
+        '<button class="line" id="pf-restore-btn">استعادة نسخة</button></div>' +
+        '<input id="pf-restore" type="file" accept=".json" class="hidden">' +
+        '<button class="ghost" id="pf-wipe" style="margin-top:10px">مسح كل البيانات من هذا الجهاز</button>' +
+        '<p class="small muted" style="margin-top:10px">النسخة الاحتياطية ملف واحد يحتوي المشروعات والتقارير. الاستعادة تضيف ولا تستبدل.</p>' +
+        '</div>';
+    },
+    mount: function () {
+      A.$('#pf-save').addEventListener('click', function () {
+        A.db.savePrefs({ dec: parseInt(A.$('#pf-dec').value, 10) || 3, tol: parseFloat(A.$('#pf-tol').value) || 0.001 });
+        A.msg(A.$('.card'), 'حُفظت الإعدادات', 'ok');
+      });
+      A.$('#pf-backup').addEventListener('click', function () {
+        var data = { app: 'office-tools', v: 1, at: new Date().toISOString(), projects: A.db.projects(), docs: A.db.docs() };
+        A.download(JSON.stringify(data, null, 1), 'backup-' + A.stamp() + '.json', 'application/json');
+      });
+      A.$('#pf-restore-btn').addEventListener('click', function () { A.$('#pf-restore').click(); });
+      A.$('#pf-restore').addEventListener('change', function () {
+        var f = this.files[0];
+        if (!f) return;
+        A.readFile(f, function (txt) {
+          try {
+            var d = JSON.parse(txt);
+            if (!d || d.app !== 'office-tools') throw new Error('الملف ليس نسخة احتياطية من هذا التطبيق');
+            var projs = A.db.projects(), docs = A.db.docs();
+            (d.projects || []).forEach(function (p) { if (!projs.some(function (q) { return q.id === p.id; })) projs.push(p); });
+            (d.docs || []).forEach(function (p) { if (!docs.some(function (q) { return q.id === p.id; })) docs.push(p); });
+            A.db.saveProjects(projs); A.db.saveDocs(docs);
+            alert('تمت الاستعادة: ' + (d.projects || []).length + ' مشروع');
+            location.reload();
+          } catch (e) { alert(e.message); }
+        });
+      });
+      A.$('#pf-wipe').addEventListener('click', function () {
+        if (!confirm('مسح كل المشروعات والتقارير من هذا الجهاز؟')) return;
+        localStorage.removeItem('it_projects'); localStorage.removeItem('it_docs'); localStorage.removeItem('it_log');
+        location.reload();
+      });
+    }
+  };
+
+  /* ===== التشغيل ===== */
+  function render() {
+    var route = (location.hash || '#home').slice(1) || 'home';
+    if (!window.VIEWS[route]) route = 'home';
+    A.renderTabs(route);
+    var v = window.VIEWS[route];
+    A.$('#view').innerHTML = v.html();
+    try { v.mount(); } catch (e) { A.msg(A.$('#view'), 'خطأ في العرض: ' + e.message, 'err'); }
+    window.scrollTo(0, 0);
+  }
+  A.renderTabs = function (active) {
+    A.$('#tabs').innerHTML = [
+      ['home', 'الرئيسية'], ['points', 'معالجة النقط'], ['crs', 'تحويل الإحداثيات'], ['vol', 'الحفر والردم'],
+      ['area', 'المساحات'], ['trn', 'الخنادق'], ['xsec', 'المقاطع'], ['cogo', 'الأدوات'],
+      ['subd', 'تقسيم الأراضي'], ['projects', 'المشروعات'], ['reports', 'التقارير'], ['prefs', 'الإعدادات']
+    ].map(function (r) {
+      return '<a href="#' + r[0] + '" class="' + (r[0] === active ? 'on' : '') + '">' + r[1] + '</a>';
+    }).join('');
+  };
+  window.addEventListener('hashchange', render);
+  document.addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فين الباء؟</title>
+<style>
+  :root{ --ink:#1b1b1f; --bg:#fdf8ef; --accent:#8a2b06; --line:#d9cfc0; --good:#1f6b3a; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma","Arial",sans-serif;
+    font-size:20px; line-height:1.6;
+  }
+  main{ max-width:760px; margin:0 auto; padding:20px 14px 36px; }
+  h1{ font-size:1.9rem; line-height:1.3; margin:6px 0 4px; text-align:center; }
+  .sub{ margin:0 0 18px; text-align:center; color:#4a4a52; }
+  .wordbox{ background:#fff; border:3px solid var(--line); border-radius:24px;
+            padding:18px 12px; text-align:center; margin:0 0 20px; }
+  .word{ margin:0; font-size:4.6rem; line-height:1.55; font-family:inherit;
+         font-weight:400; letter-spacing:0; }
+  .hl{ color:var(--accent); text-decoration:underline;
+       text-decoration-thickness:0.17em; text-underline-offset:0.30em;
+       text-decoration-skip-ink:none; }
+  .choices{ display:flex; flex-direction:column; gap:14px; }
+  .choice{
+    font-family:inherit; font-size:1.5rem; font-weight:400; color:var(--ink);
+    background:#fff; border:3px solid #2a2a33; border-radius:18px;
+    min-height:78px; padding:12px 18px; cursor:pointer; width:100%;
+  }
+  .choice:hover:not(:disabled){ background:#f2ece1; }
+  .choice:disabled{ opacity:.5; cursor:default; }
+  .feedback{ min-height:4.4em; margin:18px 0 6px; padding:12px 16px;
+             background:#fff; border:2px dashed var(--line); border-radius:16px;
+             font-size:1.1rem; }
+  .feedback.good{ border-style:solid; border-color:var(--good); }
+  .actions{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:8px; }
+  .ghost{ font-family:inherit; font-size:1.1rem; color:var(--ink); background:#efe7d8;
+          border:3px solid #2a2a33; border-radius:16px; min-height:60px; padding:10px 20px; cursor:pointer; }
+  .ghost:hover{ background:#e4d9c4; }
+  :focus-visible{ outline:5px solid #0b4f8a; outline-offset:4px; }
+  @media (min-width:560px){
+    .choices{ flex-direction:row; }
+    .choice{ flex:1 1 0; }
+  }
+  @media (max-width:400px){
+    .word{ font-size:3.9rem; }
+    h1{ font-size:1.6rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>فين الباء؟</h1>
+  <p class="sub">بصّ على الكلمة كويس، وشوف حرف الباء واقف فين.</p>
+
+  <div class="wordbox">
+    <p class="word" id="word" aria-label="الكلمة"></p>
+  </div>
+
+  <div class="choices" role="group" aria-label="اختار مكان حرف الباء">
+    <button class="choice" id="b-first" data-pos="first" type="button">أول</button>
+    <button class="choice" id="b-middle" data-pos="middle" type="button">وسط</button>
+    <button class="choice" id="b-last" data-pos="last" type="button">آخر</button>
+  </div>
+
+  <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+  <div class="actions">
+    <button class="ghost" id="next" type="button" hidden>كلمة جديدة</button>
+    <button class="ghost" id="reset" type="button">ابدأ من الأول</button>
+  </div>
+</main>
+<script>
+(function(){
+  "use strict";
+
+  var WORDS = [
+    { text:"بيت",  before:"",    baa:"ب", after:"يت", pos:"first"  },
+    { text:"حبل",  before:"ح",   baa:"ب", after:"ل",  pos:"middle" },
+    { text:"مكتب", before:"مكت", baa:"ب", after:"",   pos:"last"   }
+  ];
+
+  var LABEL = { first:"أول الكلمة", middle:"وسط الكلمة", last:"آخر الكلمة" };
+  var PRAISE = {
+    first:  "إيه الشطارة دي! الباء هنا في أول الكلمة، زي «بيت».",
+    middle: "إيه الشطارة دي! الباء هنا في وسط الكلمة، زي «حبل».",
+    last:   "إيه الشطارة دي! الباء هنا في آخر الكلمة، زي «مكتب»."
+  };
+  var HINT = {
+    first:  "قربت خالص! الباء هنا مش في أول الكلمة. بصّ على الكلمة من أولها لآخرها، وشوف الباء واقفة فين، وجرّب تاني.",
+    middle: "قربت خالص! الباء هنا مش في وسط الكلمة. بصّ على الكلمة من أولها لآخرها، وشوف الباء واقفة فين، وجرّب تاني.",
+    last:   "قربت خالص! الباء هنا مش في آخر الكلمة. بصّ على الكلمة من أولها لآخرها، وشوف الباء واقفة فين، وجرّب تاني."
+  };
+
+  var wordEl = document.getElementById("word");
+  var feedbackEl = document.getElementById("feedback");
+  var nextBtn = document.getElementById("next");
+  var resetBtn = document.getElementById("reset");
+  var firstBtn = document.getElementById("b-first");
+  var choiceBtns = Array.prototype.slice.call(document.querySelectorAll(".choice"));
+
+  var bag = [];
+  var current = null;
+  var misses = 0;
+  var solvedTotal = 0;
+  var locked = false;
+
+  function shuffle(list){
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function setFeedback(text, good){
+    feedbackEl.textContent = text;
+    feedbackEl.className = good ? "feedback good" : "feedback";
+  }
+
+  function renderWord(item){
+    wordEl.textContent = "";
+    if (item.before) { wordEl.appendChild(document.createTextNode(item.before)); }
+    var span = document.createElement("span");
+    span.className = "hl";
+    span.textContent = item.baa;
+    wordEl.appendChild(span);
+    if (item.after) { wordEl.appendChild(document.createTextNode(item.after)); }
+    wordEl.setAttribute("aria-label",
+      "الكلمة: " + item.text + "، وحرف الباء معمول تحته خط");
+  }
+
+  function unlock(){
+    locked = false;
+    choiceBtns.forEach(function(b){ b.disabled = false; });
+  }
+
+  function draw(){
+    if (!bag.length) { bag = shuffle(WORDS); }
+    current = bag.pop();
+    misses = 0;
+    locked = false;
+    nextBtn.hidden = true;
+    nextBtn.textContent = "كلمة جديدة";
+    renderWord(current);
+    setFeedback("الباء فين؟ في أول الكلمة، ولا وسطها، ولا آخرها؟", false);
+    unlock();
+  }
+
+  function finishWord(){
+    locked = true;
+    choiceBtns.forEach(function(b){ b.disabled = true; });
+    nextBtn.hidden = false;
+    nextBtn.focus();
+  }
+
+  function onChoice(ev){
+    if (locked || !current) { return; }
+    var picked = ev.currentTarget.getAttribute("data-pos");
+    if (picked === current.pos){
+      var msg = PRAISE[current.pos];
+      solvedTotal += 1;
+      if (solvedTotal >= WORDS.length){
+        msg += " خلّصت التلات كلمات! تحفة.";
+        nextBtn.textContent = "نلعب تاني";
+        solvedTotal = 0;
+      }
+      setFeedback(msg, true);
+      finishWord();
+    } else {
+      misses += 1;
+      if (misses === 1){
+        setFeedback(HINT[picked], false);
+      } else {
+        setFeedback("خلاص، هقولك: الباء هنا في " + LABEL[current.pos] +
+                    "، زي «" + current.text + "». جرّب كلمة تانية.", false);
+        finishWord();
+      }
+    }
+  }
+
+  choiceBtns.forEach(function(b){ b.addEventListener("click", onChoice); });
+
+  nextBtn.addEventListener("click", function(){
+    draw();
+    firstBtn.focus();
+  });
+
+  resetBtn.addEventListener("click", function(){
+    bag = shuffle(WORDS);
+    solvedTotal = 0;
+    draw();
+    setFeedback("يلا من الأول! بصّ على الكلمة، الباء فين؟", false);
+    firstBtn.focus();
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>

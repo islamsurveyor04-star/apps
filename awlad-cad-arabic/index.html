@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3efe6">
+<title>أوامر أوتوكاد بالعربي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --sand:#f3efe6; --card:#ffffff; --ink:#17140f; --muted:#6b6357;
+    --line:#e2dbcd; --green:#0b6b45; --green2:#0e8a58; --amber:#a35b00;
+    --red:#b3261e; --blue:#1f4f9c; --shadow:0 3px 0 #d9d1c0, 0 10px 22px rgba(23,20,15,.10);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--sand); color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Arabic Typesetting",Arial,sans-serif;
+    font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%;
+    padding:0 0 40px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 0}
+  header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(160deg,#12774f,#0b5334);
+    color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 3px 0 #083b26;flex:0 0 auto}
+  h1{font-size:21px;margin:0;font-weight:800;letter-spacing:0}
+  .sub{font-size:13.5px;color:var(--muted);margin:2px 0 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px;margin:0 0 14px}
+  .card h2{font-size:15px;margin:0 0 10px;font-weight:800;color:var(--ink)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+  .chip{flex:0 0 auto;min-height:52px;padding:0 18px;border-radius:14px;border:1px solid #cfc6b4;
+    background:linear-gradient(180deg,#fffdf8,#f2ece0);color:var(--ink);font-size:17px;font-weight:700;
+    box-shadow:0 3px 0 #d9d1c0;cursor:pointer;font-family:inherit}
+  .chip:active{transform:translateY(2px);box-shadow:0 1px 0 #d9d1c0}
+  textarea{width:100%;min-height:150px;padding:12px;border-radius:12px;border:1.5px solid #cfc6b4;
+    background:#fffefb;font-family:inherit;font-size:17px;line-height:1.9;color:var(--ink);resize:vertical;
+    direction:rtl;outline:none}
+  textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(11,107,69,.12)}
+  .status{margin:10px 0 0;font-size:14.5px;font-weight:700;padding:9px 12px;border-radius:12px;
+    background:#eef6f1;color:var(--green);border:1px solid #cfe6da}
+  .status.err{background:#fdeceb;color:var(--red);border-color:#f3c9c5}
+  .status ul{margin:6px 0 0;padding-inline-start:18px;font-weight:600}
+  .status li{margin:2px 0}
+  .status .warn{color:var(--amber);font-weight:600}
+  .canvasbox{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  canvas{display:block;width:100%;height:340px;background:#fff}
+  .hint{position:absolute;inset-inline-start:10px;top:8px;font-size:12px;color:var(--muted);
+    background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .field{flex:1 1 150px;min-width:130px}
+  .field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 4px}
+  input[type=text],input[type=number],select{width:100%;min-height:48px;padding:8px 10px;border-radius:11px;
+    border:1.5px solid #cfc6b4;background:#fffefb;font-family:inherit;font-size:16px;color:var(--ink)}
+  .check{display:flex;align-items:center;gap:10px;min-height:48px;font-size:15.5px;font-weight:700}
+  .check input{width:26px;height:26px;accent-color:var(--green)}
+  .btn{display:block;width:100%;min-height:62px;border-radius:16px;border:0;cursor:pointer;
+    font-family:inherit;font-size:20px;font-weight:800;letter-spacing:0;color:#fff;
+    background:linear-gradient(180deg,var(--green2),var(--green));box-shadow:0 5px 0 #06412a, 0 10px 18px rgba(11,107,69,.22)}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #06412a}
+  .btn[disabled]{background:#c9c2b4;box-shadow:0 4px 0 #b3ab9c;cursor:not-allowed}
+  .btn.ghost{background:linear-gradient(180deg,#fffdf8,#f2ece0);color:var(--ink);border:1px solid #cfc6b4;
+    box-shadow:0 4px 0 #d9d1c0;font-size:17px;min-height:54px}
+  .btn.ghost:active{box-shadow:0 1px 0 #d9d1c0}
+  .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  ol.steps{margin:0;padding-inline-start:22px}
+  ol.steps li{margin:0 0 10px;font-size:15.5px}
+  ol.steps b{color:var(--green)}
+  code{background:#f2ece0;border:1px solid #e0d8c8;border-radius:7px;padding:1px 7px;
+    font-family:Consolas,monospace;font-size:15px;direction:ltr;display:inline-block}
+  details{border:1px solid var(--line);border-radius:12px;background:#fffefb;padding:10px 12px;margin:10px 0 0}
+  details summary{font-weight:800;font-size:15.5px;cursor:pointer}
+  details p,details li{font-size:15px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:8px 0 0;font-size:15px}
+  .kv dt{font-weight:800;color:var(--green);white-space:nowrap}
+  .kv dd{margin:0;color:var(--ink)}
+  .note{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  .foot{text-align:center;font-size:12.5px;color:var(--muted);padding:6px 0 0}
+  .toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:92%;
+    background:#17140f;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:15px;
+    opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+  .toast.show{opacity:1}
+  @media (min-width:620px){ canvas{height:420px} h1{font-size:24px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo" aria-hidden="true">⌂</div>
+    <div style="flex:1">
+      <h1>أوامر أوتوكاد بالعربي</h1>
+      <p class="sub">اكتب الأمر بالعربي، والأوتوكاد يرسم لوحده</p>
+    </div>
+    <button class="chip" id="installBtn" hidden style="min-height:44px;font-size:14px">تثبيت كتطبيق</button>
+  </header>
+
+  <section class="card">
+    <h2>١) اكتب الأوامر</h2>
+    <div class="chips" id="chips">
+      <button class="chip" data-tpl="حوايط 4 في 3.5 ">حوايط</button>
+      <button class="chip" data-tpl="باب 0.9 في الشمال">باب</button>
+      <button class="chip" data-tpl="شباك 1.2 في الشرق">شباك</button>
+      <button class="chip" data-tpl="فرش">فرش</button>
+      <button class="chip" data-tpl="أبعاد">أبعاد</button>
+      <button class="chip" data-tpl="شيتات">شيتات</button>
+    </div>
+    <textarea id="cmd" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    <div class="status" id="status">جاهز</div>
+    <div class="btnrow">
+      <button class="btn ghost" id="exampleBtn">مثال جاهز</button>
+      <button class="btn ghost" id="clearBtn">امسح الكل</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>٢) شوف الرسم قبل التنزيل</h2>
+    <div class="canvasbox">
+      <canvas id="cv"></canvas>
+      <span class="hint">معاينة</span>
+      <button class="hint" id="sheetToggle" style="inset-inline-start:auto;inset-inline-end:10px;cursor:pointer;font-family:inherit">شوف الشيت</button>
+    </div>
+    <p class="note" id="legend">الأخضر = الأبعاد · الرمادي = الفرش · الأزرق = الشبابيك · السماوي = الأبواب</p>
+  </section>
+
+  <section class="card">
+    <h2>٣) الإعدادات</h2>
+    <div class="row">
+      <div class="field">
+        <label for="thick">سمك الحيطة (سم)</label>
+        <input type="number" id="thick" min="5" max="100" step="5" value="20" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="scale">مقياس الشيت</label>
+        <select id="scale">
+          <option value="0">تلقائي</option>
+          <option value="20">1:20</option>
+          <option value="25">1:25</option>
+          <option value="50">1:50</option>
+          <option value="100">1:100</option>
+          <option value="200">1:200</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="project">اسم المشروع</label>
+        <input type="text" id="project" value="بلان أوض" maxlength="40">
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="arabic" checked> نص عربي جوه الرسم (أسماء الأوض والكارتوش)</label>
+  </section>
+
+  <section class="card">
+    <button class="btn" id="dlBtn">نزّل ملف AutoCAD</button>
+    <p class="note" id="dlNote">ملف واحد بصيغة <code>.lsp</code> — مفيش تسجيل دخول ولا دفع.</p>
+  </section>
+
+  <section class="card">
+    <h2>إزاي تشغّله في أوتوكاد</h2>
+    <ol class="steps">
+      <li>نزّل الملف على الكمبيوتر اللي عليه أوتوكاد.</li>
+      <li>افتح أوتوكاد، واكتب <code>APPLOAD</code> في سطر الأوامر، واختار الملف. (أو اسحب الملف وارميه جوه شاشة أوتوكاد.) لو ظهر تحذير أمان اضغط <b>Load</b>.</li>
+      <li>اكتب <code>ARB</code> واضغط Enter — الرسم هيتعمل لوحده.</li>
+      <li>لو مش عاجبك، اكتب <code>U</code> مرة واحدة وكل حاجة ترجع.</li>
+    </ol>
+    <details>
+      <summary>الليرات اللي بيتعمل عليها الرسم</summary>
+      <dl class="kv" id="layerList"></dl>
+    </details>
+    <details>
+      <summary>كل الأوامر اللي الصفحة بتفهمها</summary>
+      <dl class="kv">
+        <dt>حوايط 4 في 3.5</dt><dd>أوضة ٤×٣٫٥ متر. تقدر تضيف اسم بعدها: «حوايط 4 في 3.5 نوم»</dd>
+        <dt>باب 0.9 في الشمال</dt><dd>باب عرضه ٩٠ سم في الحيطة الشمال. وتحط مكانه: «باب 0.9 في الشمال على 1.2»</dd>
+        <dt>شباك 1.2 في الشرق</dt><dd>شباك ١٢٠ سم في الحيطة الشرق (شمال / جنوب / شرق / غرب)</dd>
+        <dt>فرش</dt><dd>سرير ١٦٠×٢٠٠ + ٢ كومودينو + دولاب، جوه آخر أوضة كتبتها</dd>
+        <dt>أبعاد</dt><dd>أبعاد آخر أوضة. «أبعاد الكل» لكل الأوض</dd>
+        <dt>شيتات</dt><dd>برواز A3 بكارتوش ومقياس رسم حوالين البلان</dd>
+        <dt>مقياس 1:50</dt><dd>تثبيت مقياس الشيت بدل التلقائي</dd>
+        <dt>سمك 25</dt><dd>سمك الحيطة بالسنتيمتر</dd>
+        <dt>اسم مطبخ</dt><dd>تغيير اسم آخر أوضة</dd>
+        <dt>مسح</dt><dd>يبدأ من الأول</dd>
+      </dl>
+      <p class="note">الأرقام العربي (٤ · ٣٫٥) مقبولة زي الإنجليزي. الأرقام من ٢٠ وطالع بتتقري سنتيمتر: «حوايط 400 في 350» = ٤×٣٫٥ متر.</p>
+    </details>
+    <p class="note">لو الأسماء العربية جوه الرسم طلعت رموز أو مقلوبة عندك، شيل علامة «نص عربي جوه الرسم» من الإعدادات ونزّل الملف تاني — الرسم نفسه مش بيتأثر.</p>
+    <p class="note">بيشتغل على أوتوكاد كامل (مش LT) — لأن LT مابيشغّلش ملفات AutoLISP. الأبعاد مرسومة كخطوط ونص أخضر على لاير 06-dimension، مش أبعاد ذكية تقدر تعدّلها.</p>
+  </section>
+
+  <p class="foot">شغال أوف لاين بعد أول فتح · مفيش تسجيل دخول · مفيش أي خدمة مدفوعة</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="plan.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var cmd = $('cmd'), statusEl = $('status'), cv = $('cv'), dlBtn = $('dlBtn');
+  var thick = $('thick'), scale = $('scale'), project = $('project'), arabic = $('arabic');
+  var EXAMPLE = [
+    'حوايط 4 في 3.5 نوم',
+    'باب 0.9 في الجنوب',
+    'شباك 1.2 في الشمال',
+    'فرش',
+    'أبعاد',
+    'شيتات'
+  ].join('\n');
+  var KEY = 'arb.cmd.v1', OKEY = 'arb.opts.v1';
+  var model = null;
+  var showSheet = false;
+
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  function opts(){
+    return {
+      thickness: (parseFloat(thick.value) || 20) / 100,
+      scale: parseInt(scale.value, 10) || 0,
+      project: project.value || 'بلان أوض',
+      arabic: arabic.checked
+    };
+  }
+
+  function load(){
+    try {
+      var s = localStorage.getItem(KEY);
+      cmd.value = s === null ? EXAMPLE : s;
+      var o = JSON.parse(localStorage.getItem(OKEY) || '{}');
+      if (o.thickness) thick.value = o.thickness;
+      if (o.scale !== undefined) scale.value = String(o.scale);
+      if (o.project) project.value = o.project;
+      if (o.arabic === false) arabic.checked = false;
+    } catch(e){ cmd.value = EXAMPLE; }
+  }
+  function save(){
+    try {
+      localStorage.setItem(KEY, cmd.value);
+      localStorage.setItem(OKEY, JSON.stringify({
+        thickness: thick.value, scale: parseInt(scale.value,10)||0,
+        project: project.value, arabic: arabic.checked
+      }));
+    } catch(e){}
+  }
+
+  function render(){
+    var o = opts();
+    model = ARB.build(cmd.value, o);
+    paint(model);
+    var s = model.meta && model.meta.stats;
+    if (!model.ok){
+      statusEl.className = 'status err';
+      statusEl.innerHTML = '<div>فيه حاجة محتاجة تعديل:</div><ul>' +
+        model.errors.map(function(e){ return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>';
+      dlBtn.disabled = true;
+      dlBtn.textContent = 'نزّل ملف AutoCAD';
+    } else {
+      statusEl.className = 'status';
+      var txt = 'جاهز: ' + s.rooms + ' أوضة · ' + s.doors + ' باب · ' + s.windows + ' شباك · ' +
+        s.entities + ' عنصر' + (s.scale ? ' · مقياس 1:' + s.scale : '');
+      var w = (model.warnings || []).map(function(x){ return '<li class="warn">' + esc(x) + '</li>'; }).join('');
+      statusEl.innerHTML = '<div>' + esc(txt) + '</div>' + (w ? '<ul>' + w + '</ul>' : '');
+      dlBtn.disabled = false;
+      dlBtn.textContent = 'نزّل ملف AutoCAD (' + s.entities + ' عنصر)';
+    }
+    save();
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  /* ---------- canvas preview ---------- */
+  var COLORS = {
+    '01-wall':'#17140f', '02-door':'#0f7d8c', '03-window':'#1f4f9c',
+    '04-furniture':'#8a8175', '05-text':'#17140f', '06-dimension':'#0b8a3e',
+    '07-sheet':'#b3a893'
+  };
+
+  function paint(m){
+    var dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    var g = cv.getContext('2d');
+    g.setTransform(dpr,0,0,dpr,0,0);
+    g.clearRect(0,0,w,h);
+    g.fillStyle = '#fff'; g.fillRect(0,0,w,h);
+    if (!m || !m.ok || !m.entities.length) {
+      g.fillStyle = '#8a8175'; g.font = 'bold 15px Tahoma, Arial';
+      g.textAlign = 'center'; g.fillText('اكتب أمر زي «حوايط 4 في 3.5»', w/2, h/2);
+      return;
+    }
+    var ents = showSheet ? m.entities : m.entities.filter(function(e){ return e.l !== '07-sheet'; });
+    var bb = ARB.bbox(ents), pad = 18;
+    var bw = Math.max(bb.x2 - bb.x1, 1), bh = Math.max(bb.y2 - bb.y1, 1);
+    var k = Math.min((w - 2*pad) / bw, (h - 2*pad) / bh);
+    var ox = pad + (w - 2*pad - bw*k)/2, oy = pad + (h - 2*pad - bh*k)/2;
+    function X(x){ return ox + (x - bb.x1) * k; }
+    function Y(y){ return h - oy - (y - bb.y1) * k; }
+
+    ents.forEach(function(e){
+      var col = COLORS[e.l] || '#17140f';
+      g.strokeStyle = col;
+      if (e.t === 'line'){
+        g.lineWidth = e.l === '01-wall' ? 2 : (e.l === '07-sheet' ? 1 : 1.1);
+        g.beginPath(); g.moveTo(X(e.x1), Y(e.y1)); g.lineTo(X(e.x2), Y(e.y2)); g.stroke();
+      } else if (e.t === 'arc'){
+        g.lineWidth = 1.2;
+        var a1 = -e.a2 * Math.PI/180, a2 = -e.a1 * Math.PI/180;
+        g.beginPath();
+        g.arc(X(e.cx), Y(e.cy), e.r*k, a1, a2, false);
+        g.stroke();
+      } else if (e.t === 'text'){
+        var size = Math.max(8, Math.min(15, e.h * k * 0.95));
+        g.save();
+        g.translate(X(e.x), Y(e.y));
+        if (e.rot) g.rotate(-e.rot * Math.PI/180);
+        g.fillStyle = e.l === '06-dimension' ? '#0b8a3e' : '#17140f';
+        g.direction = /[\u0600-\u06FF]/.test(e.s) ? 'rtl' : 'ltr';
+        g.font = (e.l === '05-text' ? 'bold ' : '') + size + 'px Tahoma, Arial';
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(e.s, 0, 0);
+        g.restore();
+      }
+    });
+  }
+
+  /* ---------- download ---------- */
+  dlBtn.addEventListener('click', function(){
+    if (!model || !model.ok) { return; }
+    var lisp = ARB.emit(model);
+    if (!lisp) { return; }
+    var blob = new Blob([lisp], {type:'text/plain;charset=us-ascii'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var name = 'arabic-plan-' + (model.meta.stats.rooms) + 'rooms-' + (model.meta.stats.scale || 'x') + '.lsp';
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+    toast('اتنزل: ' + name);
+  });
+
+  /* ---------- chips ---------- */
+  $('chips').addEventListener('click', function(ev){
+    var b = ev.target.closest('.chip'); if (!b) return;
+    var tpl = b.getAttribute('data-tpl');
+    var v = cmd.value.replace(/\s+$/, '');
+    cmd.value = (v ? v + '\n' : '') + tpl;
+    cmd.focus();
+    cmd.selectionStart = cmd.selectionEnd = cmd.value.length;
+    render();
+  });
+
+  $('exampleBtn').addEventListener('click', function(){ cmd.value = EXAMPLE; render(); });
+  $('clearBtn').addEventListener('click', function(){ cmd.value = ''; render(); cmd.focus(); });
+
+  var t = null;
+  function soon(){ clearTimeout(t); t = setTimeout(render, 220); }
+  cmd.addEventListener('input', soon);
+  [thick, scale, project, arabic].forEach(function(el){
+    el.addEventListener('input', soon); el.addEventListener('change', soon);
+  });
+  $('sheetToggle').addEventListener('click', function(){
+    showSheet = !showSheet;
+    this.textContent = showSheet ? 'اقفل الشيت' : 'شوف الشيت';
+    if (model) paint(model);
+  });
+  window.addEventListener('resize', function(){ if (model) paint(model); });
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ if (model) paint(model); }, 250); });
+
+  /* ---------- layer list ---------- */
+  $('layerList').innerHTML = ARB.LAYERS.map(function(l){
+    return '<dt>' + l.name + '</dt><dd>' + esc(l.desc) + '</dd>';
+  }).join('');
+
+  /* ---------- install as app ---------- */
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e; $('installBtn').hidden = false;
+  });
+  $('installBtn').addEventListener('click', function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred = null; $('installBtn').hidden = true;
+  });
+
+  /* ---------- service worker ---------- */
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+
+  load(); render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "توأم الأوتوكاد",
+  "short_name": "توأم أوتوكاد",
+  "description": "برنامج رسم هندسي في المتصفح بأوامر وطبقات وأبعاد وتصدير DXF وPDF — يفتح بدون تسطيب ويعمل أوف لاين.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e9edf2",
+  "theme_color": "#e9edf2",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

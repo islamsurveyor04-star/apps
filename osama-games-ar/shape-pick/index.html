@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختار الشكل</title>
+<style>
+  :root{--ink:#123;--line:#c3ced9;--muted:#586473;--ok:#1f7a4d;--okbg:#e8f5ee;--focus:#0b62d6;
+    --btn:104px;--fig:64px;}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,Arial,sans-serif;
+    background:#fff;color:var(--ink);line-height:1.8;padding:18px 14px 30px;max-width:560px;margin:0 auto}
+  h1{font-size:25px;margin:0 0 10px;text-align:center}
+  .lead{margin:0 0 8px;font-size:17px}
+  .note{margin:0 0 14px;font-size:15px;color:var(--muted)}
+  .bar{margin:0 0 10px;font-size:16px;color:var(--muted);text-align:center}
+  .target{margin:0 0 14px;padding:14px 10px;border:1px solid var(--line);border-radius:16px;background:#f7f9fc;text-align:center}
+  .target .tl{margin:0 0 2px;font-size:15px;color:var(--muted)}
+  .target .tw{margin:0;font-size:38px;font-weight:700;line-height:1.4}
+  .answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;justify-items:center}
+  .opt{width:100%;min-height:var(--btn);padding:10px 6px;font:inherit;color:var(--ink);border-radius:14px;
+    border:2px solid var(--line);background:#fff;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:6px}
+  .opt:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+  .opt .fig{width:var(--fig);height:var(--fig);display:block;color:var(--ink)}
+  .opt .fig svg{width:100%;height:100%;display:block}
+  .opt .mk{font-size:13px;font-weight:700;color:var(--ok);line-height:1.1;border:1px solid var(--ok);
+    border-radius:7px;padding:0 6px;background:var(--okbg)}
+  .opt .mk[hidden]{display:none}
+  .opt.tried{opacity:.5}
+  .opt.ok{border:3px solid var(--ok);background:var(--okbg)}
+  .opt[aria-disabled="true"]{cursor:default}
+  .fb{margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:17px}
+  .fb:empty{display:none}
+  .fb.hint{background:#f2f5f9;color:var(--muted)}
+  .fb.good{background:var(--okbg);border-color:var(--ok)}
+  .fb .head{font-weight:700}
+  .fb .why{display:block;margin-top:6px;color:var(--muted);font-size:16.5px}
+  .actions{margin:16px 0 0;display:grid;gap:10px}
+  .btn{min-height:60px;padding:12px 18px;font:inherit;font-size:20px;font-weight:700;
+    border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+  .btn.soft{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+  .btn[hidden]{display:none}
+  .target[hidden],.answers[hidden]{display:none}
+  .foot{margin:24px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+  @media (max-width:439px){ :root{--btn:96px;--fig:58px} }
+  @media (max-width:380px){
+    body{padding:12px 10px 24px}
+    :root{--btn:88px;--fig:52px}
+    .target .tw{font-size:32px}
+    .target{padding:10px 8px}
+    .opt{padding:8px 4px}
+  }
+</style>
+</head>
+<body>
+
+<h1>اختار الشكل</h1>
+<p class="lead">في كل جولة مكتوب اسم شكل واحد، وانت بتختاره من تلات أشكال. الأشكال كلها بنفس اللون ونفس الخط، فالفَرْق بينهم في شكل الحدود نفسها.</p>
+<p class="note">الشكل بيتعرف من حدوده مش من لونه: كل الأشكال هنا بنفس اللون ونفس سماكة الخط.</p>
+
+<div class="bar" id="roundlbl">الجولة <b>١</b> من <b>٣</b></div>
+
+<div class="target" id="target">
+  <p class="tl">اختار</p>
+  <p class="tw" id="tw">الدائرة</p>
+</div>
+
+<div class="answers" id="answers" role="group" aria-label="اختار الشكل المطلوب"></div>
+
+<div class="fb" id="fb" role="status" aria-live="polite"></div>
+
+<div class="actions">
+  <button class="btn soft" id="hint" type="button">تلميح</button>
+  <button class="btn" id="next" type="button" hidden>الجولة اللي بعدها</button>
+  <button class="btn" id="again" type="button" hidden>العب تاني</button>
+</div>
+
+<p class="foot">الصفحة دي شغالة لوحدها على جهازك: مفيش صور خارجية، ولا صوت، ولا وقت، ولا إنترنت، ومفيش حاجة بتتسجل.</p>
+
+<script>
+(function(){
+  "use strict";
+
+  var ARABIC = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARABIC[+d]; }); }
+
+  var NAME = { circle:"دائرة", square:"مربع", triangle:"مثلث" };
+  var LABEL = { circle:"الدائرة", square:"المربع", triangle:"المثلث" };
+  // كل الأشكال بنفس اللون ونفس سماكة الخط، والفَرْق في شكل الحدود بس
+  var SVG = {
+    circle:'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>',
+    square:'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="8" y="8" width="48" height="48" rx="1" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>',
+    triangle:'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="32,9 57,54 7,54" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg>'
+  };
+
+  var ROUNDS = [
+    { want:"circle",   opts:["square","circle","triangle"], ans:1,
+      why:"الدائرة حدودها مدوّرة، وملهاش أركان ولا أضلاع مستقيمة." },
+    { want:"square",   opts:["triangle","circle","square"], ans:2,
+      why:"المربع له أربع أضلاع بنفس الطول، وأربع أركان كل واحدة قايمة." },
+    { want:"triangle", opts:["triangle","square","circle"], ans:0,
+      why:"المثلث له تلات أضلاع مستقيمة وتلات أركان." }
+  ];
+
+  var el = {
+    roundlbl: document.getElementById("roundlbl"),
+    target: document.getElementById("target"),
+    tw: document.getElementById("tw"),
+    answers: document.getElementById("answers"),
+    fb: document.getElementById("fb"),
+    hint: document.getElementById("hint"),
+    next: document.getElementById("next"),
+    again: document.getElementById("again")
+  };
+
+  var idx = 0, answered = false;
+
+  function setFeedback(kind, head, why){
+    el.fb.className = "fb " + kind;
+    el.fb.textContent = "";
+    var h = document.createElement("span");
+    h.className = "head"; h.textContent = head;
+    el.fb.appendChild(h);
+    if (why){
+      var w = document.createElement("span");
+      w.className = "why"; w.textContent = why;
+      el.fb.appendChild(w);
+    }
+  }
+
+  function buildOptions(r){
+    el.answers.textContent = "";
+    r.opts.forEach(function(kind, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.setAttribute("data-kind", kind);
+      b.setAttribute("data-oi", String(i));
+      b.setAttribute("aria-label", NAME[kind]);
+
+      var f = document.createElement("span");
+      f.className = "fig"; f.setAttribute("aria-hidden", "true"); f.innerHTML = SVG[kind];
+      var m = document.createElement("span");
+      m.className = "mk"; m.setAttribute("aria-hidden", "true"); m.textContent = "صح"; m.hidden = true;
+      b.appendChild(f); b.appendChild(m);
+      b.addEventListener("click", function(){ pick(b, i, r); });
+      el.answers.appendChild(b);
+    });
+  }
+
+  function hintText(){
+    return "بص على حدود الشكل وعدّ الأركان: الركن هو النقطة اللي الحدود بتتغيّر عندها الاتجاه، والضلع هو الخط المستقيم اللي بين ركنين.";
+  }
+
+  function lockAll(){
+    Array.prototype.forEach.call(el.answers.querySelectorAll(".opt"), function(b){
+      b.setAttribute("aria-disabled", "true");
+    });
+  }
+
+  function pick(btn, i, r){
+    if (answered || btn.getAttribute("aria-disabled") === "true") return;
+
+    if (i === r.ans){
+      answered = true;
+      btn.classList.add("ok");
+      var mk = btn.querySelector(".mk");
+      if (mk) mk.hidden = false;
+      lockAll();
+      setFeedback("good", "صح ✓ ده " + LABEL[r.want] + ".", r.why);
+      el.hint.hidden = true;
+      el.next.hidden = false;
+      el.next.focus();
+      return;
+    }
+
+    btn.classList.add("tried");
+    btn.setAttribute("aria-disabled", "true");
+    setFeedback("hint", "مش ده، جرّب تاني.",
+      "بص على الحدود: عدّ الأركان، وشوف الضلعين اللي جنب بعض لو متساويين ولا لأ.");
+    var left = el.answers.querySelector('.opt:not([aria-disabled="true"])');
+    if (left) left.focus();
+  }
+
+  function render(){
+    var r = ROUNDS[idx];
+    answered = false;
+
+    el.roundlbl.innerHTML = "الجولة <b>" + ar(idx + 1) + "</b> من <b>" + ar(ROUNDS.length) + "</b>";
+    el.target.hidden = false;
+    el.answers.hidden = false;
+    el.fb.textContent = "";
+    el.fb.className = "fb";
+    el.hint.hidden = false;
+    el.next.hidden = true;
+    el.again.hidden = true;
+    el.tw.textContent = LABEL[r.want];
+    el.target.setAttribute("aria-label", "المطلوب: " + LABEL[r.want]);
+
+    buildOptions(r);
+
+    var first = el.answers.querySelector(".opt");
+    if (first) first.focus();
+  }
+
+  el.hint.addEventListener("click", function(){
+    if (answered) return;
+    setFeedback("hint", "إزاي تعرف الشكل؟", hintText());
+  });
+
+  el.next.addEventListener("click", function(){
+    if (idx < ROUNDS.length - 1){
+      idx++;
+      render();
+      return;
+    }
+    el.target.hidden = true;
+    el.answers.textContent = "";
+    el.answers.hidden = true;
+    el.hint.hidden = true;
+    el.roundlbl.textContent = "التلات جولات خلصوا";
+    setFeedback("good", "برافو، خلصت التلات جولات.", "لو حبيت تلعب تاني، اضغط «العب تاني».");
+    el.next.hidden = true;
+    el.again.hidden = false;
+    el.again.focus();
+  });
+
+  el.again.addEventListener("click", function(){
+    idx = 0;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

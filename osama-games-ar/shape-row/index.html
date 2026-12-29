@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كمّل صف الأشكال</title>
+<style>
+  :root{
+    --ink:#11161c; --muted:#4c5763; --line:#c9d2dc; --bg:#ffffff;
+    --ok:#1b6b3a; --okbg:#eaf6ee; --focus:#0b4f9c; --soft:#f7f9fb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:19px; line-height:1.7;
+    padding:18px 16px 40px; max-width:640px; margin:0 auto;
+  }
+  h1{font-size:23px; margin:0 0 6px}
+  .lead{color:var(--muted); font-size:16.5px; margin:0 0 14px}
+  .bar{font-size:16px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:12px}
+  .bar b{color:var(--ink)}
+  .qline{font-size:19px; font-weight:700; margin:0 0 10px}
+
+  .rowwrap{border:2px solid var(--line); border-radius:14px; padding:10px; margin:0 0 8px}
+  .row{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; direction:rtl}
+  .slot{
+    min-height:88px; border:2px solid var(--line); border-radius:10px; background:#fff;
+    display:grid; place-items:center; gap:2px; padding:4px 2px; text-align:center;
+  }
+  .slot .nm{font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.2}
+  .slot.blank{border-style:dashed; border-color:#3d4753; background:var(--soft)}
+  .slot.blank .nm{color:var(--ink)}
+  .slot.blank .qm{font-size:24px; font-weight:700; line-height:1}
+  .slot.ok{border:3px solid var(--ok); background:var(--okbg)}
+  .slot.ok .nm{color:var(--ok)}
+
+  .sh{display:block}
+  .sh.circle{width:22px; height:22px; border-radius:50%; background:#123}
+  .sh.square{width:20px; height:20px; background:#123}
+  .sh.triangle{width:0; height:0; border-left:12px solid transparent; border-right:12px solid transparent; border-bottom:21px solid #123; background:none}
+  .dirs{margin:8px 0 0; font-size:15px; color:var(--muted); text-align:center}
+
+  .opts{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 4px}
+  .optcell{display:grid; gap:2px}
+  .pick{
+    min-height:84px; padding:8px 6px; font:inherit; font-size:18px; font-weight:700;
+    color:#fff; background:#123; border:2px solid #123; border-radius:12px; cursor:pointer;
+    display:grid; justify-items:center; gap:4px;
+  }
+  .pick:hover{background:#1d2b3a}
+  .pick:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .pick[aria-disabled="true"]{cursor:default; opacity:.7}
+  .pick.ok{background:var(--ok); border-color:var(--ok); opacity:1}
+  .pick.tried{background:#8c96a1; border-color:#8c96a1}
+  .pick .sh.circle,.pick .sh.square{background:#fff}
+  .pick .sh.triangle{border-bottom-color:#fff}
+  .state{margin:0; font-size:15px; font-weight:700; text-align:center; min-height:22px}
+  .state.ok{color:var(--ok)}
+  .state.tried{color:var(--muted)}
+
+  .fb{margin:14px 0 0; padding:12px 14px; border-radius:12px; font-size:17px; border:1px solid transparent}
+  .fb:empty{display:none}
+  .fb.hint{background:#f2f5f9; border-color:var(--line)}
+  .fb.good{background:var(--okbg); border-color:var(--ok)}
+  .fb.reveal{background:var(--soft); border-color:var(--line)}
+  .fb .why{display:block; margin-top:6px; color:var(--muted); font-size:16.5px}
+
+  .actions{margin:16px 0 0; display:grid; gap:10px}
+  .btn{min-height:60px; padding:12px 18px; font:inherit; font-size:20px; font-weight:700; border-radius:12px; border:2px solid #123; background:#123; color:#fff; cursor:pointer}
+  .btn:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .btn[hidden]{display:none}
+  .foot{margin:24px 0 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:14.5px}
+</style>
+</head>
+<body>
+
+<h1>كمّل صف الأشكال</h1>
+<p class="lead">الصف ماشي على وحدة بتتكرر. بُص على الأشكال من اليمين للشمال، واعرف الشكل اللي المفروض ييجي في المربع الناقص.</p>
+
+<div class="bar" id="roundlbl">الجولة <b>١</b> من <b>٣</b></div>
+
+<p class="qline" id="qline">—</p>
+
+<div class="rowwrap">
+  <div class="row" id="row"></div>
+  <p class="dirs">الصف بيتقرأ من اليمين للشمال، زي الكتابة العربي.</p>
+</div>
+
+<div class="opts" id="opts"></div>
+
+<div class="fb" id="fb" role="status" aria-live="polite"></div>
+
+<div class="actions">
+  <button class="btn" id="next" type="button" hidden>الجولة اللي بعدها</button>
+  <button class="btn" id="again" type="button" hidden>العب تاني</button>
+</div>
+
+<p class="foot">الصفحة دي شغالة لوحدها على جهازك: مفيش صور، ولا صوت، ولا وقت، ولا إنترنت، ومفيش حاجة بتتسجل.</p>
+
+<script>
+(function(){
+  "use strict";
+
+  var ARABIC = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARABIC[+d]; }); }
+  function shuffled(a){
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
+  function pickOne(a){ return a[Math.floor(Math.random() * a.length)]; }
+
+  var SHAPES = {
+    circle:   { cls:"circle",   name:"دائرة" },
+    square:   { cls:"square",   name:"مربع" },
+    triangle: { cls:"triangle", name:"مثلث" }
+  };
+  var KEYS = ["circle","square","triangle"];
+
+  var el = {
+    roundlbl: document.getElementById("roundlbl"),
+    qline: document.getElementById("qline"),
+    row: document.getElementById("row"),
+    opts: document.getElementById("opts"),
+    fb: document.getElementById("fb"),
+    next: document.getElementById("next"),
+    again: document.getElementById("again")
+  };
+
+  var rounds = [], idx = 0, wrongHere = 0, answered = false;
+
+  // six slots, the last one blank; five visible slots give two full cycles of a two-shape
+  // unit, and one full cycle plus two of the next for a three-shape unit.
+  var SLOTS = 6, VISIBLE = 5;
+
+  function buildUnit(kind){
+    var pool = shuffled(KEYS);
+    if (kind === "AB") return [pool[0], pool[1]];                 // A B A B ...
+    if (kind === "AAB") return [pool[0], pool[0], pool[1]];       // A A B A A B ...
+    return [pool[0], pool[1], pool[2]];                           // A B C A B C ...
+  }
+
+  function makeRound(kind){
+    var unit = buildUnit(kind);
+    var slots = [];
+    for (var i = 0; i < VISIBLE; i++) slots.push(unit[i % unit.length]);
+    return { unit: unit, slots: slots, answer: unit[VISIBLE % unit.length], len: unit.length, kind: kind };
+  }
+
+  function buildRounds(){
+    return shuffled(["AB", "AAB", "ABC"]).map(makeRound);
+  }
+
+  function setFeedback(kind, main, why){
+    el.fb.className = "fb " + kind;
+    el.fb.textContent = main;
+    if (why){
+      var s = document.createElement("span");
+      s.className = "why";
+      s.textContent = why;
+      el.fb.appendChild(s);
+    }
+  }
+  function clearFeedback(){ el.fb.className = "fb"; el.fb.textContent = ""; }
+
+  function shapeNode(key){
+    var sh = document.createElement("span");
+    sh.className = "sh " + SHAPES[key].cls;
+    sh.setAttribute("aria-hidden", "true");
+    return sh;
+  }
+
+  function buildRow(r){
+    el.row.textContent = "";
+    for (var i = 0; i < SLOTS; i++){
+      var cell = document.createElement("div");
+      cell.className = "slot";
+      cell.setAttribute("data-slot", String(i));
+
+      if (i === VISIBLE){
+        cell.classList.add("blank");
+        var qm = document.createElement("span");
+        qm.className = "qm";
+        qm.textContent = "؟";
+        cell.appendChild(qm);
+        var nm = document.createElement("span");
+        nm.className = "nm";
+        nm.textContent = "الناقص";
+        cell.appendChild(nm);
+        cell.setAttribute("role", "img");
+        cell.setAttribute("aria-label", "المربع الناقص");
+      } else {
+        var key = r.slots[i];
+        cell.appendChild(shapeNode(key));
+        var n2 = document.createElement("span");
+        n2.className = "nm";
+        n2.textContent = SHAPES[key].name;
+        cell.appendChild(n2);
+        cell.setAttribute("role", "img");
+        cell.setAttribute("aria-label", SHAPES[key].name);
+      }
+      el.row.appendChild(cell);
+    }
+  }
+
+  function unitWords(r){
+    var names = r.unit.map(function(k){ return SHAPES[k].name; });
+    if (r.len === 2) return "الوحدة اللي بتتكرر هي شكلين: " + names[0] + "، وبعدها " + names[1] + ".";
+    return "الوحدة اللي بتتكرر هي تلات أشكال: " + names[0] + "، وبعدها " + names[1] + "، وبعدها " + names[2] + ".";
+  }
+
+  function rowWords(r){
+    var all = r.slots.concat([r.answer]);
+    return all.map(function(k){ return SHAPES[k].name; }).join("، ");
+  }
+
+  function askText(){
+    return "إيه الشكل اللي المفروض ييجي في المربع الناقص؟";
+  }
+
+  function render(){
+    var r = rounds[idx];
+    answered = false; wrongHere = 0;
+    clearFeedback();
+    el.next.hidden = true; el.again.hidden = true;
+    el.next.textContent = (idx === rounds.length - 1) ? "خلصنا" : "الجولة اللي بعدها";
+    el.roundlbl.innerHTML = "الجولة <b>" + ar(idx + 1) + "</b> من <b>" + ar(rounds.length) + "</b>";
+    el.qline.textContent = askText();
+    buildRow(r);
+
+    el.opts.textContent = "";
+    ["circle","triangle","square"].forEach(function(key){
+      var cell = document.createElement("div");
+      cell.className = "optcell";
+
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pick";
+      b.setAttribute("data-shape", key);
+      b.setAttribute("aria-label", SHAPES[key].name);
+      b.appendChild(shapeNode(key));
+      var lbl = document.createElement("span");
+      lbl.textContent = SHAPES[key].name;
+      b.appendChild(lbl);
+      b.addEventListener("click", function(){ pick(b, key, r); });
+
+      var st = document.createElement("p");
+      st.className = "state";
+      st.setAttribute("data-shape", key);
+
+      cell.appendChild(b);
+      cell.appendChild(st);
+      el.opts.appendChild(cell);
+    });
+
+    var first = el.opts.querySelector(".pick");
+    if (first) first.focus();
+  }
+
+  function lockAll(){
+    Array.prototype.forEach.call(el.opts.querySelectorAll(".pick"), function(b){
+      b.setAttribute("aria-disabled", "true");
+    });
+  }
+  function stateFor(key){ return el.opts.querySelector('.state[data-shape="' + key + '"]'); }
+  function markOk(key){
+    var b = el.opts.querySelector('.pick[data-shape="' + key + '"]');
+    if (b) b.classList.add("ok");
+    var s = stateFor(key);
+    if (s){ s.textContent = "✓ صح"; s.className = "state ok"; }
+  }
+
+  function fillBlank(key){
+    var cell = el.row.querySelector('.slot[data-slot="' + VISIBLE + '"]');
+    if (!cell) return;
+    cell.className = "slot ok";
+    cell.textContent = "";
+    cell.appendChild(shapeNode(key));
+    var nm = document.createElement("span");
+    nm.className = "nm";
+    nm.textContent = SHAPES[key].name;
+    cell.appendChild(nm);
+    cell.setAttribute("aria-label", SHAPES[key].name);
+  }
+
+  function explain(r){
+    return {
+      main: "صح ✓ " + unitWords(r),
+      why: "الصف كله بقى: " + rowWords(r) + "."
+    };
+  }
+
+  function hintFor(r){
+    if (r.len === 2){
+      return "مش ده. الصف بيمشي على وحدة من شكلين بس، وبعد كل مرتين بيبدأ من الأول تاني. شوف أول شكلين، وشوف إمتى اتعادوا.";
+    }
+    return "مش ده. الصف بيمشي على وحدة من تلات أشكال، وبعد كل تلاتة بيبدأ من الأول تاني. شوف أول تلاتة، وشوف إمتى اتعادوا.";
+  }
+
+  function pick(btn, key, r){
+    if (answered || btn.getAttribute("aria-disabled") === "true") return;
+
+    if (key === r.answer){
+      answered = true;
+      markOk(key);
+      lockAll();
+      fillBlank(key);
+      var e = explain(r);
+      setFeedback("good", e.main, e.why);
+      el.next.hidden = false;
+      el.next.focus();
+      return;
+    }
+
+    wrongHere++;
+    btn.classList.add("tried");
+    btn.setAttribute("aria-disabled", "true");
+    var s = stateFor(key);
+    if (s){ s.textContent = "جرّب تاني"; s.className = "state tried"; }
+
+    if (wrongHere === 1){
+      setFeedback("hint", hintFor(r));
+      var left = el.opts.querySelector('.pick:not([aria-disabled="true"])');
+      if (left) left.focus();
+      return;
+    }
+
+    answered = true;
+    markOk(r.answer);
+    lockAll();
+    fillBlank(r.answer);
+    var e2 = explain(r);
+    setFeedback("reveal", "الإجابة هي " + SHAPES[r.answer].name + ". " + unitWords(r), e2.why);
+    el.next.hidden = false;
+    el.next.focus();
+  }
+
+  el.next.addEventListener("click", function(){
+    if (idx < rounds.length - 1){
+      idx++;
+      render();
+      return;
+    }
+    el.row.textContent = "";
+    el.opts.textContent = "";
+    el.qline.textContent = "ثلاث جولات: وحدة من شكلين، ووحدة من شكلين بشكل تاني، ووحدة من تلات أشكال.";
+    el.roundlbl.textContent = "التلات جولات خلصوا";
+    setFeedback("good", "برافو، خلصت التلات جولات.", "لو حبيت تلعب تاني، ترتيب الجولات والأشكال بيتغيّروا كل مرة.");
+    el.next.hidden = true;
+    el.again.hidden = false;
+    el.again.focus();
+  });
+
+  el.again.addEventListener("click", function(){
+    rounds = buildRounds();
+    idx = 0;
+    render();
+  });
+
+  rounds = buildRounds();
+  render();
+})();
+</script>
+</body>
+</html>

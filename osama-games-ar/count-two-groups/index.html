@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>كام شكل؟</title>
+<style>
+  :root{
+    --ink:#22201d;
+    --paper:#fdf8ef;
+    --panel:#fffdf8;
+    --soft:#6b6459;
+    --amber:#8a5a00;
+    --amber-bg:#fdf1d6;
+    --green:#1f5c3a;
+    --green-bg:#e6f2e9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:20px;
+    line-height:1.6;
+    padding:22px 16px 44px;
+  }
+  .wrap{max-width:780px;margin:0 auto}
+  h1{font-size:2rem;margin:0 0 4px;text-align:center;letter-spacing:0}
+  .sub{margin:0 0 22px;text-align:center;color:var(--soft);font-size:1.05rem}
+  .board{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 24px}
+  .group{
+    flex:1 1 280px;
+    background:var(--panel);
+    border:3px solid var(--ink);
+    border-radius:18px;
+    padding:12px 14px 16px;
+  }
+  .group h2{font-size:1.15rem;margin:0 0 10px;text-align:center}
+  .shapes{
+    list-style:none;margin:0;padding:0;
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;
+    min-height:88px;
+  }
+  .shapes li{display:block;line-height:0}
+  .shapes svg{display:block;width:70px;height:70px}
+  .q{font-size:1.35rem;text-align:center;margin:0 0 14px}
+  .choices{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:0 0 22px}
+  .num{
+    position:relative;
+    font-family:inherit;font-size:2.7rem;font-weight:700;line-height:1;
+    min-width:124px;min-height:108px;padding:18px 22px;
+    border:3px solid var(--ink);border-radius:20px;
+    background:#fff;color:var(--ink);cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .num:hover:not([disabled]){background:#f7f1e3}
+  .num[disabled]{cursor:default;border-color:#b9b2a4;background:#fbf8f2;color:#8b8579}
+  .num .chip{
+    position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);
+    font-size:.8rem;font-weight:700;line-height:1.2;padding:2px 10px;border-radius:999px;
+    border:2px solid var(--ink);background:#fff;white-space:nowrap;
+  }
+  .num.is-correct{background:var(--green-bg);border-color:var(--green);color:#153d27}
+  .num.is-tried{background:var(--amber-bg);border-color:var(--amber);color:#4a3200}
+  .num:focus,.wide:focus{outline:5px solid #14110d;outline-offset:4px}
+  .bar{text-align:center;margin:0 0 20px}
+  .wide{
+    font-family:inherit;font-size:1.2rem;font-weight:700;
+    min-height:66px;padding:12px 32px;
+    border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;
+  }
+  .wide:hover{background:#f7f1e3}
+  .feedback{
+    margin:0;min-height:100px;padding:16px 18px;
+    border:3px dashed #c9c0ae;border-radius:16px;background:var(--panel);
+    font-size:1.05rem;
+  }
+  .feedback[data-tone="hint"]{border-style:solid;border-color:var(--amber);background:var(--amber-bg);color:#4a3200}
+  .feedback[data-tone="win"]{border-style:solid;border-color:var(--green);background:var(--green-bg);color:#153d27}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  @media (max-width:540px){
+    body{font-size:18px;padding:14px 10px 34px}
+    h1{font-size:1.65rem}
+    .num{min-width:92px;min-height:92px;font-size:2.1rem;padding:14px 16px}
+    .choices{gap:10px}
+    .shapes svg{width:58px;height:58px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>كام شكل؟</h1>
+  <p class="sub">عدّ الشكل اللي في المجموعتين، وبعدين اختار المجموع.</p>
+
+  <div class="board">
+    <section class="group">
+      <h2 id="g1-label">المجموعة الأولى</h2>
+      <ul class="shapes" id="g1" role="list" aria-labelledby="g1-label"></ul>
+    </section>
+    <section class="group">
+      <h2 id="g2-label">المجموعة التانية</h2>
+      <ul class="shapes" id="g2" role="list" aria-labelledby="g2-label"></ul>
+    </section>
+  </div>
+
+  <h2 class="q" id="q-label">المجموع كام؟</h2>
+  <div class="choices" id="choices" role="group" aria-labelledby="q-label"></div>
+
+  <div class="bar">
+    <button type="button" class="wide" id="new-round">جولة جديدة</button>
+  </div>
+
+  <p class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+</main>
+<script>
+(function(){
+  'use strict';
+
+  var PAIRS = [[1,1],[1,2],[2,1],[1,3],[2,2],[3,1],[1,4],[2,3],[3,2],[4,1]];
+  var DIGITS = {1:'١',2:'٢',3:'٣',4:'٤',5:'٥'};
+  var WORDS = {2:'اتنين',3:'تلاتة',4:'أربعة',5:'خمسة'};
+
+  var bag = [], prevKey = '', round = null, misses = 0;
+
+  var g1 = document.getElementById('g1');
+  var g2 = document.getElementById('g2');
+  var choicesEl = document.getElementById('choices');
+  var feedbackEl = document.getElementById('feedback');
+  var newRoundBtn = document.getElementById('new-round');
+  var game = document.querySelector('main');
+
+  function d(n){ return DIGITS[n] || String(n); }
+
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function dealPair(){
+    if (!bag.length) { bag = shuffle(PAIRS.slice()); }
+    if (bag.length > 1 && bag[0].join('+') === prevKey) {
+      var t = bag[0]; bag[0] = bag[1]; bag[1] = t;
+    }
+    var p = bag.shift();
+    prevKey = p.join('+');
+    return p;
+  }
+
+  function makeChoices(total){
+    var cand = [total-1, total+1, total-2, total+2].filter(function(n){
+      return n >= 2 && n <= 5 && n !== total;
+    });
+    shuffle(cand);
+    return shuffle([total].concat(cand.slice(0,2)));
+  }
+
+  function shapeSVG(kind){
+    if (kind === 'circle') {
+      return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="25" fill="#f6e7c4" stroke="#22201d" stroke-width="6"/></svg>';
+    }
+    return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="9" y="9" width="46" height="46" rx="7" fill="#dce8de" stroke="#22201d" stroke-width="6"/></svg>';
+  }
+
+  function fillGroup(list, count, kind, name){
+    var html = '';
+    for (var i = 0; i < count; i++) {
+      html += '<li aria-label="' + name + '">' + shapeSVG(kind) + '</li>';
+    }
+    list.innerHTML = html;
+  }
+
+  function setFeedback(text, tone){
+    feedbackEl.textContent = text;
+    feedbackEl.setAttribute('data-tone', tone || '');
+  }
+
+  function newRound(focusFirst){
+    var p = dealPair();
+    var a = p[0], b = p[1], total = a + b;
+    round = { a:a, b:b, total:total, choices:makeChoices(total), done:false };
+    misses = 0;
+
+    fillGroup(g1, a, 'circle', 'دايرة');
+    fillGroup(g2, b, 'square', 'مربع');
+
+    var html = '';
+    round.choices.forEach(function(v){
+      html += '<button type="button" class="num" data-v="' + v + '" aria-label="' + d(v) + ' ' + WORDS[v] + '">' + d(v) + '</button>';
+    });
+    choicesEl.innerHTML = html;
+
+    game.dataset.total = String(total);
+    game.dataset.a = String(a);
+    game.dataset.b = String(b);
+
+    setFeedback('جولة جديدة! بصّ على المجموعتين، وعدّ الشكل، وبعدين اختار المجموع.', '');
+
+    if (focusFirst) {
+      var first = choicesEl.querySelector('.num');
+      if (first) { first.focus(); }
+    }
+  }
+
+  function addChip(btn, text){
+    var s = document.createElement('span');
+    s.className = 'chip';
+    s.textContent = text;
+    btn.appendChild(s);
+  }
+
+  function lockChoices(){
+    Array.prototype.forEach.call(choicesEl.querySelectorAll('.num'), function(b){ b.disabled = true; });
+  }
+
+  function choose(btn){
+    if (!round || round.done) { return; }
+    var v = parseInt(btn.getAttribute('data-v'), 10);
+
+    if (v === round.total) {
+      round.done = true;
+      btn.classList.add('is-correct');
+      addChip(btn, 'صح ✓');
+      lockChoices();
+      setFeedback('إيه الشطارة دي! ' + d(round.a) + ' و ' + d(round.b) + ' يبقوا ' + d(round.total) + '. دوس «جولة جديدة» ونجرّب غيرها.', 'win');
+      newRoundBtn.focus();
+      return;
+    }
+
+    misses += 1;
+
+    if (misses === 1) {
+      btn.classList.add('is-tried');
+      addChip(btn, 'جرّب تاني');
+      setFeedback('قربت خالص! المجموعة الأولى فيها ' + d(round.a) + '، والمجموعة التانية فيها ' + d(round.b) + '. عدّهم مع بعض وجرّب تاني.', 'hint');
+      return;
+    }
+
+    round.done = true;
+    Array.prototype.forEach.call(choicesEl.querySelectorAll('.num'), function(b){
+      b.disabled = true;
+      if (parseInt(b.getAttribute('data-v'), 10) === round.total) {
+        b.classList.add('is-correct');
+        addChip(b, 'الإجابة ✓');
+      }
+    });
+    setFeedback('خلاص، هقولك: المجموعة الأولى فيها ' + d(round.a) + ' والمجموعة التانية فيها ' + d(round.b) + '، يعني المجموع ' + d(round.total) + '. دوس «جولة جديدة» وجرّب مرة تانية.', 'hint');
+  }
+
+  choicesEl.addEventListener('click', function(e){
+    var el = e.target;
+    while (el && el !== choicesEl && !(el.classList && el.classList.contains('num'))) {
+      el = el.parentNode;
+    }
+    if (el && el.classList && el.classList.contains('num') && !el.disabled) { choose(el); }
+  });
+
+  newRoundBtn.addEventListener('click', function(){ newRound(true); });
+
+  newRound(false);
+})();
+</script>
+</body>
+</html>
