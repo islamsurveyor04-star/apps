@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>حسابات مصنع أولاد عبدالرازق</title>
+<style>
+:root{
+  --bg:#ece9e3; --card:#ffffff; --card2:#f7f4ee; --ink:#221a12; --muted:#6f6455;
+  --line:#ddd3c3; --brand:#2a1d11; --brand2:#3d2a17; --brass:#b3863a; --brass2:#d9b26a;
+  --green:#1e7a46; --green-bg:#e3f2e8; --red:#b3261e; --red-bg:#fbe7e4;
+  --blue:#1d5fa8; --blue-bg:#e4eef8; --amber:#9a6a00; --amber-bg:#fbf0d3;
+  --shadow:0 2px 10px rgba(42,29,17,.08),0 1px 3px rgba(42,29,17,.06);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#171310;--card:#231d17;--card2:#2a231b;--ink:#f2ead9;--muted:#b3a58d;
+  --line:#40352a;--brand:#120d08;--brand2:#1e150c;--brass:#d9b26a;--brass2:#e8cc8f;
+  --green:#5cc98a;--green-bg:#173325;--red:#ff9a92;--red-bg:#3d1d1a;
+  --blue:#8fc0f2;--blue-bg:#1b2f47;--amber:#eec25e;--amber-bg:#3a2f12;
+  --shadow:0 2px 10px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px 48px}
+
+/* ===== brand header ===== */
+header.brand{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 70%,#54391c 130%);
+  color:#f5ecda;padding:22px 0 18px;border-bottom:3px solid var(--brass)}
+header.brand .wrap{padding-bottom:0}
+.brand-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand-mark{width:54px;height:54px;flex:0 0 54px;border:2px solid var(--brass2);border-radius:14px;
+  display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--brass2);
+  background:rgba(255,255,255,.05)}
+header.brand h1{margin:0;font-size:clamp(22px,5vw,32px);font-weight:800;letter-spacing:.2px}
+header.brand .sub{color:#d8c9a8;font-size:14px;margin-top:2px}
+.brand-stats{margin-inline-start:auto;display:flex;gap:10px;flex-wrap:wrap}
+.brand-stat{background:rgba(255,255,255,.07);border:1px solid rgba(217,178,106,.45);
+  border-radius:12px;padding:6px 14px;text-align:center;min-width:104px}
+.brand-stat b{display:block;font-size:19px;color:#fff}
+.brand-stat span{font-size:12px;color:#d8c9a8}
+
+/* ===== tabs ===== */
+nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);
+  padding:12px 0 10px;border-bottom:1px solid var(--line)}
+nav.tabs .wrap{padding-bottom:0;display:flex;flex-wrap:wrap;gap:8px}
+.tab-btn{min-height:50px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--card);font-weight:700;font-size:16px;color:var(--ink);transition:.15s}
+.tab-btn:hover{border-color:var(--brass)}
+.tab-btn.active{background:var(--brand);color:#f5ecda;border-color:var(--brand);
+  box-shadow:inset 0 -3px 0 var(--brass)}
+@media (prefers-color-scheme:dark){.tab-btn.active{background:#000;border-color:var(--brass)}}
+@media(max-width:640px){
+  nav.tabs .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .tab-btn{padding:8px 4px;font-size:15px;border-radius:14px;line-height:1.3}
+}
+
+/* ===== general ===== */
+main{padding-top:18px}
+h2.sec{font-size:23px;margin:4px 0 4px;font-weight:800}
+p.sec-sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.card h3{margin:0 0 12px;font-size:19px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:16px}
+.kpi .lbl{color:var(--muted);font-size:14px;font-weight:700}
+.kpi .val{font-size:clamp(21px,4.5vw,28px);font-weight:800;margin-top:2px}
+.kpi .hint{font-size:13px;color:var(--muted)}
+.kpi.gold{border-top:4px solid var(--brass)} .kpi.grn{border-top:4px solid var(--green)}
+.kpi.red{border-top:4px solid var(--red)} .kpi.blu{border-top:4px solid var(--blue)}
+.pos{color:var(--green)} .neg{color:var(--red)} .muted{color:var(--muted)}
+.badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.b-gold{background:var(--amber-bg);color:var(--amber)} .b-grn{background:var(--green-bg);color:var(--green)}
+.b-red{background:var(--red-bg);color:var(--red)} .b-blu{background:var(--blue-bg);color:var(--blue)}
+.b-grey{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.btn{min-height:52px;padding:10px 22px;border-radius:13px;border:1.5px solid var(--line);
+  background:var(--card);font-weight:800;font-size:16px;display:inline-flex;align-items:center;
+  justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{border-color:var(--brass)}
+.btn.primary{background:var(--brand);color:#f5ecda;border-color:var(--brand);
+  box-shadow:inset 0 -3px 0 var(--brass)}
+@media (prefers-color-scheme:dark){.btn.primary{background:#000;border-color:var(--brass)}}
+.btn.gold{background:var(--brass);border-color:var(--brass);color:#241a08}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{color:var(--red);border-color:var(--red)}
+.btn.small{min-height:44px;padding:6px 16px;font-size:15px;border-radius:11px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.empty{text-align:center;color:var(--muted);padding:28px 12px;font-size:16px}
+.empty .big{font-size:38px;display:block;margin-bottom:6px}
+
+/* ===== forms ===== */
+form .fgrid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){form .fgrid{grid-template-columns:1fr 1fr}form .fgrid .full{grid-column:1/-1}}
+label.f{display:block;font-weight:700;font-size:15px}
+label.f span{display:block;margin-bottom:5px;color:var(--muted);font-size:14px}
+input[type=text],input[type=number],input[type=tel],input[type=date],select,textarea{
+  width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);
+  border-radius:12px;background:var(--card);font-size:17px}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brass);outline-offset:1px;border-color:var(--brass)}
+details.add{margin-bottom:16px}
+details.add>summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;
+  gap:10px;background:var(--brand);color:#f5ecda;font-weight:800;font-size:18px;
+  padding:12px 20px;border-radius:14px;box-shadow:inset 0 -3px 0 var(--brass)}
+@media (prefers-color-scheme:dark){details.add>summary{background:#000;border:1px solid var(--brass)}}
+details.add>summary::-webkit-details-marker{display:none}
+details.add .card{border-top:none;border-radius:0 0 var(--r) var(--r);margin-bottom:0}
+details.add[open]>summary{border-radius:14px 14px 0 0}
+
+/* ===== lists / tables as rows ===== */
+.rowitem{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 4px;
+  border-bottom:1px solid var(--line)}
+.rowitem:last-child{border-bottom:none}
+.rowitem .grow{flex:1;min-width:170px}
+.rowitem .t{font-weight:800;font-size:17px}
+.rowitem .s{color:var(--muted);font-size:14px}
+.rowitem .amt{font-weight:800;font-size:18px;white-space:nowrap}
+.totals{display:grid;gap:8px;margin-top:14px}
+.totals .tr{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;
+  background:var(--card2);border:1px solid var(--line);border-radius:11px;font-size:16px}
+.totals .tr b{font-size:17px}
+.totals .tr.grand{background:var(--brand);color:#f5ecda;border-color:var(--brand);font-weight:800}
+@media (prefers-color-scheme:dark){.totals .tr.grand{background:#000;border-color:var(--brass)}}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.toolbar input[type=text]{flex:1;min-width:180px}
+.toolbar select{width:auto;min-width:150px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--card2);border-radius:999px;
+  padding:5px 14px;font-size:14px;font-weight:700}
+.note-box{background:var(--amber-bg);border:1px solid var(--brass);border-radius:12px;
+  padding:12px 16px;font-size:15px;margin:12px 0}
+.spec-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.spec-grid{grid-template-columns:1fr 1fr}}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:18px}
+.spec h3{margin:0 0 4px;font-size:20px}
+.spec .dims{font-size:24px;font-weight:800;color:var(--brass);direction:ltr;text-align:right}
+.spec ul{margin:10px 0 0;padding-inline-start:20px}
+.spec li{margin:4px 0}
+.wardrobe{display:flex;gap:4px;margin:14px 0 6px;height:104px}
+.wardrobe div{border:2px solid var(--brass);border-radius:8px;background:var(--card2);
+  display:grid;place-items:center;font-weight:800;font-size:18px;position:relative}
+.wardrobe div small{position:absolute;bottom:6px;font-size:12px;color:var(--muted);font-weight:700}
+.env-bar{height:14px;border-radius:999px;background:var(--red-bg);overflow:hidden;margin:8px 0}
+.env-bar i{display:block;height:100%;background:var(--green);border-radius:999px}
+.toast{position:fixed;inset-inline:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:60;background:var(--brand);color:#f5ecda;border:1px solid var(--brass);
+  border-radius:14px;padding:14px 20px;font-weight:800;text-align:center;
+  box-shadow:0 8px 28px rgba(0,0,0,.3);display:none}
+@media (prefers-color-scheme:dark){.toast{background:#000}}
+.toast.show{display:block}
+.tabset-row{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabset-row:last-child{border-bottom:none}
+.tabset-row .grow{flex:1;min-width:150px;font-weight:800;font-size:17px}
+.icon-btn{min-width:52px;min-height:52px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--card);font-size:20px;font-weight:800}
+label.hidechk{display:flex;align-items:center;gap:9px;min-height:52px;padding:6px 14px;
+  border:1.5px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer;background:var(--card)}
+label.hidechk input{width:24px;height:24px;accent-color:var(--brass)}
+.qline{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;
+  margin-bottom:12px;background:var(--card2)}
+@media(min-width:760px){.qline{grid-template-columns:2.2fr .7fr 1fr 1.1fr auto;align-items:end}}
+.qline .lt{font-weight:800;font-size:18px;align-self:center;white-space:nowrap}
+footer.appfoot{text-align:center;color:var(--muted);font-size:13px;padding:8px 0 4px}
+@media print{nav.tabs,.btn,details.add,header .brand-stats{display:none!important}
+  body{background:#fff}.card,.kpi,.spec{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="wrap">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">ع</div>
+      <div>
+        <h1>أولاد عبدالرازق للأثاث</h1>
+        <div class="sub">حسابات المصنع — سمالوط • تصنيع حسب الطلب</div>
+      </div>
+      <div class="brand-stats" id="brandStats"></div>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="أقسام البرنامج"><div class="wrap" id="tabBar"></div></nav>
+<main class="wrap" id="main"></main>
+<footer class="appfoot wrap">أولاد عبدالرازق للأثاث — سمالوط</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= الثوابت وقاعدة بيانات الستاندر ================= */
+var TABS=[
+ {id:"home",label:"الرئيسية"},
+ {id:"orders",label:"الطلبيات"},
+ {id:"quote",label:"المقايسة والتسعير"},
+ {id:"standard",label:"قاعدة البيانات"},
+ {id:"suppliers",label:"الموردين والأسعار"},
+ {id:"craftsmen",label:"الصنايعية"},
+ {id:"debts",label:"الديون والتسكير"},
+ {id:"vault",label:"الخزنة والظروف"},
+ {id:"settings",label:"الإعدادات"}
+];
+var STATUSES=["جديدة","نجارة","تشطيب","جاهزة للتسليم","اتسلمت","متوقفة"];
+var BEDROOM={
+ name:"غرفة نوم ستاندر",
+ refMaterials:22291,
+ pieces:[
+  {name:"دولاب",dims:"260×59×237",qty:1,notes:"أقسام 82 / 84 / 82 — أرفف عمق 37.5 — ضلف جرار كبس 89×216 عدد 2 و93×216 — قطاعات كبس 2×2.3 وفراغ 15 سم"},
+  {name:"سرير",dims:"160×195",qty:1,notes:"رأس السرير 152"},
+  {name:"تسريحة",dims:"140×40×80",qty:1,notes:"مراية 120×100"},
+  {name:"كومودينو",dims:"50×40×50",qty:2,notes:""},
+  {name:"بانكيت",dims:"120×40",qty:1,notes:""}
+ ],
+ materials:[
+  "أبلكاش 3 مم: 120 قطعة — 30 لوح — هالك 14%",
+  "MDF 18: ست قطع",
+  "MDF 12: أربع قطع",
+  "الدرج: إطار موسكي + قاعدة أبلكاش + وش MDF 18",
+  "ضلف جرار كبس: 89×216 عدد 2 + 93×216",
+  "قطاعات كبس 2×2.3 — فراغ 15 سم"
+ ]
+};
+var KIDS_LINES=["سرير أطفال","دولاب","مكتب / تسريحة","كومودينو","تشطيب","خامات"];
+var CORNER_LINES=["قاعدة الركنة","ضهر الركنة","مساند","شلت وقماش","إسفنج","تشطيب ودهان","خامات وأخشاب"];
+
+/* ================= الحالة والحفظ ================= */
+var KEY="awlad-factory-accounts-v1";
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function blankQuote(){return {id:uid(),customer:"",title:"",date:today(),marginPct:20,lines:[]}}
+function defaultState(){return {
+ tabOrder:TABS.map(function(t){return t.id}),hiddenTabs:[],
+ orders:[],suppliers:[],craftsmen:[],debts:[],vault:[],quotes:[],
+ draftQuote:blankQuote()
+}}
+var state=defaultState();
+var storageOK=true;
+try{
+  var raw=localStorage.getItem(KEY);
+  if(raw){var parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object"){
+    state=Object.assign(defaultState(),parsed);
+    if(!state.draftQuote)state.draftQuote=blankQuote();
+  }}
+}catch(e){storageOK=false}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}
+  catch(e){storageOK=false}
+}
+var ui={tab:"home",orderId:null,orderSearch:"",orderStatus:"الكل",debtFilter:"مفتوحة"};
+
+/* ================= أدوات ================= */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function n(v){var x=parseFloat(v);return isNaN(x)?0:x}
+function money(v){var x=Math.round(n(v));return x.toLocaleString("en-US")+" جنيه"}
+function num(v){return Math.round(n(v)).toLocaleString("en-US")}
+function fmtDate(d){if(!d)return "—";var p=String(d).split("-");
+  return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d}
+var toastTimer=null;
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;
+  t.classList.add("show");clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+function copyText(text,msg){
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;
+    ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");toast(msg||"اتنسخ ✓")}
+    catch(e){toast("النسخ ما نفعش هنا — حدد النص يدوي")}
+    document.body.removeChild(ta)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast(msg||"اتنسخ ✓")},fallback);
+  }else fallback();
+}
+function download(name,text,type){
+  var blob=new Blob([text],{type:type||"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
+}
+function findById(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null}
+function statusBadge(s){
+  var cls=s==="اتسلمت"?"b-grn":s==="جاهزة للتسليم"?"b-gold":s==="متوقفة"?"b-red":
+    s==="نجارة"||s==="تشطيب"?"b-blu":"b-grey";
+  return '<span class="badge '+cls+'">'+esc(s)+"</span>";
+}
+
+/* ================= حسابات ================= */
+function orderCalc(o){
+  var carp=0,fin=0,mat=0;
+  (o.pieces||[]).forEach(function(p){var q=n(p.qty)||0;
+    carp+=q*n(p.carpentry);fin+=q*n(p.finishing);mat+=q*n(p.materials)});
+  var cost=carp+fin+mat;
+  var paid=0;(o.payments||[]).forEach(function(p){paid+=n(p.amount)});
+  var exp=0;(o.expenses||[]).forEach(function(p){exp+=n(p.amount)});
+  var price=n(o.price);
+  return {carp:carp,fin:fin,mat:mat,cost:cost,paid:paid,exp:exp,price:price,
+    remain:price-paid,env:paid-exp,margin:price-cost,
+    marginPct:cost>0?((price-cost)/cost*100):0};
+}
+function craftCalc(c){var due=0,paid=0;
+  (c.ledger||[]).forEach(function(e){if(e.type==="مستحق")due+=n(e.amount);else paid+=n(e.amount)});
+  return {due:due,paid:paid,balance:due-paid};}
+function debtCalc(d){var paid=n(d.paid);return {amount:n(d.amount),paid:paid,remain:n(d.amount)-paid}}
+function vaultCalc(){
+  var envTotal=0;state.orders.forEach(function(o){envTotal+=orderCalc(o).env});
+  var genIn=0,genOut=0;
+  state.vault.forEach(function(v){if(v.type==="دخول")genIn+=n(v.amount);else genOut+=n(v.amount)});
+  return {envTotal:envTotal,genIn:genIn,genOut:genOut,genNet:genIn-genOut,
+    total:envTotal+genIn-genOut};
+}
+function quoteCalc(q){
+  var cats={"نجارة":0,"تشطيب":0,"خامات":0,"أخرى":0},total=0;
+  (q.lines||[]).forEach(function(l){var t=n(l.qty)*n(l.price);total+=t;
+    if(cats[l.cat]==null)cats[l.cat]=0;cats[l.cat]+=t});
+  var margin=total*n(q.marginPct)/100;
+  return {cats:cats,total:total,margin:margin,grand:total+margin};
+}
+/* ================= التبويبات والرسم ================= */
+function tabLabel(id){for(var i=0;i<TABS.length;i++)if(TABS[i].id===id)return TABS[i].label;return id}
+function visibleTabs(){
+  var order=state.tabOrder.filter(function(id){return tabLabel(id)!==id||id==="home"});
+  TABS.forEach(function(t){if(order.indexOf(t.id)<0)order.push(t.id)});
+  return order.filter(function(id){return state.hiddenTabs.indexOf(id)<0||id==="settings"});
+}
+function renderTabs(){
+  document.getElementById("tabBar").innerHTML=visibleTabs().map(function(id){
+    return '<button type="button" class="tab-btn'+(ui.tab===id?" active":"")+
+      '" data-act="tab" data-id="'+id+'">'+esc(tabLabel(id))+"</button>";
+  }).join("");
+  var v=vaultCalc();
+  var active=state.orders.filter(function(o){return o.status!=="اتسلمت"}).length;
+  document.getElementById("brandStats").innerHTML=
+    '<div class="brand-stat"><b>'+num(v.total)+'</b><span>الخزنة (جنيه)</span></div>'+
+    '<div class="brand-stat"><b>'+active+'</b><span>طلبية شغالة</span></div>';
+}
+function render(){
+  if(visibleTabs().indexOf(ui.tab)<0)ui.tab="home";
+  renderTabs();
+  var m=document.getElementById("main");
+  if(ui.tab==="home")m.innerHTML=viewHome();
+  else if(ui.tab==="orders")m.innerHTML=ui.orderId?viewOrderDetail():viewOrders();
+  else if(ui.tab==="quote")m.innerHTML=viewQuote();
+  else if(ui.tab==="standard")m.innerHTML=viewStandard();
+  else if(ui.tab==="suppliers")m.innerHTML=viewSuppliers();
+  else if(ui.tab==="craftsmen")m.innerHTML=viewCraftsmen();
+  else if(ui.tab==="debts")m.innerHTML=viewDebts();
+  else if(ui.tab==="vault")m.innerHTML=viewVault();
+  else if(ui.tab==="settings")m.innerHTML=viewSettings();
+  window.scrollTo(0,0);
+}
+function rerenderKeepScroll(){
+  var y=window.scrollY;var m=document.getElementById("main");
+  var keep=ui.tab;
+  renderTabs();
+  if(keep==="orders"&&ui.orderId)m.innerHTML=viewOrderDetail();
+  else if(keep==="orders")m.innerHTML=viewOrders();
+  else if(keep==="quote")m.innerHTML=viewQuote();
+  else if(keep==="suppliers")m.innerHTML=viewSuppliers();
+  else if(keep==="craftsmen")m.innerHTML=viewCraftsmen();
+  else if(keep==="debts")m.innerHTML=viewDebts();
+  else if(keep==="vault")m.innerHTML=viewVault();
+  else if(keep==="settings")m.innerHTML=viewSettings();
+  else if(keep==="standard")m.innerHTML=viewStandard();
+  else m.innerHTML=viewHome();
+  window.scrollTo(0,y);
+}
+
+/* ================= الرئيسية ================= */
+function viewHome(){
+  var agreed=0,collected=0,remain=0,cost=0;
+  state.orders.forEach(function(o){var c=orderCalc(o);
+    agreed+=c.price;collected+=c.paid;remain+=Math.max(c.remain,0);cost+=c.cost});
+  var v=vaultCalc();
+  var debtFor=0,debtAgainst=0;
+  state.debts.forEach(function(d){if(d.closed)return;var r=debtCalc(d).remain;
+    if(d.type==="لينا")debtFor+=r;else debtAgainst+=r});
+  var craftOwed=0;state.craftsmen.forEach(function(c){
+    var b=craftCalc(c).balance;if(b>0)craftOwed+=b});
+  var ready=state.orders.filter(function(o){return o.status==="جاهزة للتسليم"});
+  var negEnv=state.orders.filter(function(o){return orderCalc(o).env<0});
+  var recent=state.orders.slice(-5).reverse();
+  var h='<h2 class="sec">نظرة سريعة على المصنع</h2>'+
+    '<p class="sec-sub">كل الأرقام دي بتتحسب لوحدها من الطلبيات والظروف والخزنة.</p>';
+  if(!storageOK)h+='<div class="note-box">تنبيه: الحفظ على الجهاز مش شغال في المتصفح ده دلوقتي. '+
+    'خد نسخة احتياطية من الإعدادات بعد ما تدخل بياناتك.</div>';
+  h+='<div class="grid kpis">'+
+    kpi("gold","الخزنة دلوقتي",money(v.total),"ظروف الطلبيات + حركات عامة")+
+    kpi("blu","اتحصل من العملاء",money(collected),"من إجمالي متفق عليه "+money(agreed))+
+    kpi("red","باقي على العملاء",money(remain),"لسه ما اتحصلش")+
+    kpi("grn","تكلفة الشغل المسجلة",money(cost),"نجارة + تشطيب + خامات")+
+    kpi("","ديون لينا بره",money(debtFor),"مفتوحة لسه")+
+    kpi("red","ديون علينا",money(debtAgainst),"مفتوحة لسه")+
+    kpi("gold","مستحقات صنايعية",money(craftOwed),"اللي ليهم عندنا")+
+    kpi("blu","طلبيات شغالة",num(state.orders.filter(function(o){return o.status!=="اتسلمت"}).length),
+      "من أصل "+num(state.orders.length)+" طلبية")+
+    "</div>";
+  h+='<div class="btn-row">'+
+    '<button class="btn primary" data-act="goto-new-order">＋ طلبية جديدة</button>'+
+    '<button class="btn gold" data-act="tab" data-id="quote">مقايسة وتسعير</button>'+
+    '<button class="btn" data-act="tab" data-id="vault">الخزنة والظروف</button>'+
+    '<button class="btn" data-act="tab" data-id="standard">ستاندر غرفة النوم</button></div>';
+  if(ready.length||negEnv.length){
+    h+='<div class="card" style="margin-top:16px"><h3>محتاج انتباهك</h3>';
+    ready.forEach(function(o){h+='<div class="rowitem"><div class="grow"><div class="t">'+
+      esc(o.title||"طلبية")+" — "+esc(o.customer)+'</div><div class="s">جاهزة للتسليم • الباقي '+
+      money(orderCalc(o).remain)+'</div></div>'+
+      '<button class="btn small" data-act="open-order" data-id="'+o.id+'">افتح</button></div>'});
+    negEnv.forEach(function(o){h+='<div class="rowitem"><div class="grow"><div class="t">'+
+      esc(o.title||"طلبية")+" — "+esc(o.customer)+'</div><div class="s neg">ظرفها بالسالب: اتصرف عليها '+
+      money(-orderCalc(o).env)+' زيادة عن اللي دخلها</div></div>'+
+      '<button class="btn small" data-act="open-order" data-id="'+o.id+'">افتح الظرف</button></div>'});
+    h+="</div>";
+  }
+  h+='<div class="card" style="margin-top:16px"><h3>آخر الطلبيات</h3>';
+  if(!recent.length)h+='<div class="empty"><span class="big">🪑</span>لسه ما فيش طلبيات.'+
+    '<br>ابدأ بأول طلبية من زرار «طلبية جديدة».</div>';
+  else recent.forEach(function(o){h+=orderRow(o)});
+  h+="</div>";
+  h+='<div class="card"><h3>ستاندر غرفة النوم جاهز للتسعير</h3>'+
+    '<p class="muted" style="margin:0">دولاب 260×59×237 • سرير 160×195 • تسريحة 140×40×80 • '+
+    'كومودينو 50×40×50 عدد 2 • بانكيت 120×40 — تكلفة خامات مرجعية '+money(BEDROOM.refMaterials)+
+    ' (مش سعر بيع).</p><div class="btn-row">'+
+    '<button class="btn gold" data-act="quote-template" data-id="bedroom">سعّر غرفة نوم</button>'+
+    '<button class="btn" data-act="quote-template" data-id="kids">قالب غرفة أطفال</button>'+
+    '<button class="btn" data-act="quote-template" data-id="corner">قالب ركنة</button></div></div>';
+  return h;
+}
+function kpi(cls,lbl,val,hint){
+  return '<div class="kpi '+cls+'"><div class="lbl">'+lbl+'</div><div class="val">'+val+
+    '</div><div class="hint">'+hint+"</div></div>";
+}
+function orderRow(o){
+  var c=orderCalc(o);
+  return '<div class="rowitem"><div class="grow"><div class="t">'+esc(o.title||"طلبية")+
+    " — "+esc(o.customer)+'</div><div class="s">'+statusBadge(o.status)+
+    " &nbsp;اتفاق "+money(c.price)+" • اتحصل "+money(c.paid)+" • الباقي "+money(c.remain)+
+    (o.delivery?" • تسليم "+fmtDate(o.delivery):"")+'</div></div>'+
+    '<div class="amt '+(c.env<0?"neg":"pos")+'">الظرف<br>'+money(c.env)+"</div>"+
+    '<button class="btn small primary" data-act="open-order" data-id="'+o.id+'">افتح</button></div>';
+}
+
+/* ================= الطلبيات ================= */
+function orderForm(){
+  return '<details class="add" id="newOrderBox"><summary>＋ طلبية جديدة</summary><div class="card">'+
+  '<form data-form="order"><div class="fgrid">'+
+  fld("اسم العميل *","customer","text","مثال: محمد أحمد",1)+
+  fld("رقم الموبايل","phone","tel","01xxxxxxxxx")+
+  fld("اسم الطلبية *","title","text","مثال: غرفة نوم كاملة",1)+
+  fld("السعر المتفق عليه (جنيه)","price","number","0")+
+  fld("العربون المستلم (جنيه)","deposit","number","0")+
+  fld("تاريخ الطلبية","date","date","",0,today())+
+  fld("ميعاد التسليم المتفق عليه","delivery","date","")+
+  '<label class="f"><span>الحالة</span><select name="status">'+
+    STATUSES.map(function(s){return "<option>"+s+"</option>"}).join("")+"</select></label>"+
+  '<label class="f full"><span>ملاحظات</span><textarea name="notes" placeholder="أي اتفاقات خاصة، لون، قماش، مقاسات..."></textarea></label>'+
+  '</div><div class="btn-row"><button class="btn primary" type="submit">احفظ الطلبية</button></div>'+
+  "</form></div></details>";
+}
+function fld(label,name,type,ph,req,val){
+  return '<label class="f"><span>'+label+'</span><input type="'+type+'" name="'+name+
+    '" placeholder="'+esc(ph||"")+'"'+(type==="number"?' inputmode="decimal" step="any" min="0"':"")+
+    (req?" required":"")+(val?' value="'+esc(val)+'"':"")+"></label>";
+}
+function viewOrders(){
+  var h='<h2 class="sec">الطلبيات</h2><p class="sec-sub">كل طلبية ليها قطعها وبنودها وظرفها: '+
+    'الفلوس اللي جاتلها واتصرف منها كام والباقي كام.</p>'+orderForm();
+  h+='<div class="toolbar"><input type="text" id="orderSearch" placeholder="دوّر باسم العميل أو الطلبية..." value="'+
+    esc(ui.orderSearch)+'" aria-label="بحث في الطلبيات">'+
+    '<select id="orderStatus" aria-label="تصفية بالحالة"><option>الكل</option>'+
+    STATUSES.map(function(s){return "<option"+(ui.orderStatus===s?" selected":"")+">"+s+"</option>"}).join("")+
+    "</select></div>";
+  var list=state.orders.slice().reverse().filter(function(o){
+    var q=ui.orderSearch.trim();
+    var okQ=!q||(o.customer+" "+o.title+" "+(o.phone||"")).indexOf(q)>=0;
+    var okS=ui.orderStatus==="الكل"||o.status===ui.orderStatus;
+    return okQ&&okS;
+  });
+  h+='<div class="card">';
+  if(!state.orders.length)h+='<div class="empty"><span class="big">📋</span>لسه ما فيش طلبيات مسجلة.</div>';
+  else if(!list.length)h+='<div class="empty">ما فيش طلبيات مطابقة للبحث ده.</div>';
+  else list.forEach(function(o){h+=orderRow(o)});
+  h+="</div>";
+  return h;
+}
+function viewOrderDetail(){
+  var o=findById(state.orders,ui.orderId);
+  if(!o){ui.orderId=null;return viewOrders()}
+  var c=orderCalc(o);
+  var pct=c.paid>0?Math.min(100,Math.max(0,c.env/c.paid*100)):0;
+  var h='<button class="btn small" data-act="back-orders">→ كل الطلبيات</button>'+
+   '<h2 class="sec" style="margin-top:12px">'+esc(o.title||"طلبية")+" — "+esc(o.customer)+"</h2>"+
+   '<p class="sec-sub">'+statusBadge(o.status)+
+   (o.phone?" &nbsp;📞 "+esc(o.phone):"")+
+   (o.date?" &nbsp;• اتطلبت "+fmtDate(o.date):"")+
+   (o.delivery?" &nbsp;• التسليم "+fmtDate(o.delivery):"")+"</p>";
+  if(o.notes)h+='<div class="note-box">'+esc(o.notes)+"</div>";
+  h+='<div class="grid kpis">'+
+    kpi("blu","السعر المتفق عليه",money(c.price),"")+
+    kpi("grn","اتحصل",money(c.paid),"الباقي على العميل "+money(c.remain))+
+    kpi("gold","تكلفة الشغل",money(c.cost),"هامش "+money(c.margin)+
+      (c.cost>0?" ("+c.marginPct.toFixed(1)+"٪)":""))+
+    kpi(c.env<0?"red":"grn","رصيد ظرف الطلبية",money(c.env),
+      "دخلها "+money(c.paid)+" واتصرف "+money(c.exp))+"</div>";
+
+  /* تعديل أساسي */
+  h+='<details class="add" style="margin-top:16px"><summary>✎ تعديل بيانات الطلبية</summary><div class="card">'+
+   '<form data-form="order-edit" data-id="'+o.id+'"><div class="fgrid">'+
+   fld("اسم العميل","customer","text","",1,o.customer)+
+   fld("رقم الموبايل","phone","tel","",0,o.phone||"")+
+   fld("اسم الطلبية","title","text","",1,o.title)+
+   fld("السعر المتفق عليه (جنيه)","price","number","0",0,o.price||"")+
+   fld("تاريخ الطلبية","date","date","",0,o.date||"")+
+   fld("ميعاد التسليم","delivery","date","",0,o.delivery||"")+
+   '<label class="f"><span>الحالة</span><select name="status">'+
+     STATUSES.map(function(s){return "<option"+(o.status===s?" selected":"")+">"+s+"</option>"}).join("")+
+     "</select></label>"+
+   '<label class="f full"><span>ملاحظات</span><textarea name="notes">'+esc(o.notes||"")+"</textarea></label>"+
+   '</div><div class="btn-row"><button class="btn primary" type="submit">احفظ التعديل</button>'+
+   '<button class="btn danger" type="button" data-act="del-order" data-id="'+o.id+'">احذف الطلبية</button></div>'+
+   "</form></div></details>";
+
+  /* القطع والبنود */
+  h+='<div class="card"><h3>القطع والبنود</h3>';
+  if(!(o.pieces||[]).length)h+='<div class="empty">لسه ما فيش قطع. ضيف قطعة قطعة بتكلفتها، '+
+    'أو نزّل قطع غرفة النوم الستاندر جاهزة بالمقاسات.</div>';
+  (o.pieces||[]).forEach(function(p){
+    var t=n(p.qty)*(n(p.carpentry)+n(p.finishing)+n(p.materials));
+    h+='<div class="rowitem"><div class="grow"><div class="t">'+esc(p.name)+
+      (p.dims?' <span class="muted" dir="ltr">'+esc(p.dims)+"</span>":"")+
+      " × "+num(p.qty)+'</div><div class="s">نجارة '+money(n(p.qty)*n(p.carpentry))+
+      " • تشطيب "+money(n(p.qty)*n(p.finishing))+" • خامات "+money(n(p.qty)*n(p.materials))+
+      (p.notes?" • "+esc(p.notes):"")+'</div></div><div class="amt">'+money(t)+"</div>"+
+      '<button class="btn small danger" data-act="del-piece" data-id="'+p.id+'">حذف</button></div>';
+  });
+  h+='<div class="totals">'+
+    trow("إجمالي النجارة",money(c.carp))+trow("إجمالي التشطيب",money(c.fin))+
+    trow("إجمالي الخامات",money(c.mat))+trow("إجمالي تكلفة الطلبية",money(c.cost),1)+
+    trow("السعر المتفق عليه",money(c.price))+
+    trow("الهامش (السعر − التكلفة)",money(c.margin)+(c.cost>0?" — "+c.marginPct.toFixed(1)+"٪":""))+
+    "</div>";
+  h+='<div class="btn-row"><button class="btn gold" data-act="add-bedroom-pieces">نزّل قطع غرفة النوم الستاندر</button></div>';
+  h+='<details class="add" style="margin-top:14px"><summary>＋ ضيف قطعة / بند</summary><div class="card">'+
+   '<form data-form="piece" data-id="'+o.id+'"><div class="fgrid">'+
+   fld("اسم القطعة *","name","text","مثال: دولاب",1)+
+   fld("المقاس","dims","text","مثال: 260×59×237")+
+   fld("العدد","qty","number","1",0,"1")+
+   fld("نجارة القطعة (جنيه)","carpentry","number","0")+
+   fld("تشطيب القطعة (جنيه)","finishing","number","0")+
+   fld("خامات القطعة (جنيه)","materials","number","0")+
+   '<label class="f full"><span>ملاحظات القطعة</span><input type="text" name="notes" placeholder="تفاصيل التنفيذ"></label>'+
+   '</div><div class="btn-row"><button class="btn primary" type="submit">ضيف القطعة</button></div>'+
+   "</form></div></details></div>";
+
+  /* الظرف */
+  h+='<div class="card"><h3>ظرف الطلبية</h3>'+
+   '<p class="muted" style="margin-top:0">فلوس الطلبية دي بالذات: جالها كام، اتصرف منها كام، والباقي في ظرفها كام.</p>'+
+   '<div class="env-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'+
+   '<div class="totals">'+trow("دخل الظرف (عربون ودفعات العميل)",money(c.paid))+
+   trow("اتصرف من الظرف",money(c.exp))+trow("الباقي في الظرف",money(c.env),1)+
+   trow("الباقي على العميل من السعر",money(c.remain))+"</div>";
+  h+='<h3 style="margin-top:20px">دفعات العميل</h3>';
+  if(!(o.payments||[]).length)h+='<div class="empty">لسه ما فيش دفعات مسجلة.</div>';
+  (o.payments||[]).slice().reverse().forEach(function(p){
+    h+='<div class="rowitem"><div class="grow"><div class="t pos">+ '+money(p.amount)+
+      '</div><div class="s">'+fmtDate(p.date)+(p.note?" • "+esc(p.note):"")+'</div></div>'+
+      '<button class="btn small danger" data-act="del-payment" data-id="'+p.id+'">حذف</button></div>'});
+  h+='<form data-form="payment" data-id="'+o.id+'" style="margin-top:12px"><div class="fgrid">'+
+   fld("مبلغ الدفعة (جنيه) *","amount","number","0",1)+
+   fld("التاريخ","date","date","",0,today())+
+   '<label class="f full"><span>بيان</span><input type="text" name="note" placeholder="عربون / دفعة عند التسليم..."></label>'+
+   '</div><div class="btn-row"><button class="btn green" type="submit">سجّل الدفعة</button></div></form>';
+  h+='<h3 style="margin-top:22px">المصروفات من الظرف</h3>';
+  if(!(o.expenses||[]).length)h+='<div class="empty">لسه ما اتصرفش حاجة من ظرفها.</div>';
+  (o.expenses||[]).slice().reverse().forEach(function(p){
+    h+='<div class="rowitem"><div class="grow"><div class="t neg">− '+money(p.amount)+
+      '</div><div class="s">'+esc(p.cat||"مصروف")+" • "+fmtDate(p.date)+
+      (p.note?" • "+esc(p.note):"")+'</div></div>'+
+      '<button class="btn small danger" data-act="del-expense" data-id="'+p.id+'">حذف</button></div>'});
+  h+='<form data-form="expense" data-id="'+o.id+'" style="margin-top:12px"><div class="fgrid">'+
+   fld("المبلغ (جنيه) *","amount","number","0",1)+
+   '<label class="f"><span>نوع المصروف</span><select name="cat">'+
+   ["خامات","أجرة نجارة","أجرة تشطيب","نقل","إكسسوار","أخرى"].map(function(x){
+     return "<option>"+x+"</option>"}).join("")+"</select></label>"+
+   fld("التاريخ","date","date","",0,today())+
+   '<label class="f"><span>بيان</span><input type="text" name="note" placeholder="اتصرف في إيه بالظبط"></label>'+
+   '</div><div class="btn-row"><button class="btn primary" type="submit">سجّل المصروف</button></div></form>';
+  h+="</div>";
+  return h;
+}
+function trow(lbl,val,grand){
+  return '<div class="tr'+(grand?" grand":"")+'"><span>'+lbl+"</span><b>"+val+"</b></div>";
+}
+/* ================= المقايسة والتسعير ================= */
+function loadTemplate(kind){
+  var q=blankQuote();
+  if(kind==="bedroom"){
+    q.title="غرفة نوم ستاندر";
+    q.lines=BEDROOM.pieces.map(function(p){return {id:uid(),
+      name:p.name+" "+p.dims+(p.notes?" — "+p.notes:""),qty:p.qty,cat:"نجارة",price:""}});
+    q.lines.push({id:uid(),name:"تشطيب الغرفة كاملة",qty:1,cat:"تشطيب",price:""});
+    q.lines.push({id:uid(),name:"خامات مرجعية (أبلكاش 3مم 30 لوح + MDF18 ست قطع + MDF12 أربع قطع) — عدّلها حسب السوق",
+      qty:1,cat:"خامات",price:BEDROOM.refMaterials});
+  }else if(kind==="kids"){
+    q.title="غرفة أطفال";
+    q.lines=KIDS_LINES.map(function(nm){return {id:uid(),name:nm,qty:"",cat:
+      nm==="تشطيب"?"تشطيب":nm==="خامات"?"خامات":"نجارة",price:""}});
+  }else if(kind==="corner"){
+    q.title="ركنة";
+    q.lines=CORNER_LINES.map(function(nm){return {id:uid(),name:nm,qty:"",cat:
+      nm.indexOf("تشطيب")===0?"تشطيب":nm.indexOf("خامات")===0?"خامات":"نجارة",price:""}});
+  }
+  state.draftQuote=q;save();
+}
+function viewQuote(){
+  var q=state.draftQuote,c=quoteCalc(q);
+  var h='<h2 class="sec">المقايسة والتسعير</h2><p class="sec-sub">اختار قالب، املأ الأسعار، '+
+    'وحط هامشك — يطلعلك سعر البيع المقترح جاهز للنسخ للعميل.</p>';
+  h+='<div class="btn-row" style="margin:0 0 16px">'+
+    '<button class="btn gold" data-act="quote-template" data-id="bedroom">غرفة نوم ستاندر</button>'+
+    '<button class="btn" data-act="quote-template" data-id="kids">غرفة أطفال (قالب فاضي)</button>'+
+    '<button class="btn" data-act="quote-template" data-id="corner">ركنة (قالب فاضي)</button>'+
+    '<button class="btn" data-act="quote-template" data-id="blank">مقايسة فاضية</button></div>';
+  h+='<div class="card"><form data-form="quote-meta"><div class="fgrid">'+
+    fld("اسم العميل","customer","text","اسم العميل",0,q.customer||"")+
+    fld("عنوان المقايسة","title","text","مثال: غرفة نوم",0,q.title||"")+
+    fld("التاريخ","date","date","",0,q.date||today())+
+    fld("هامش الربح ٪","marginPct","number","20",0,q.marginPct)+
+    '</div><div class="btn-row"><button class="btn small" type="submit">احفظ البيانات والهامش</button></div></form></div>';
+  h+='<div class="card"><h3>بنود المقايسة</h3>';
+  if(!q.lines.length)h+='<div class="empty"><span class="big">🧮</span>اختار قالب من فوق '+
+    'أو ضيف بنودك بند بند.</div>';
+  q.lines.forEach(function(l){
+    h+='<div class="qline">'+
+     '<label class="f"><span>البند</span><input type="text" value="'+esc(l.name)+
+       '" data-qline="'+l.id+'" data-field="name"></label>'+
+     '<label class="f"><span>العدد</span><input type="number" inputmode="decimal" step="any" min="0" value="'+
+       esc(l.qty)+'" placeholder="—" data-qline="'+l.id+'" data-field="qty"></label>'+
+     '<label class="f"><span>النوع</span><select data-qline="'+l.id+'" data-field="cat">'+
+       ["نجارة","تشطيب","خامات","أخرى"].map(function(x){
+         return "<option"+(l.cat===x?" selected":"")+">"+x+"</option>"}).join("")+"</select></label>"+
+     '<label class="f"><span>سعر الوحدة (جنيه)</span><input type="number" inputmode="decimal" step="any" min="0" value="'+
+       esc(l.price)+'" placeholder="0" data-qline="'+l.id+'" data-field="price"></label>'+
+     '<div class="lt">'+money(n(l.qty)*n(l.price))+
+       ' <button class="btn small danger" data-act="del-qline" data-id="'+l.id+'">حذف</button></div>'+
+     "</div>";
+  });
+  h+='<form data-form="qline-add"><div class="fgrid">'+
+    fld("بند جديد","name","text","اسم البند",1)+
+    fld("العدد","qty","number","1",0,"1")+
+    '<label class="f"><span>النوع</span><select name="cat">'+
+      ["نجارة","تشطيب","خامات","أخرى"].map(function(x){return "<option>"+x+"</option>"}).join("")+
+      "</select></label>"+
+    fld("سعر الوحدة (جنيه)","price","number","0")+
+    '</div><div class="btn-row"><button class="btn" type="submit">＋ ضيف البند</button></div></form>';
+  h+='<div class="totals">'+
+    trow("إجمالي النجارة",money(c.cats["نجارة"]))+
+    trow("إجمالي التشطيب",money(c.cats["تشطيب"]))+
+    trow("إجمالي الخامات",money(c.cats["خامات"]))+
+    (c.cats["أخرى"]?trow("بنود أخرى",money(c.cats["أخرى"])):"")+
+    trow("إجمالي التكلفة",money(c.total),1)+
+    trow("الهامش ("+num(q.marginPct)+"٪)",money(c.margin))+
+    trow("سعر البيع المقترح",money(c.grand),1)+"</div>";
+  if(q.title&&q.title.indexOf("غرفة نوم")>=0)
+    h+='<div class="note-box">تكلفة الخامات المرجعية لغرفة النوم '+money(BEDROOM.refMaterials)+
+      ' — دي تكلفة خامات بس، مش سعر بيع. عدّلها حسب أسعار السوق قبل ما تبعت للعميل.</div>';
+  h+='<div class="btn-row">'+
+    '<button class="btn primary" data-act="copy-quote">انسخ الأسعار للعميل</button>'+
+    '<button class="btn" data-act="download-quote">نزّل المقايسة ملف</button>'+
+    '<button class="btn gold" data-act="save-quote">احفظ المقايسة</button>'+
+    '<button class="btn green" data-act="quote-to-order">حوّلها لطلبية</button></div></div>';
+  if(state.quotes.length){
+    h+='<div class="card"><h3>مقايسات محفوظة</h3>';
+    state.quotes.slice().reverse().forEach(function(sq){
+      var sc=quoteCalc(sq);
+      h+='<div class="rowitem"><div class="grow"><div class="t">'+esc(sq.title||"مقايسة")+
+        (sq.customer?" — "+esc(sq.customer):"")+'</div><div class="s">'+fmtDate(sq.date)+
+        " • تكلفة "+money(sc.total)+" • سعر مقترح "+money(sc.grand)+'</div></div>'+
+        '<button class="btn small" data-act="load-quote" data-id="'+sq.id+'">افتح</button>'+
+        '<button class="btn small danger" data-act="del-quote" data-id="'+sq.id+'">حذف</button></div>';
+    });
+    h+="</div>";
+  }
+  return h;
+}
+function quoteText(q){
+  var c=quoteCalc(q),lines=[];
+  lines.push("أولاد عبدالرازق للأثاث — سمالوط");
+  lines.push("مقايسة: "+(q.title||"—")+(q.customer?" — "+q.customer:""));
+  lines.push("التاريخ: "+fmtDate(q.date));
+  lines.push("————————————");
+  q.lines.forEach(function(l){
+    if(n(l.qty)*n(l.price)>0)
+      lines.push("• "+l.name+" × "+num(l.qty)+" = "+money(n(l.qty)*n(l.price)));
+  });
+  lines.push("————————————");
+  lines.push("إجمالي النجارة: "+money(c.cats["نجارة"]));
+  lines.push("إجمالي التشطيب: "+money(c.cats["تشطيب"]));
+  lines.push("إجمالي الخامات: "+money(c.cats["خامات"]));
+  if(c.cats["أخرى"])lines.push("بنود أخرى: "+money(c.cats["أخرى"]));
+  lines.push("السعر الإجمالي: "+money(c.grand));
+  lines.push("تصنيع حسب الطلب — أولاد عبدالرازق للأثاث، سمالوط");
+  return lines.join("\n");
+}
+
+/* ================= قاعدة البيانات ================= */
+function viewStandard(){
+  var h='<h2 class="sec">قاعدة بيانات الستاندر</h2><p class="sec-sub">مقاسات وتفاصيل '+
+    'غرفة النوم المعتمدة في المصنع، جاهزة تنزل في أي مقايسة أو طلبية.</p>';
+  h+='<div class="card"><h3>الدولاب — تقسيمة الأقسام</h3>'+
+    '<div class="wardrobe" dir="ltr">'+
+    '<div style="flex:82">82<small>قسم</small></div>'+
+    '<div style="flex:84">84<small>قسم</small></div>'+
+    '<div style="flex:82">82<small>قسم</small></div></div>'+
+    '<p class="muted" style="margin:6px 0 0">الإجمالي 260 عرض × 59 عمق × 237 ارتفاع — '+
+    'أرفف عمق 37.5 — ضلف جرار كبس 89×216 عدد 2 و93×216 — قطاعات كبس 2×2.3 وفراغ 15 سم.</p></div>';
+  h+='<div class="spec-grid">';
+  BEDROOM.pieces.forEach(function(p){
+    h+='<div class="spec"><h3>'+esc(p.name)+(p.qty>1?" — عدد "+p.qty:"")+'</h3>'+
+      '<div class="dims">'+esc(p.dims)+"</div>"+
+      (p.notes?"<ul><li>"+esc(p.notes)+"</li></ul>":"")+"</div>";
+  });
+  h+='<div class="spec"><h3>الخامات</h3><ul>'+
+    BEDROOM.materials.map(function(m){return "<li>"+esc(m)+"</li>"}).join("")+"</ul></div>";
+  h+='<div class="spec"><h3>تكلفة الخامات المرجعية</h3>'+
+    '<div class="dims" dir="rtl">'+money(BEDROOM.refMaterials)+"</div>"+
+    '<p class="muted">دي تكلفة خامات مرجعية للستاندر، <b>مش سعر بيع</b>. '+
+    'سعر البيع بيطلع من المقايسة بعد النجارة والتشطيب والهامش.</p></div>';
+  h+="</div>";
+  h+='<div class="btn-row">'+
+    '<button class="btn primary" data-act="quote-template" data-id="bedroom">استخدمها في مقايسة</button>'+
+    '<button class="btn" data-act="copy-bedroom">انسخ المواصفات</button></div>';
+  h+='<div class="card" style="margin-top:16px"><h3>غرفة الأطفال والركنة</h3>'+
+    '<p class="muted" style="margin-top:0">القالبين دول فاضيين بخانات إدخال — '+
+    'املأ المقاسات والأسعار على حسب كل طلبية، من غير أرقام جاهزة.</p>'+
+    '<div class="btn-row" style="margin-top:0">'+
+    '<button class="btn gold" data-act="quote-template" data-id="kids">قالب غرفة أطفال</button>'+
+    '<button class="btn gold" data-act="quote-template" data-id="corner">قالب ركنة</button></div></div>';
+  return h;
+}
+function bedroomText(){
+  var lines=["غرفة نوم ستاندر — أولاد عبدالرازق للأثاث"];
+  BEDROOM.pieces.forEach(function(p){
+    lines.push("• "+p.name+" "+p.dims+(p.qty>1?" عدد "+p.qty:"")+(p.notes?" — "+p.notes:""))});
+  lines.push("الخامات:");
+  BEDROOM.materials.forEach(function(m){lines.push("• "+m)});
+  lines.push("تكلفة خامات مرجعية: "+money(BEDROOM.refMaterials)+" (مش سعر بيع)");
+  return lines.join("\n");
+}
+
+/* ================= الموردين والأسعار ================= */
+function unifiedPrices(){
+  var map={};
+  state.suppliers.forEach(function(s){(s.prices||[]).forEach(function(p){
+    var key=String(p.item||"").trim();
+    if(!key)return;
+    if(!map[key])map[key]=[];
+    map[key].push({supplier:s.name,unit:p.unit||"",price:n(p.price),date:p.date});
+  })});
+  return Object.keys(map).sort().map(function(k){
+    var arr=map[k].slice().sort(function(a,b){return a.price-b.price});
+    return {item:k,offers:arr};
+  });
+}
+function viewSuppliers(){
+  var h='<h2 class="sec">الموردين وقائمة الأسعار الموحدة</h2><p class="sec-sub">سجّل سعر كل '+
+    'صنف عند كل مورد، والقائمة الموحدة هتميّزلك الأرخص على طول.</p>';
+  var uni=unifiedPrices();
+  h+='<div class="card"><h3>قائمة الأسعار الموحدة</h3>';
+  if(!uni.length)h+='<div class="empty"><span class="big">🏷️</span>لسه ما فيش أسعار مسجلة. '+
+    'ضيف مورد وسجّل أسعاره تحت.</div>';
+  uni.forEach(function(g){
+    h+='<div style="padding:12px 0;border-bottom:1px solid var(--line)">'+
+      '<div style="font-weight:800;font-size:18px">'+esc(g.item)+"</div>"+
+      '<div class="chips">'+g.offers.map(function(of,i){
+        return '<span class="chip"'+(i===0&&g.offers.length>1?
+          ' style="background:var(--green-bg);color:var(--green);border-color:var(--green)"':"")+">"+
+          esc(of.supplier)+": "+money(of.price)+(of.unit?" / "+esc(of.unit):"")+
+          (i===0&&g.offers.length>1?" ✓ الأرخص":"")+"</span>"}).join("")+"</div></div>";
+  });
+  if(uni.length)h+='<div class="btn-row"><button class="btn" data-act="copy-prices">انسخ قائمة الأسعار</button></div>';
+  h+="</div>";
+  h+='<details class="add"><summary>＋ مورد جديد</summary><div class="card">'+
+    '<form data-form="supplier"><div class="fgrid">'+
+    fld("اسم المورد *","name","text","اسم المحل / المورد",1)+
+    fld("رقم الموبايل","phone","tel","01xxxxxxxxx")+
+    fld("المنطقة","area","text","سمالوط / المنيا...")+
+    '<label class="f"><span>ملاحظات</span><input type="text" name="notes" placeholder="بيبيع إيه، شروطه..."></label>'+
+    '</div><div class="btn-row"><button class="btn primary" type="submit">احفظ المورد</button></div>'+
+    "</form></div></details>";
+  if(!state.suppliers.length)
+    h+='<div class="card"><div class="empty">لسه ما فيش موردين مسجلين.</div></div>';
+  state.suppliers.forEach(function(s){
+    h+='<div class="card"><div class="rowitem" style="padding-top:0"><div class="grow">'+
+      '<div class="t">'+esc(s.name)+'</div><div class="s">'+
+      [s.phone?"📞 "+esc(s.phone):"",s.area?esc(s.area):"",s.notes?esc(s.notes):""]
+        .filter(Boolean).join(" • ")+'</div></div>'+
+      '<button class="btn small danger" data-act="del-supplier" data-id="'+s.id+'">حذف المورد</button></div>';
+    (s.prices||[]).slice().sort(function(a,b){return String(a.item).localeCompare(String(b.item))})
+      .forEach(function(p){
+      h+='<div class="rowitem"><div class="grow"><div class="t">'+esc(p.item)+'</div>'+
+        '<div class="s">'+(p.unit?"الوحدة: "+esc(p.unit)+" • ":"")+"آخر تحديث "+fmtDate(p.date)+
+        '</div></div><div class="amt">'+money(p.price)+"</div>"+
+        '<button class="btn small danger" data-act="del-price" data-id="'+p.id+
+        '" data-sup="'+s.id+'">حذف</button></div>'});
+    h+='<form data-form="price" data-id="'+s.id+'" style="margin-top:12px"><div class="fgrid">'+
+      fld("الصنف *","item","text","مثال: لوح MDF 18",1)+
+      fld("الوحدة","unit","text","لوح / متر / كيلو")+
+      fld("السعر (جنيه) *","price","number","0",1)+
+      fld("التاريخ","date","date","",0,today())+
+      '</div><div class="btn-row"><button class="btn small primary" type="submit">سجّل السعر</button></div></form>';
+    h+="</div>";
+  });
+  return h;
+}
+
+/* ================= الصنايعية ================= */
+function viewCraftsmen(){
+  var h='<h2 class="sec">الصنايعية</h2><p class="sec-sub">كل صنايعي ليه حسابه: '+
+    'المستحق ليه، اللي خده، والباقي.</p>';
+  h+='<details class="add"><summary>＋ صنايعي جديد</summary><div class="card">'+
+    '<form data-form="craftsman"><div class="fgrid">'+
+    fld("الاسم *","name","text","اسم الصنايعي",1)+
+    fld("الشغلانة","trade","text","نجار / دهان / منجد...")+
+    fld("رقم الموبايل","phone","tel","01xxxxxxxxx")+
+    '<label class="f"><span>ملاحظات</span><input type="text" name="notes" placeholder="اتفاق الأجرة..."></label>'+
+    '</div><div class="btn-row"><button class="btn primary" type="submit">احفظ الصنايعي</button></div>'+
+    "</form></div></details>";
+  if(!state.craftsmen.length)
+    h+='<div class="card"><div class="empty"><span class="big">🔨</span>لسه ما فيش صنايعية مسجلين.</div></div>';
+  state.craftsmen.forEach(function(cr){
+    var c=craftCalc(cr);
+    h+='<div class="card"><div class="rowitem" style="padding-top:0"><div class="grow">'+
+      '<div class="t">'+esc(cr.name)+(cr.trade?' <span class="badge b-blu">'+esc(cr.trade)+"</span>":"")+
+      '</div><div class="s">'+[cr.phone?"📞 "+esc(cr.phone):"",cr.notes?esc(cr.notes):""]
+        .filter(Boolean).join(" • ")+'</div></div>'+
+      '<div class="amt '+(c.balance>0?"neg":c.balance<0?"pos":"")+'">الباقي ليه<br>'+money(c.balance)+"</div>"+
+      '<button class="btn small danger" data-act="del-craftsman" data-id="'+cr.id+'">حذف</button></div>';
+    h+='<div class="totals">'+trow("إجمالي المستحق",money(c.due))+
+      trow("إجمالي اللي خده",money(c.paid))+
+      trow(c.balance>=0?"الباقي ليه عندنا":"هو مديون لينا بسلفة",money(Math.abs(c.balance)),1)+"</div>";
+    (cr.ledger||[]).slice(-8).reverse().forEach(function(e){
+      h+='<div class="rowitem"><div class="grow"><div class="t '+
+        (e.type==="مستحق"?"":"pos")+'">'+(e.type==="مستحق"?"مستحق: ":"دفعة: ")+money(e.amount)+
+        '</div><div class="s">'+fmtDate(e.date)+(e.note?" • "+esc(e.note):"")+'</div></div>'+
+        '<button class="btn small danger" data-act="del-ledger" data-id="'+e.id+
+        '" data-sup="'+cr.id+'">حذف</button></div>'});
+    h+='<form data-form="ledger" data-id="'+cr.id+'" style="margin-top:12px"><div class="fgrid">'+
+      '<label class="f"><span>النوع</span><select name="type"><option>مستحق</option>'+
+      '<option>دفعة</option></select></label>'+
+      fld("المبلغ (جنيه) *","amount","number","0",1)+
+      fld("التاريخ","date","date","",0,today())+
+      '<label class="f"><span>بيان</span><input type="text" name="note" placeholder="شغل إيه / سلفة..."></label>'+
+      '</div><div class="btn-row"><button class="btn small primary" type="submit">سجّل الحركة</button></div></form>';
+    h+="</div>";
+  });
+  return h;
+}
+/* ================= الديون والتسكير ================= */
+function viewDebts(){
+  var forOpen=0,againstOpen=0;
+  state.debts.forEach(function(d){if(d.closed)return;var r=debtCalc(d).remain;
+    if(d.type==="لينا")forOpen+=r;else againstOpen+=r});
+  var h='<h2 class="sec">الديون والتسكير</h2><p class="sec-sub">اللي لينا واللي علينا، '+
+    'وسجّل السداد أول بأول لحد ما الدين يتسكّر.</p>';
+  h+='<div class="grid kpis">'+
+    kpi("grn","ديون لينا (مفتوحة)",money(forOpen),"")+
+    kpi("red","ديون علينا (مفتوحة)",money(againstOpen),"")+
+    kpi("gold","الصافي",money(forOpen-againstOpen),forOpen>=againstOpen?"لصالحنا":"علينا")+
+    kpi("blu","ديون متسكرة",num(state.debts.filter(function(d){return d.closed}).length),"خلصت واتقفلت")+
+    "</div>";
+  h+='<details class="add" style="margin-top:16px"><summary>＋ دين جديد</summary><div class="card">'+
+    '<form data-form="debt"><div class="fgrid">'+
+    fld("الطرف *","party","text","اسم الشخص / المورد",1)+
+    '<label class="f"><span>النوع</span><select name="type"><option>علينا</option>'+
+    '<option>لينا</option></select></label>'+
+    fld("المبلغ (جنيه) *","amount","number","0",1)+
+    fld("اتسدد منه قبل كده (جنيه)","paid","number","0")+
+    fld("تاريخ الدين","date","date","",0,today())+
+    fld("ميعاد السداد","due","date","")+
+    '<label class="f full"><span>سبب الدين</span><input type="text" name="note" placeholder="خامات / سلفة / باقي حساب..."></label>'+
+    '</div><div class="btn-row"><button class="btn primary" type="submit">احفظ الدين</button></div>'+
+    "</form></div></details>";
+  h+='<div class="toolbar">'+["مفتوحة","متسكرة","الكل"].map(function(f){
+    return '<button class="btn small'+(ui.debtFilter===f?" primary":"")+
+      '" data-act="debt-filter" data-id="'+f+'">'+f+"</button>"}).join("")+"</div>";
+  var list=state.debts.slice().reverse().filter(function(d){
+    return ui.debtFilter==="الكل"||(ui.debtFilter==="متسكرة"?d.closed:!d.closed)});
+  h+='<div class="card">';
+  if(!state.debts.length)h+='<div class="empty"><span class="big">🧾</span>لسه ما فيش ديون مسجلة.</div>';
+  else if(!list.length)h+='<div class="empty">ما فيش ديون '+ui.debtFilter+'.</div>';
+  list.forEach(function(d){
+    var c=debtCalc(d);
+    h+='<div style="padding:14px 0;border-bottom:1px solid var(--line)">'+
+      '<div class="rowitem" style="border:none;padding:0"><div class="grow">'+
+      '<div class="t">'+esc(d.party)+' <span class="badge '+(d.type==="لينا"?"b-grn":"b-red")+'">'+
+      d.type+"</span>"+(d.closed?' <span class="badge b-grey">متسكّر '+fmtDate(d.closedDate)+"</span>":"")+
+      '</div><div class="s">أصله '+money(c.amount)+" • اتسدد "+money(c.paid)+
+      (d.due?" • السداد "+fmtDate(d.due):"")+(d.note?" • "+esc(d.note):"")+'</div></div>'+
+      '<div class="amt '+(c.remain>0?(d.type==="لينا"?"pos":"neg"):"")+'">الباقي<br>'+money(c.remain)+"</div></div>";
+    if(!d.closed){
+      h+='<form data-form="debt-pay" data-id="'+d.id+'" style="margin-top:10px"><div class="fgrid">'+
+        fld("مبلغ سداد (جنيه)","amount","number","0",1)+
+        '<div style="align-self:end"><button class="btn green" type="submit" style="width:100%">سجّل سداد</button></div>'+
+        '</div></form><div class="btn-row">'+
+        '<button class="btn gold small" data-act="close-debt" data-id="'+d.id+'">سكّر الدين</button>'+
+        '<button class="btn danger small" data-act="del-debt" data-id="'+d.id+'">حذف</button></div>';
+    }else{
+      h+='<div class="btn-row"><button class="btn small" data-act="reopen-debt" data-id="'+
+        d.id+'">افتحه تاني</button>'+
+        '<button class="btn danger small" data-act="del-debt" data-id="'+d.id+'">حذف</button></div>';
+    }
+    h+="</div>";
+  });
+  h+="</div>";
+  return h;
+}
+
+/* ================= الخزنة والظروف ================= */
+function viewVault(){
+  var v=vaultCalc();
+  var h='<h2 class="sec">الخزنة والظروف</h2><p class="sec-sub">كل طلبية ظرفها لوحده، '+
+    'والخزنة هي مجموع الظروف زائد الحركات العامة اللي مش مربوطة بطلبية.</p>';
+  h+='<div class="grid kpis">'+
+    kpi("gold","الخزنة دلوقتي",money(v.total),"")+
+    kpi("blu","مجموع ظروف الطلبيات",money(v.envTotal),"")+
+    kpi("grn","حركات عامة داخلة",money(v.genIn),"")+
+    kpi("red","حركات عامة خارجة",money(v.genOut),"الصافي العام "+money(v.genNet))+
+    "</div>";
+  h+='<div class="card" style="margin-top:16px"><h3>ظرف كل طلبية</h3>';
+  if(!state.orders.length)h+='<div class="empty">لسه ما فيش طلبيات — الظروف هتظهر هنا أول ما تسجل طلبية.</div>';
+  state.orders.slice().reverse().forEach(function(o){
+    var c=orderCalc(o);
+    h+='<div class="rowitem"><div class="grow"><div class="t">'+esc(o.title||"طلبية")+
+      " — "+esc(o.customer)+'</div><div class="s">دخل ظرفها '+money(c.paid)+
+      " • اتصرف "+money(c.exp)+" • باقي على العميل "+money(c.remain)+'</div></div>'+
+      '<div class="amt '+(c.env<0?"neg":"pos")+'">'+money(c.env)+"</div>"+
+      '<button class="btn small" data-act="open-order" data-id="'+o.id+'">الظرف</button></div>';
+  });
+  h+='<div class="totals">'+trow("مجموع الظروف",money(v.envTotal))+
+    trow("صافي الحركات العامة",money(v.genNet))+
+    trow("الخزنة",money(v.total),1)+"</div></div>";
+  h+='<div class="card"><h3>حركات عامة على الخزنة</h3>'+
+    '<p class="muted" style="margin-top:0">فلوس داخلة أو خارجة مش مربوطة بطلبية معينة '+
+    '(إيجار، كهربا، سحب، إيداع...). مصروفات الطلبية نفسها بتتسجل في ظرفها.</p>';
+  if(!state.vault.length)h+='<div class="empty">لسه ما فيش حركات عامة.</div>';
+  state.vault.slice().reverse().forEach(function(x){
+    h+='<div class="rowitem"><div class="grow"><div class="t '+(x.type==="دخول"?"pos":"neg")+'">'+
+      (x.type==="دخول"?"+ ":"− ")+money(x.amount)+'</div><div class="s">'+
+      esc(x.cat||"")+" • "+fmtDate(x.date)+(x.note?" • "+esc(x.note):"")+'</div></div>'+
+      '<button class="btn small danger" data-act="del-vault" data-id="'+x.id+'">حذف</button></div>'});
+  h+='<form data-form="vault" style="margin-top:12px"><div class="fgrid">'+
+    '<label class="f"><span>النوع</span><select name="type"><option>خروج</option>'+
+    '<option>دخول</option></select></label>'+
+    fld("المبلغ (جنيه) *","amount","number","0",1)+
+    fld("البند","cat","text","إيجار / كهربا / سحب...")+
+    fld("التاريخ","date","date","",0,today())+
+    '<label class="f full"><span>بيان</span><input type="text" name="note"></label>'+
+    '</div><div class="btn-row"><button class="btn primary" type="submit">سجّل الحركة</button></div></form>';
+  h+="</div>";
+  return h;
+}
+
+/* ================= الإعدادات ================= */
+function viewSettings(){
+  var order=state.tabOrder.slice();
+  TABS.forEach(function(t){if(order.indexOf(t.id)<0)order.push(t.id)});
+  var h='<h2 class="sec">الإعدادات</h2><p class="sec-sub">رتّب التبويبات على مزاجك، '+
+    'واخفي اللي مش بتستخدمه — المهم يبقى في الأول.</p>';
+  h+='<div class="card"><h3>ترتيب وإخفاء التبويبات</h3>';
+  order.forEach(function(id,i){
+    var hidden=state.hiddenTabs.indexOf(id)>=0;
+    h+='<div class="tabset-row"><div class="grow">'+(i+1)+". "+esc(tabLabel(id))+
+      (hidden?' <span class="badge b-grey">مخفي</span>':"")+'</div>'+
+      '<button class="icon-btn" data-act="tab-up" data-id="'+id+'" aria-label="طلّع '+esc(tabLabel(id))+'"'+
+      (i===0?" disabled":"")+'>↑</button>'+
+      '<button class="icon-btn" data-act="tab-down" data-id="'+id+'" aria-label="نزّل '+esc(tabLabel(id))+'"'+
+      (i===order.length-1?" disabled":"")+'>↓</button>'+
+      (id==="settings"
+        ?'<span class="badge b-gold">دايمًا ظاهر</span>'
+        :'<label class="hidechk"><input type="checkbox" data-hide-tab="'+id+'"'+
+          (hidden?" checked":"")+"> إخفاء</label>")+
+      "</div>";
+  });
+  h+='<div class="btn-row"><button class="btn small" data-act="tabs-reset">رجّع الترتيب الأصلي</button></div></div>';
+  h+='<div class="card"><h3>النسخة الاحتياطية</h3>'+
+    '<p class="muted" style="margin-top:0">بياناتك محفوظة على الجهاز ده وبتشتغل من غير نت. '+
+    'نزّل نسخة احتياطية كل فترة واحفظها عندك، وتقدر ترجعها في أي وقت أو على موبايل تاني.</p>'+
+    '<div class="btn-row" style="margin-top:0">'+
+    '<button class="btn primary" data-act="export-backup">نزّل نسخة احتياطية</button>'+
+    '<label class="btn gold" style="cursor:pointer">استرجع نسخة'+
+    '<input type="file" id="importFile" accept=".json,application/json" style="display:none"></label>'+
+    "</div></div>";
+  h+='<div class="card"><h3>تصفير البيانات</h3>'+
+    '<p class="muted" style="margin-top:0">بيمسح كل الطلبيات والموردين والصنايعية والديون والخزنة '+
+    'من الجهاز ده. خد نسخة احتياطية الأول.</p>'+
+    '<button class="btn danger" data-act="reset-all">امسح كل البيانات</button></div>';
+  return h;
+}
+/* ================= الأحداث ================= */
+function formData(form){
+  var out={},fd=new FormData(form);
+  fd.forEach(function(v,k){out[k]=typeof v==="string"?v.trim():v});
+  return out;
+}
+document.addEventListener("submit",function(ev){
+  var form=ev.target.closest("form[data-form]");
+  if(!form)return;
+  ev.preventDefault();
+  var kind=form.dataset.form,id=form.dataset.id,d=formData(form);
+  if(kind==="order"){
+    var o={id:uid(),customer:d.customer,phone:d.phone,title:d.title,price:n(d.price),
+      date:d.date||today(),delivery:d.delivery,status:d.status,notes:d.notes,
+      pieces:[],payments:[],expenses:[]};
+    if(n(d.deposit)>0)o.payments.push({id:uid(),amount:n(d.deposit),
+      date:d.date||today(),note:"عربون"});
+    state.orders.push(o);save();ui.orderId=o.id;ui.tab="orders";render();
+    toast("اتحفظت الطلبية ✓ ضيف قطعها وبنودها");
+  }
+  else if(kind==="order-edit"){
+    var oe=findById(state.orders,id);if(!oe)return;
+    oe.customer=d.customer;oe.phone=d.phone;oe.title=d.title;oe.price=n(d.price);
+    oe.date=d.date;oe.delivery=d.delivery;oe.status=d.status;oe.notes=d.notes;
+    save();rerenderKeepScroll();toast("اتحفظ التعديل ✓");
+  }
+  else if(kind==="piece"){
+    var op=findById(state.orders,id);if(!op)return;
+    op.pieces.push({id:uid(),name:d.name,dims:d.dims,qty:n(d.qty)||1,
+      carpentry:n(d.carpentry),finishing:n(d.finishing),materials:n(d.materials),notes:d.notes});
+    save();rerenderKeepScroll();toast("اتضافت القطعة ✓");
+  }
+  else if(kind==="payment"){
+    var oy=findById(state.orders,id);if(!oy)return;
+    oy.payments.push({id:uid(),amount:n(d.amount),date:d.date||today(),note:d.note});
+    save();rerenderKeepScroll();toast("اتسجلت الدفعة في الظرف ✓");
+  }
+  else if(kind==="expense"){
+    var ox=findById(state.orders,id);if(!ox)return;
+    ox.expenses.push({id:uid(),amount:n(d.amount),cat:d.cat,date:d.date||today(),note:d.note});
+    save();rerenderKeepScroll();toast("اتسجل المصروف من الظرف ✓");
+  }
+  else if(kind==="quote-meta"){
+    var q=state.draftQuote;q.customer=d.customer;q.title=d.title;
+    q.date=d.date||today();q.marginPct=n(d.marginPct);
+    save();rerenderKeepScroll();toast("اتحفظت بيانات المقايسة ✓");
+  }
+  else if(kind==="qline-add"){
+    state.draftQuote.lines.push({id:uid(),name:d.name,qty:n(d.qty)||1,cat:d.cat,price:d.price});
+    save();rerenderKeepScroll();
+  }
+  else if(kind==="supplier"){
+    state.suppliers.push({id:uid(),name:d.name,phone:d.phone,area:d.area,notes:d.notes,prices:[]});
+    save();rerenderKeepScroll();toast("اتحفظ المورد ✓");
+  }
+  else if(kind==="price"){
+    var s=findById(state.suppliers,id);if(!s)return;
+    s.prices=s.prices||[];
+    var ex=null;s.prices.forEach(function(p){
+      if(String(p.item).trim()===String(d.item).trim()&&String(p.unit||"")===String(d.unit||""))ex=p});
+    if(ex){ex.price=n(d.price);ex.date=d.date||today()}
+    else s.prices.push({id:uid(),item:d.item,unit:d.unit,price:n(d.price),date:d.date||today()});
+    save();rerenderKeepScroll();toast("اتسجل السعر ✓");
+  }
+  else if(kind==="craftsman"){
+    state.craftsmen.push({id:uid(),name:d.name,trade:d.trade,phone:d.phone,notes:d.notes,ledger:[]});
+    save();rerenderKeepScroll();toast("اتحفظ الصنايعي ✓");
+  }
+  else if(kind==="ledger"){
+    var cr=findById(state.craftsmen,id);if(!cr)return;
+    cr.ledger.push({id:uid(),type:d.type,amount:n(d.amount),date:d.date||today(),note:d.note});
+    save();rerenderKeepScroll();toast("اتسجلت الحركة ✓");
+  }
+  else if(kind==="debt"){
+    state.debts.push({id:uid(),party:d.party,type:d.type,amount:n(d.amount),paid:n(d.paid),
+      date:d.date||today(),due:d.due,note:d.note,closed:false,closedDate:""});
+    save();rerenderKeepScroll();toast("اتحفظ الدين ✓");
+  }
+  else if(kind==="debt-pay"){
+    var db=findById(state.debts,id);if(!db)return;
+    db.paid=n(db.paid)+n(d.amount);
+    if(debtCalc(db).remain<=0){db.closed=true;db.closedDate=today();
+      toast("الدين خلص واتسكّر ✓")}
+    else toast("اتسجل السداد ✓ الباقي "+money(debtCalc(db).remain));
+    save();rerenderKeepScroll();
+  }
+  else if(kind==="vault"){
+    state.vault.push({id:uid(),type:d.type,amount:n(d.amount),cat:d.cat,
+      date:d.date||today(),note:d.note});
+    save();rerenderKeepScroll();toast("اتسجلت حركة الخزنة ✓");
+  }
+});
+document.addEventListener("change",function(ev){
+  var el=ev.target;
+  if(el.id==="orderStatus"){ui.orderStatus=el.value;rerenderKeepScroll();
+    var s=document.getElementById("orderSearch");if(s)s.focus();return}
+  if(el.dataset&&el.dataset.qline){
+    var line=findById(state.draftQuote.lines,el.dataset.qline);
+    if(line){line[el.dataset.field]=el.value;save();rerenderKeepScroll()}
+    return;
+  }
+  if(el.dataset&&el.dataset.hideTab){
+    var id=el.dataset.hideTab;
+    if(el.checked){if(state.hiddenTabs.indexOf(id)<0)state.hiddenTabs.push(id)}
+    else state.hiddenTabs=state.hiddenTabs.filter(function(x){return x!==id});
+    save();renderTabs();rerenderKeepScroll();
+    toast(el.checked?"اتخفى التبويب":"رجع التبويب يظهر");
+    return;
+  }
+  if(el.id==="importFile"&&el.files&&el.files[0]){
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var data=JSON.parse(String(reader.result));
+        if(!data||!Array.isArray(data.orders))throw new Error("bad");
+        state=Object.assign(defaultState(),data);
+        if(!state.draftQuote)state.draftQuote=blankQuote();
+        ui.orderId=null;save();render();toast("اتسترجعت النسخة الاحتياطية ✓");
+      }catch(e){toast("الملف ده مش نسخة احتياطية سليمة")}
+    };
+    reader.readAsText(el.files[0]);
+  }
+});
+document.addEventListener("input",function(ev){
+  if(ev.target.id==="orderSearch"){
+    ui.orderSearch=ev.target.value;
+    var pos=ev.target.selectionStart;
+    rerenderKeepScroll();
+    var s=document.getElementById("orderSearch");
+    if(s){s.focus();try{s.setSelectionRange(pos,pos)}catch(e){}}
+  }
+});
+function armOrRun(btn,fn){
+  if(btn.dataset.armed){fn();return}
+  btn.dataset.armed="1";var old=btn.textContent;
+  btn.textContent="متأكد؟ اضغط تاني";
+  setTimeout(function(){if(btn.isConnected){btn.dataset.armed="";btn.textContent=old}},3000);
+}
+document.addEventListener("click",function(ev){
+  var btn=ev.target.closest("[data-act]");
+  if(!btn)return;
+  var act=btn.dataset.act,id=btn.dataset.id;
+  if(act==="tab"){ui.tab=id;if(id!=="orders")ui.orderId=null;render()}
+  else if(act==="goto-new-order"){ui.tab="orders";ui.orderId=null;render();
+    var box=document.getElementById("newOrderBox");
+    if(box){box.open=true;box.scrollIntoView({behavior:"smooth"})}}
+  else if(act==="open-order"){ui.tab="orders";ui.orderId=id;render()}
+  else if(act==="back-orders"){ui.orderId=null;render()}
+  else if(act==="del-order")armOrRun(btn,function(){
+    state.orders=state.orders.filter(function(o){return o.id!==id});
+    ui.orderId=null;save();render();toast("اتحذفت الطلبية")});
+  else if(act==="del-piece"||act==="del-payment"||act==="del-expense")armOrRun(btn,function(){
+    var o=findById(state.orders,ui.orderId);if(!o)return;
+    var key=act==="del-piece"?"pieces":act==="del-payment"?"payments":"expenses";
+    o[key]=o[key].filter(function(x){return x.id!==id});
+    save();rerenderKeepScroll();toast("اتحذف")});
+  else if(act==="add-bedroom-pieces"){
+    var ob=findById(state.orders,ui.orderId);if(!ob)return;
+    BEDROOM.pieces.forEach(function(p){
+      ob.pieces.push({id:uid(),name:p.name,dims:p.dims,qty:p.qty,
+        carpentry:"",finishing:"",materials:"",notes:p.notes})});
+    save();rerenderKeepScroll();
+    toast("نزلت قطع غرفة النوم بالمقاسات — املأ تكلفة كل قطعة")}
+  else if(act==="quote-template"){
+    var has=state.draftQuote.lines.length>0;
+    var go=function(){
+      if(id==="blank")state.draftQuote=blankQuote();else loadTemplate(id);
+      save();ui.tab="quote";render();
+      toast(id==="bedroom"?"نزل قالب غرفة النوم الستاندر":
+        id==="kids"?"نزل قالب غرفة الأطفال — املأ المقاسات والأسعار":
+        id==="corner"?"نزل قالب الركنة — املأ المقاسات والأسعار":"مقايسة فاضية جديدة")};
+    if(has&&ui.tab==="quote")armOrRun(btn,go);else go();
+  }
+  else if(act==="del-qline")armOrRun(btn,function(){
+    state.draftQuote.lines=state.draftQuote.lines.filter(function(l){return l.id!==id});
+    save();rerenderKeepScroll()});
+  else if(act==="copy-quote")copyText(quoteText(state.draftQuote),"اتنسخت الأسعار ✓ ابعتها للعميل");
+  else if(act==="download-quote")
+    download("مقايسة-"+(state.draftQuote.title||"جديدة")+".txt",quoteText(state.draftQuote));
+  else if(act==="save-quote"){
+    var copy=JSON.parse(JSON.stringify(state.draftQuote));copy.id=uid();
+    state.quotes.push(copy);save();rerenderKeepScroll();toast("اتحفظت المقايسة ✓")}
+  else if(act==="load-quote"){
+    var sq=findById(state.quotes,id);if(!sq)return;
+    state.draftQuote=JSON.parse(JSON.stringify(sq));save();rerenderKeepScroll();
+    toast("اتفتحت المقايسة المحفوظة")}
+  else if(act==="del-quote")armOrRun(btn,function(){
+    state.quotes=state.quotes.filter(function(x){return x.id!==id});
+    save();rerenderKeepScroll();toast("اتحذفت المقايسة")});
+  else if(act==="quote-to-order"){
+    var q=state.draftQuote,c=quoteCalc(q);
+    var no={id:uid(),customer:q.customer||"عميل جديد",phone:"",
+      title:q.title||"طلبية من مقايسة",price:Math.round(c.grand),date:today(),
+      delivery:"",status:"جديدة",notes:"اتعملت من مقايسة بتاريخ "+fmtDate(q.date),
+      pieces:[],payments:[],expenses:[]};
+    q.lines.forEach(function(l){
+      if(n(l.qty)<=0&&n(l.price)<=0)return;
+      var piece={id:uid(),name:l.name,dims:"",qty:n(l.qty)||1,
+        carpentry:"",finishing:"",materials:"",notes:""};
+      if(l.cat==="تشطيب")piece.finishing=n(l.price);
+      else if(l.cat==="خامات")piece.materials=n(l.price);
+      else piece.carpentry=n(l.price);
+      no.pieces.push(piece)});
+    state.orders.push(no);save();ui.tab="orders";ui.orderId=no.id;render();
+    toast("بقت طلبية ✓ السعر المتفق عليه "+money(no.price))}
+  else if(act==="copy-bedroom")copyText(bedroomText(),"اتنسخت مواصفات غرفة النوم ✓");
+  else if(act==="copy-prices"){
+    var lines=["قائمة أسعار الموردين — أولاد عبدالرازق"];
+    unifiedPrices().forEach(function(g){
+      lines.push("• "+g.item+": "+g.offers.map(function(of,i){
+        return of.supplier+" "+money(of.price)+(of.unit?"/"+of.unit:"")+
+          (i===0&&g.offers.length>1?" (الأرخص)":"")}).join(" | "))});
+    copyText(lines.join("\n"),"اتنسخت قائمة الأسعار ✓")}
+  else if(act==="del-supplier")armOrRun(btn,function(){
+    state.suppliers=state.suppliers.filter(function(s){return s.id!==id});
+    save();rerenderKeepScroll();toast("اتحذف المورد")});
+  else if(act==="del-price")armOrRun(btn,function(){
+    var s=findById(state.suppliers,btn.dataset.sup);if(!s)return;
+    s.prices=s.prices.filter(function(p){return p.id!==id});
+    save();rerenderKeepScroll();toast("اتحذف السعر")});
+  else if(act==="del-craftsman")armOrRun(btn,function(){
+    state.craftsmen=state.craftsmen.filter(function(s){return s.id!==id});
+    save();rerenderKeepScroll();toast("اتحذف الصنايعي")});
+  else if(act==="del-ledger")armOrRun(btn,function(){
+    var cr=findById(state.craftsmen,btn.dataset.sup);if(!cr)return;
+    cr.ledger=cr.ledger.filter(function(e){return e.id!==id});
+    save();rerenderKeepScroll();toast("اتحذفت الحركة")});
+  else if(act==="debt-filter"){ui.debtFilter=id;rerenderKeepScroll()}
+  else if(act==="close-debt"){
+    var d=findById(state.debts,id);if(!d)return;
+    d.closed=true;d.closedDate=today();save();rerenderKeepScroll();
+    toast("اتسكّر الدين ✓")}
+  else if(act==="reopen-debt"){
+    var d2=findById(state.debts,id);if(!d2)return;
+    d2.closed=false;d2.closedDate="";save();rerenderKeepScroll();toast("رجع الدين مفتوح")}
+  else if(act==="del-debt")armOrRun(btn,function(){
+    state.debts=state.debts.filter(function(x){return x.id!==id});
+    save();rerenderKeepScroll();toast("اتحذف الدين")});
+  else if(act==="del-vault")armOrRun(btn,function(){
+    state.vault=state.vault.filter(function(x){return x.id!==id});
+    save();rerenderKeepScroll();toast("اتحذفت الحركة")});
+  else if(act==="tab-up"||act==="tab-down"){
+    var order=state.tabOrder.slice();
+    TABS.forEach(function(t){if(order.indexOf(t.id)<0)order.push(t.id)});
+    var i=order.indexOf(id),j=act==="tab-up"?i-1:i+1;
+    if(j<0||j>=order.length)return;
+    var tmp=order[i];order[i]=order[j];order[j]=tmp;
+    state.tabOrder=order;save();renderTabs();rerenderKeepScroll()}
+  else if(act==="tabs-reset"){
+    state.tabOrder=TABS.map(function(t){return t.id});state.hiddenTabs=[];
+    save();render();toast("رجع الترتيب الأصلي وكل التبويبات ظاهرة")}
+  else if(act==="export-backup"){
+    download("نسخة-احتياطية-حسابات-المصنع-"+today()+".json",
+      JSON.stringify(state,null,2),"application/json");
+    toast("نزلت النسخة الاحتياطية ✓")}
+  else if(act==="reset-all")armOrRun(btn,function(){
+    state=defaultState();ui.orderId=null;ui.tab="home";save();render();
+    toast("اتمسحت كل البيانات — بداية نضيفة")});
+});
+
+/* ================= البداية ================= */
+render();
+</script>
+</body>
+</html>
